@@ -1,0 +1,129 @@
+---
+import StoryPhoto from './StoryPhoto.astro';
+import phone from '../../assets/photography/telefon.jpg';
+import books from '../../assets/photography/buku.jpg';
+import clinic from '../../assets/photography/klinik.jpg';
+const scenes = [
+  { src: phone, alt: 'Tangan memegang telefon bimbit' },
+  { src: books, alt: 'Buku-buku yang disusun bertingkat' },
+  { src: clinic, alt: 'Petugas kesihatan dengan stetoskop dan telefon' },
+];
+const SEBAB = [
+  { no: '01', tajuk: 'Malu dan aib', hurai: 'Seks dikaitkan dengan maruah keluarga dan kehormatan, bukan kesihatan. Bertanya bermakna mengaku tidak tahu — dan itu dianggap memalukan.' },
+  { no: '02', tajuk: 'Agama disalah tafsir', hurai: 'Rasa malu tidak patut menghalang ilmu. Aisyah r.a. memuji wanita Ansar kerana mereka tidak malu bertanya tentang agama demi mencari ilmu.' },
+  { no: '03', tajuk: 'Sekolah elak topik ini', hurai: 'PEERS ada dalam silibus, tetapi sering disampaikan secara ringkas, disorok dalam bab sains, atau sama sekali tidak diajar.' },
+  { no: '04', tajuk: 'Mak tidak pernah diajar', hurai: 'Opah tidak bercerita kepada Mak. Mak tidak tahu bagaimana hendak bercerita kepada kita. Kitaran diam ini diwarisi turun-temurun.' },
+  { no: '05', tajuk: 'Halangan di klinik', hurai: '"Dah kahwin?" — soalan yang membuat ramai wanita bujang tidak mahu bertanya tentang kesihatan diri. Rasa dihakimi adalah penghalang sebenar.' },
+  { no: '06', tajuk: 'Petua menggantikan fakta', hurai: 'Manjakani, air sireh, bertangas, dan jamu yang dimasukkan ke dalam faraj — semua ini mengisi kekosongan yang sepatutnya diisi oleh maklumat perubatan.' },
+];
+---
+
+<section class="diam-section">
+  <div class="diam-inner">
+    <header class="diam-head">
+      <span class="section-label">Punca</span>
+      <h2>Enam sebab kita diam</h2>
+      <p>Bukan kerana tidak ingin tahu. Kerana sistem di sekeliling kita tidak menyediakan ruang untuk bertanya.</p>
+    </header>
+
+    <div class="diam-grid">
+      {scenes.map((scene, i) => (
+        <div class="column">
+          <StoryPhoto {...scene} />
+          {SEBAB.slice(i * 2, i * 2 + 2).map((s) => (
+            <div class="diam-card">
+              <span class="diam-no" aria-hidden="true">{s.no}</span>
+              <h3>{s.tajuk}</h3>
+              <p>{s.hurai}</p>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .diam-section {
+    background: var(--surface);
+    padding: 5rem 1.5rem;
+  }
+
+  .diam-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+
+  .diam-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+  }
+  .diam-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--plum);
+    margin: 0.6rem 0 0.75rem;
+  }
+  .diam-head p { color: var(--text-sec); font-size: 1.05rem; }
+
+  .diam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .column { display: grid; gap: 1rem; grid-template-rows: auto 1fr 1fr; }
+  .diam-card {
+    position: relative;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: var(--porcelain);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    overflow: hidden;
+  }
+  .diam-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orchid), var(--plum));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .diam-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(74,21,48,0.08); border-color: var(--orchid-light); }
+  .diam-card:hover::before { opacity: 1; }
+
+  .diam-no {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--orchid-text);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.04em;
+  }
+
+  .diam-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--plum);
+    margin-bottom: 0.6rem;
+  }
+
+  .diam-card p {
+    font-size: 0.92rem;
+    color: var(--text-sec);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .diam-grid { grid-template-columns: 1fr; max-width: 38rem; margin: auto; gap: 2rem; }
+    .column { grid-template-rows: auto; }
+  }
+</style>

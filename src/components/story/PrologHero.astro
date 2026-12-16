@@ -1,0 +1,291 @@
+---
+import StoryPhoto from './StoryPhoto.astro';
+import city from '../../assets/photography/kl.jpg';
+const MITOS = [
+  { salah: 'Kalau tak berdarah malam pertama, dah tak dara lah…', betul: 'Tiada ujian saintifik untuk "dara". Darah bukan bukti apa-apa.' },
+  { salah: 'Air sireh paling bagus untuk keputihan!', betul: 'Faraj membersihkan diri sendiri. Douching menaikkan risiko jangkitan.' },
+  { salah: 'Manjakani buat ketat balik, suami suka!', betul: 'Tiada bukti. Jamu dalam faraj boleh merosakkan tisu dan mengganggu flora semula jadi.' },
+  { salah: 'Sakit haid tu biasa, tahan sajalah.', betul: 'Sakit yang mengganggu harian boleh menjadi tanda endometriosis — dan ia boleh dirawat.' },
+  { salah: 'Jangan tanya benda macam tu, tak senonoh.', betul: 'Ilmu tentang tubuh sendiri ialah hak asasi, bukan topik lucah.' },
+];
+---
+
+<section class="prolog-hero" id="prolog-hero">
+  <StoryPhoto src={city} alt="" cover />
+  <div class="bg-petals" aria-hidden="true">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <path class="pt p1" d="M100 80Q150 40,185 90Q155 140,105 118Z" fill="#D065A5" opacity=".07"/>
+      <path class="pt p2" d="M660 60Q710 25,738 72Q710 118,662 100Z" fill="#D065A5" opacity=".05"/>
+      <path class="pt p3" d="M60 400Q108 358,138 395Q110 436,66 420Z" fill="#D065A5" opacity=".08"/>
+      <path class="pt p4" d="M700 440Q745 400,768 440Q745 480,702 464Z" fill="#D065A5" opacity=".05"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <!-- Left: headline -->
+    <div class="hero-text">
+      <p class="hero-eyebrow" data-anim="in">IsteriSihat</p>
+      <h1 data-anim="in">Kenapa<br/>kita diam?</h1>
+      <p class="hero-sub" data-anim="in">
+        Tubuh wanita masih dibincangkan dalam bisikan — atau tidak langsung.<br/>
+        Ini perlu berubah. Bermula di sini.
+      </p>
+      <div class="hero-cta" data-anim="in">
+        <a href="/kisah/anak/" class="btn-primary">Baca Kisah Aisyah</a>
+        <a href="/topik/" class="btn-ghost">Terus ke Topik</a>
+      </div>
+    </div>
+
+    <!-- Right: phone mockup with myth bubbles -->
+    <div class="hero-phone" aria-hidden="true">
+      <div class="phone-shell">
+        <div class="phone-top-bar">
+          <span class="pt-dot"></span><span class="pt-dot"></span><span class="pt-dot"></span>
+          <span class="pt-name">Keluarga Bahagia</span>
+        </div>
+        <div class="phone-bubbles" id="phone-bubbles">
+          {MITOS.map((m, i) => (
+            <div class="bubble-pair" style={`--i:${i}`}>
+              <div class="bubble myth">{m.salah}</div>
+              <div class="bubble fact">{m.betul}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Tatal</span>
+    <svg width="16" height="24" viewBox="0 0 16 24"><path d="M8 0v20M2 14l6 6 6-6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<style>
+  .prolog-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--plum);
+    overflow: hidden;
+    padding: calc(var(--header-h) + 2rem) 1.5rem 4rem;
+  }
+
+  .bg-petals { position: absolute; inset: 0; pointer-events: none; }
+  .bg-petals svg { width: 100%; height: 100%; }
+  .pt { animation: petalDrift 28s linear infinite; transform-origin: center; }
+  .p2 { animation-duration: 36s; animation-direction: reverse; }
+  .p3 { animation-duration: 22s; }
+  .p4 { animation-duration: 42s; animation-direction: reverse; }
+  @keyframes petalDrift { to { transform: rotate(360deg); } }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: var(--container);
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ── Text side ── */
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orchid);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    color: var(--porcelain);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--porcelain);
+    line-height: 1.75;
+    max-width: 46ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-full);
+    border: 1.5px solid rgba(252, 250, 246, 0.3);
+    color: var(--porcelain);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orchid); background: rgba(208, 101, 165, 0.1); }
+
+  /* ── Phone mockup ── */
+  .hero-phone { display: flex; justify-content: center; }
+
+  .phone-shell {
+    width: 280px;
+    background: #1a1a2e;
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(208,101,165,0.15);
+  }
+
+  .phone-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .pt-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+  .pt-name { margin-left: auto; font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+  .phone-bubbles {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 420px;
+    overflow: hidden;
+  }
+
+  .bubble-pair { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .bubble {
+    max-width: 85%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    animation: bubbleIn 0.4s var(--ease-spring) both;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+
+  .bubble.myth {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.75);
+    border-radius: 4px 16px 16px 16px;
+    align-self: flex-start;
+  }
+
+  .bubble.fact {
+    background: rgba(208, 101, 165, 0.25);
+    border: 1px solid rgba(208, 101, 165, 0.4);
+    color: rgba(252, 250, 246, 0.95);
+    border-radius: 16px 4px 16px 16px;
+    align-self: flex-end;
+    animation-delay: calc(var(--i) * 0.9s + 0.5s);
+  }
+
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── Scroll cue ── */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(252,250,246,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: scrollCue 2s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes scrollCue { 0%,100%{opacity:.3;transform:translateX(-50%) translateY(0)} 50%{opacity:.7;transform:translateX(-50%) translateY(6px)} }
+
+  /* ── Entrance animations ── */
+  [data-anim='in'] {
+    animation: heroFadeUp 0.8s var(--ease-spring) both;
+  }
+  .hero-eyebrow[data-anim='in'] { animation-delay: 0.1s; }
+  h1[data-anim='in'] { animation-delay: 0.25s; }
+  .hero-sub[data-anim='in'] { animation-delay: 0.4s; }
+  .hero-cta[data-anim='in'] { animation-delay: 0.55s; }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim='in'], .bubble, .pt { animation: none !important; opacity: 1 !important; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .hero-sub { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-phone { order: 1; }
+    .phone-shell { width: 240px; }
+  }
+</style>
+
+<script>
+  import { animate, createScope } from 'animejs';
+
+  createScope({ root: document.getElementById('prolog-hero')! }).add((self) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Phone shell drops in
+    animate('.hero-phone .phone-shell', {
+      translateY: [60, 0],
+      opacity: [0, 1],
+      duration: 900,
+      delay: 300,
+      ease: 'spring(1,80,8,0)',
+    });
+
+    // Myth bubbles appear sequentially then highlight on hover
+    const pairs = document.querySelectorAll<HTMLElement>('.bubble-pair');
+    pairs.forEach((pair) => {
+      const myth = pair.querySelector<HTMLElement>('.bubble.myth');
+      const fact = pair.querySelector<HTMLElement>('.bubble.fact');
+      if (!myth || !fact) return;
+      pair.addEventListener('mouseenter', () => {
+        animate(myth, { opacity: 0.4, duration: 200, ease: 'linear' });
+        animate(fact, { scale: [1, 1.04], duration: 250, ease: 'spring(1,120,10,0)' });
+      });
+      pair.addEventListener('mouseleave', () => {
+        animate(myth, { opacity: 1, duration: 200, ease: 'linear' });
+        animate(fact, { scale: 1, duration: 250, ease: 'spring(1,120,10,0)' });
+      });
+    });
+
+    // Scroll cue fades out when user scrolls
+    const cue = document.querySelector<HTMLElement>('.scroll-cue');
+    if (cue) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) cue.style.opacity = '0';
+      }, { passive: true, once: true });
+    }
+  });
+</script>

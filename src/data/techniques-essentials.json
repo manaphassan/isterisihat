@@ -1,0 +1,122 @@
+[
+  {
+    "id": "framing",
+    "nameMy": "Pembingkaian",
+    "nameEn": "Framing",
+    "category": "minda",
+    "categoryLabel": "Minda",
+    "desc": "Cara keseronokan bermula dari minda",
+    "stat": 95,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "surprise",
+    "nameMy": "Kejutan",
+    "nameEn": "Surprise",
+    "category": "minda",
+    "categoryLabel": "Minda",
+    "desc": "Cara mengekalkan sentuhan tak terduga",
+    "stat": 72,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "hinting",
+    "nameMy": "Bayangan",
+    "nameEn": "Hinting",
+    "category": "minda",
+    "categoryLabel": "Minda",
+    "desc": "Menggoda dan sesekali memanjakan",
+    "stat": 73,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "staging",
+    "nameMy": "Peringkat",
+    "nameEn": "Staging",
+    "category": "minda",
+    "categoryLabel": "Minda",
+    "desc": "Mengubah keseronokan mengikut masa",
+    "stat": 77,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "signaling",
+    "nameMy": "Isyarat",
+    "nameEn": "Signaling",
+    "category": "komunikasi",
+    "categoryLabel": "Komunikasi",
+    "desc": "Gaya membimbing dan maklum balas",
+    "stat": 96,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "rhythm",
+    "nameMy": "Irama",
+    "nameEn": "Rhythm",
+    "category": "komunikasi",
+    "categoryLabel": "Komunikasi",
+    "desc": "Gelung gerakan berpola",
+    "stat": 74,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "accenting",
+    "nameMy": "Penekanan",
+    "nameEn": "Accenting",
+    "category": "komunikasi",
+    "categoryLabel": "Komunikasi",
+    "desc": "Perhatian lebih pada sebahagian gerakan",
+    "stat": 37,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "edging",
+    "nameMy": "Kawalan",
+    "nameEn": "Edging",
+    "category": "komunikasi",
+    "categoryLabel": "Komunikasi",
+    "desc": "Mendekati dan menahan",
+    "stat": 67,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "orbiting",
+    "nameMy": "Mengorbit",
+    "nameEn": "Orbiting",
+    "category": "sentuhan-intim",
+    "categoryLabel": "Sentuhan Intim",
+    "desc": "Pelbagai cara gerakan bulatan",
+    "stat": 71,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "layering",
+    "nameMy": "Pelapisan",
+    "nameEn": "Layering",
+    "category": "sentuhan-intim",
+    "categoryLabel": "Sentuhan Intim",
+    "desc": "Sentuhan melalui kulit sekeliling",
+    "stat": 64,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "consistency",
+    "nameMy": "Konsistensi",
+    "nameEn": "Consistency",
+    "category": "sentuhan-intim",
+    "categoryLabel": "Sentuhan Intim",
+    "desc": "Mengekalkan sentuhan yang sama",
+    "stat": 65,
+    "iconType": "svg-inline"
+  },
+  {
+    "id": "multiples",
+    "nameMy": "Berganda",
+    "nameEn": "Multiples",
+    "category": "sentuhan-intim",
+    "categoryLabel": "Sentuhan Intim",
+    "desc": "Lebih lagi selepas kepekaan berlebihan",
+    "stat": 47,
+    "iconType": "svg-inline"
+  }
+]

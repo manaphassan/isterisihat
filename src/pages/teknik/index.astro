@@ -1,0 +1,293 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TechniqueCard from '../../components/TechniqueCard.astro';
+import AgeGate from '../../components/guide/AgeGate.astro';
+import IllustrationHero from '../../components/story/IllustrationHero.astro';
+import essentials from '../../data/techniques-essentials.json';
+import explore from '../../data/techniques-explore.json';
+import categories from '../../data/categories.json';
+
+function groupByCategory(techniques: any[]) {
+  const groups: Record<string, any[]> = {};
+  for (const t of techniques) {
+    if (!groups[t.category]) groups[t.category] = [];
+    groups[t.category].push(t);
+  }
+  return groups;
+}
+
+function getCategoryLabel(categoryId: string): string {
+  const cat = categories.find((c: any) => c.id === categoryId);
+  return cat?.labelMy ?? categoryId;
+}
+
+const essentialGroups = groupByCategory(essentials);
+const exploreGroups = groupByCategory(explore);
+
+const TABS = [
+  { id: 'asas', label: '12 Teknik Asas' },
+  { id: 'lanjutan', label: '24 Teknik Lanjutan' },
+];
+---
+
+<SiteLayout
+  title="Teknik — IsteriSihat"
+  description="36 teknik keseronokan wanita berasaskan kajian saintifik, dengan ilustrasi garisan animasi."
+  noindex={true}
+>
+  <section class="tk-hero">
+    <div class="tk-wrap tk-hero-inner">
+      <!-- Left: text + tabs -->
+      <div class="tk-hero-text">
+        <span class="section-label">Teknik</span>
+        <h1>36 Teknik Keseronokan Wanita</h1>
+        <p class="tk-lede">
+          Dikumpulkan daripada kajian kebangsaan terhadap ribuan wanita. Setiap teknik disertai statistik dan ilustrasi.
+        </p>
+
+        <!-- Animated tab switcher -->
+        <div class="tk-tabs" role="tablist" aria-label="Pilih set teknik">
+          {TABS.map((t) => (
+            <button
+              role="tab"
+              class:list={['tk-tab', { active: t.id === 'asas' }]}
+              data-tab={t.id}
+              aria-selected={t.id === 'asas' ? 'true' : 'false'}
+              aria-controls={`panel-${t.id}`}
+              id={`tab-${t.id}`}
+            >
+              {t.label}
+            </button>
+          ))}
+          <span class="tk-ink" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Right: couple illustration -->
+      <div class="tk-hero-illus" data-sensitif tabindex="0" aria-label="Ilustrasi garisan seorang lelaki dan wanita">
+        <IllustrationHero />
+      </div>
+    </div>
+  </section>
+
+  <AgeGate>
+    <!-- Panel: Asas -->
+    <section id="panel-asas" role="tabpanel" aria-labelledby="tab-asas" class="tk-panel tk-panel-active tk-wrap-outer">
+      <div class="tk-wrap">
+        {Object.entries(essentialGroups).map(([catId, techniques]) => (
+          <>
+            <h2 class="tk-cat-title">
+              <span class="tk-cat-line" aria-hidden="true"></span>
+              {getCategoryLabel(catId)}
+            </h2>
+            <div class="technique-grid">
+              {techniques.map((t: any) => (
+                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} stat={t.stat} />
+              ))}
+            </div>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <!-- Panel: Lanjutan -->
+    <section id="panel-lanjutan" role="tabpanel" aria-labelledby="tab-lanjutan" class="tk-panel tk-wrap-outer" hidden>
+      <div class="tk-wrap">
+        {Object.entries(exploreGroups).map(([catId, techniques]) => (
+          <>
+            <h2 class="tk-cat-title">
+              <span class="tk-cat-line" aria-hidden="true"></span>
+              {getCategoryLabel(catId)}
+            </h2>
+            <div class="technique-grid">
+              {techniques.map((t: any) => (
+                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} stat={t.stat} />
+              ))}
+            </div>
+          </>
+        ))}
+      </div>
+    </section>
+  </AgeGate>
+</SiteLayout>
+
+<style>
+  .tk-hero {
+    background: linear-gradient(180deg, var(--plum) 0%, #3A1028 100%);
+    padding: calc(var(--header-h) + 3rem) 0 0;
+    color: var(--porcelain);
+    overflow: hidden;
+  }
+  .tk-wrap { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
+  .tk-wrap-outer { padding: 3rem 0 5rem; }
+  .tk-hero .section-label { background: rgba(208,101,165,.18); color: var(--orchid); }
+
+  /* Two-column hero layout */
+  .tk-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: flex-end;
+  }
+  .tk-hero-text { padding-bottom: 2rem; }
+  .tk-hero-illus {
+    /* illustration viewBox is 800×460, right half has the figures */
+    overflow: hidden;
+    max-height: 340px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .tk-hero-illus :global(.couple-svg) {
+    width: 140%;
+    margin-left: -40%;
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0.6rem 0 0.75rem;
+  }
+  .tk-lede { font-size: 1.05rem; color: rgba(252,250,246,.65); max-width: 56ch; margin-bottom: 2rem; }
+
+  /* Tab switcher */
+  .tk-tabs {
+    position: relative;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(252,250,246,.1);
+    margin-bottom: 0;
+  }
+  .tk-tab {
+    position: relative;
+    background: none;
+    border: none;
+    color: rgba(252,250,246,.5);
+    font: 600 1rem var(--font-display);
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    transition: color .25s;
+    outline-offset: 4px;
+    z-index: 1;
+  }
+  .tk-tab.active,
+  .tk-tab:hover { color: var(--porcelain); }
+  .tk-tab.active { color: var(--orchid); }
+
+  /* Sliding ink bar */
+  .tk-ink {
+    position: absolute;
+    bottom: -1px;
+    height: 2px;
+    background: var(--orchid);
+    border-radius: 2px 2px 0 0;
+    transition: left .3s var(--ease-spring), width .3s var(--ease-spring);
+    z-index: 2;
+  }
+
+  /* Panels */
+  .tk-panel { display: none; }
+  .tk-panel-active { display: block; }
+
+  /* Category title */
+  .tk-cat-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orchid-text);
+    margin: 3rem 0 1.25rem;
+  }
+  .tk-cat-title:first-of-type { margin-top: 0; }
+  .tk-cat-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    border-radius: 1px;
+  }
+
+  @media (max-width: 860px) {
+    .tk-hero-inner { grid-template-columns: 1fr; }
+    .tk-hero-illus { display: none; }
+  }
+</style>
+
+<script>
+  import { animate } from 'animejs';
+
+  /* ── Tab switching with animated ink bar ── */
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tk-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.tk-panel');
+  const ink = document.querySelector<HTMLElement>('.tk-ink');
+
+  function moveInk(tab: HTMLButtonElement) {
+    if (!ink) return;
+    ink.style.left  = tab.offsetLeft + 'px';
+    ink.style.width = tab.offsetWidth + 'px';
+  }
+
+  // Set initial ink position
+  const firstActive = document.querySelector<HTMLButtonElement>('.tk-tab.active');
+  if (firstActive) moveInk(firstActive);
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab!;
+
+      // Update tab states
+      tabs.forEach((t) => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+
+      // Animate ink
+      moveInk(tab);
+
+      // Show correct panel
+      panels.forEach((p) => {
+        const isTarget = p.id === `panel-${target}`;
+        if (isTarget) {
+          p.removeAttribute('hidden');
+          p.classList.add('tk-panel-active');
+          // Animate cards in
+          const cards = p.querySelectorAll<HTMLElement>('.technique-card');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            animate(cards, {
+              opacity: [0, 1],
+              translateY: [24, 0],
+              duration: 500,
+              delay: (_, i) => i * 35,
+              ease: 'out(2)',
+            });
+          }
+        } else {
+          p.setAttribute('hidden', '');
+          p.classList.remove('tk-panel-active');
+        }
+      });
+    });
+  });
+
+  /* ── Animate stat bars on scroll into view ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const bar = e.target.querySelector<HTMLElement>('.tc-bar-fill');
+      if (bar) {
+        const target = bar.style.width;
+        bar.style.width = '0';
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animate(bar, { width: target, duration: 900, ease: 'out(3)', delay: 150 });
+        }
+      }
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.technique-card').forEach((c) => io.observe(c));
+</script>

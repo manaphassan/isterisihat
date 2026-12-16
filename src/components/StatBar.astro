@@ -1,0 +1,55 @@
+---
+interface Props {
+  value: number;
+  label?: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="stat-bar-wrap">
+  {label && <span class="stat-label">{label}</span>}
+  <div class="stat-track">
+    <div class="stat-fill" style={`width:${value}%`}></div>
+  </div>
+  <span class="stat-value">{value}%</span>
+</div>
+
+<style>
+  .stat-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-body);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 5em;
+  }
+
+  .stat-track {
+    flex: 1;
+    height: 6px;
+    background: var(--orchid-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--orchid), var(--orchid-text));
+    transition: width 0.8s var(--ease-spring);
+  }
+
+  .stat-value {
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--orchid);
+    min-width: 3em;
+    text-align: right;
+  }
+</style>

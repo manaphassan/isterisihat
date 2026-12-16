@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { KATEGORI, KATEGORI_INFO } from '../../data/kategori';
+import { topikUrl } from '../../lib/topik';
+
+const all = (await getCollection('topik')).sort((a, b) => a.data.susunan - b.data.susunan);
+const groups = KATEGORI.map((k) => ({ k, info: KATEGORI_INFO[k], items: all.filter((e) => e.data.kategori === k) })).filter(
+  (g) => g.items.length > 0,
+);
+---
+
+<SiteLayout title="Topik — IsteriSihat" description="Ensiklopedia kesihatan seksual wanita dalam Bahasa Malaysia.">
+  <section class="idx-hero">
+    <div class="wrap">
+      <span class="section-label">Ensiklopedia</span>
+      <h1>Semua topik</h1>
+      <p>Baca mengikut topik, dari tubuh dan haid hingga kehamilan. Topik bertanda <strong>18+</strong> untuk dewasa sahaja.</p>
+      <nav class="chips" aria-label="Kategori">
+        {groups.map((g) => <a href={`#${g.k}`}>{g.info.label}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'section-alt': i % 2 === 0 }]} id={g.k}>
+      <div class="wrap">
+        <header class="grp-head">
+          <h2>{g.info.label}</h2>
+          <p>{g.info.desc}</p>
+        </header>
+        <div class="grid">
+          {g.items.map((e) => (
+            <a href={topikUrl(e)} class="card">
+              <div class="card-tags">
+                {e.data.dewasa && <span class="t18">18+</span>}
+                {e.data.semakan.status === 'draf' && <span class="tdraft">Draf</span>}
+              </div>
+              <strong>{e.data.tajuk}</strong>
+              <span>{e.data.ringkasan}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</SiteLayout>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
+  .idx-hero {
+    padding: calc(var(--header-h) + 3.5rem) 0 3rem;
+    background: linear-gradient(180deg, var(--porcelain) 0%, var(--orchid-light) 100%);
+  }
+  h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.25rem); font-weight: 800; color: var(--plum); letter-spacing: -0.02em; margin: 0.75rem 0; }
+  .idx-hero p { max-width: 560px; color: var(--text-sec); font-size: 1.05rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .chips a {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-sec);
+  }
+  .chips a:hover { border-color: var(--orchid); color: var(--orchid-text); }
+
+  section[id] { scroll-margin-top: var(--header-h); }
+  .grp-head { margin-bottom: 1.5rem; }
+  .grp-head h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--plum); }
+  .grp-head p { color: var(--text-sec); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.4rem;
+    background: var(--porcelain);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--orchid); transform: translateY(-2px); }
+  .card strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--plum); }
+  .card > span { font-size: 0.9rem; color: var(--text-sec); }
+  .card-tags { display: flex; gap: 0.4rem; min-height: 1.2rem; }
+  .t18, .tdraft { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); }
+  .t18 { background: var(--plum); color: #fff; }
+  .tdraft { background: var(--amber-light); color: var(--amber); }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

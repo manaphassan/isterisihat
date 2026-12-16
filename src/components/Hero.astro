@@ -1,0 +1,129 @@
+---
+// Hero — Pioneer-plaque style contour figures. Each body is drawn as one half and mirrored.
+const W_HALF = "M0 0C-11 0 -18 9 -18 23C-18 37 -13 47 -6 51C-6 55 -7 59 -7 63C-14 68 -30 70 -38 76C-45 81 -48 92 -48 108C-48 124 -50 140 -51 154C-52 170 -54 186 -55 200C-57 210 -58 222 -55 230C-52 235 -47 234 -46 228C-45 218 -45 208 -45 200C-44 186 -42 170 -41 156C-40 140 -38 124 -35 110C-35 124 -32 140 -27 158C-25 170 -30 186 -37 200C-41 210 -38 226 -34 244C-30 262 -26 280 -25 296C-24 314 -24 330 -19 356C-17 364 -21 372 -24 378C-25 382 -20 384 -12 383C-8 382 -8 376 -9 368C-11 350 -12 330 -11 308C-10 296 -9 284 -8 270C-6 252 -4 236 0 226";
+const W_HAIR = "M0 -4C-14 -4 -23 8 -23 26C-24 46 -27 70 -30 92C-26 97 -20 95 -17 88C-14 72 -12 60 -12 50";
+const W_DETAIL = "M-6 70Q-18 74 -28 75M-24 298Q-18 302 -12 298";
+const W_ANAT = "M-31 108Q-31 128 -18 131Q-9 131 -6 121M-19.6 120a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M-14 210Q-6 220 0 226";
+const M_HALF = "M0 0C-12 0 -19 9 -19 24C-19 38 -15 48 -9 52C-9 56 -10 62 -10 66C-18 72 -38 74 -48 80C-56 85 -58 98 -58 114C-58 130 -59 146 -60 160C-61 176 -62 192 -62 206C-64 218 -65 232 -61 240C-58 245 -52 244 -51 238C-50 228 -50 216 -50 206C-49 192 -47 176 -46 162C-45 146 -44 128 -43 114C-42 136 -38 160 -34 182C-34 196 -37 210 -37 224C-37 242 -34 268 -30 300C-28 318 -29 338 -21 368C-19 376 -24 386 -27 391C-28 396 -20 397 -12 396C-8 395 -8 388 -9 378C-12 358 -14 334 -12 312C-11 300 -9 286 -8 270C-6 254 -4 244 0 236";
+const M_TOP = "M0 0C-12 0 -19 9 -19 24C-19 38 -15 48 -9 52C-9 56 -10 62 -10 66C-18 72 -36 74 -46 80";
+const M_ARM = "M-46 80C-60 78 -76 76 -88 78C-90 66 -91 52 -92 40C-86 36 -82 28 -84 22C-86 18 -90 20 -92 22C-92 14 -93 6 -96 0C-100 -4 -106 -2 -108 4C-110 14 -108 28 -107 40C-106 56 -106 74 -106 88C-106 98 -100 102 -92 100C-78 100 -60 102 -46 106";
+const M_SIDE = "M-46 106C-42 136 -38 160 -34 182C-34 196 -37 210 -37 224C-37 242 -34 268 -30 300C-28 318 -29 338 -21 368C-19 376 -24 386 -27 391C-28 396 -20 397 -12 396C-8 395 -8 388 -9 378C-12 358 -14 334 -12 312C-11 300 -9 286 -8 270C-6 254 -4 244 0 236";
+const M_DETAIL = "M-10 76Q-24 80 -38 80M-40 116Q-24 128 -6 120M-28 302Q-20 306 -13 302";
+const M_ANAT = "M-25.6 122a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M-15 214Q-7 224 0 230";
+const M_GEN = "M-4 228C-5 238 -5 248 -3 254C-1 257 1 257 3 254C5 248 5 238 4 228M-4 236C-11 238 -12 248 -7 252M4 236C11 238 12 248 7 252";
+const LINK = "M396 262Q422 246 448 262";
+---
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="bg-glow" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#D065A5" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#4A1530" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#bg-glow)"/>
+      <path class="petal" style="transform-origin:200px 150px" d="M180 100Q220 78,242 128Q220 170,178 150Q158 122,180 100Z" fill="#D065A5" opacity=".06"/>
+      <path class="petal p2" style="transform-origin:610px 110px" d="M590 75Q632 56,648 108Q628 148,586 128Q564 100,590 75Z" fill="#D065A5" opacity=".05"/>
+      <path class="petal p3" style="transform-origin:145px 420px" d="M118 388Q166 358,180 406Q160 448,118 428Q96 406,118 388Z" fill="#D065A5" opacity=".07"/>
+      <path class="petal p2" style="transform-origin:660px 460px" d="M636 428Q674 404,692 446Q672 486,632 466Q610 444,636 428Z" fill="#D065A5" opacity=".05"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-illustration" data-sensitif tabindex="0">
+      <svg viewBox="0 0 800 460" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ilustrasi garisan seorang lelaki dan wanita">
+        <!-- Man (left), waving -->
+        <g transform="translate(330 30)" stroke="rgba(252,250,246,.82)" stroke-width="2">
+          <path class="ln d1" pathLength="1" d={M_TOP}/>
+          <path class="ln d2" pathLength="1" d={M_SIDE}/>
+          <path class="ln d1" pathLength="1" d={M_HALF} transform="scale(-1 1)"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 -48 92;-5 -48 92;4 -48 92;0 -48 92" dur="1.8s" begin="2.6s" repeatCount="indefinite"/>
+            <path class="ln d2" pathLength="1" d={M_ARM}/>
+            <path class="dt" d="M-99 2V14M-103 3V16"/>
+          </g>
+          <path class="dt" d={M_DETAIL}/>
+          <path class="dt" d={M_DETAIL} transform="scale(-1 1)"/>
+          <path class="dt" d="M0 130V176M-1.6 186a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0"/>
+          <path class="an" d={M_ANAT}/>
+          <path class="an" d={M_ANAT} transform="scale(-1 1)"/>
+          <path class="an" d={M_GEN}/>
+        </g>
+
+        <!-- Woman (right) -->
+        <g transform="translate(510 42)" stroke="#D065A5" stroke-width="2.2">
+          <path class="ln d0" pathLength="1" d={W_HAIR}/>
+          <path class="ln d0" pathLength="1" d={W_HAIR} transform="scale(-1 1)"/>
+          <path class="ln d1" pathLength="1" d={W_HALF}/>
+          <path class="ln d1" pathLength="1" d={W_HALF} transform="scale(-1 1)"/>
+          <path class="dt" d={W_DETAIL}/>
+          <path class="dt" d={W_DETAIL} transform="scale(-1 1)"/>
+          <path class="dt" d="M-1.5 178a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+          <path class="an" d={W_ANAT}/>
+          <path class="an" d={W_ANAT} transform="scale(-1 1)"/>
+          <path class="an" d="M0 216V226"/>
+        </g>
+
+        <!-- Connection between the hands -->
+        <g class="link">
+          <path d={LINK} stroke="#D065A5" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
+          <circle r="3" fill="#D065A5"><animateMotion dur="2s" repeatCount="indefinite" path={LINK}/></circle>
+          <circle r="2" fill="#FCFAF6" opacity=".7"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path={LINK}/></circle>
+          <g class="heart">
+            <path d="M422 244c-3-5-11-4-11 2 0 5 6 9 11 13 5-4 11-8 11-13 0-6-8-7-11-2z" fill="#D065A5" opacity=".6"/>
+          </g>
+          <circle cx="422" cy="252" r="14" stroke="#D065A5" stroke-width=".8">
+            <animate attributeName="r" values="12;30;12" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".35;0;.35" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+
+    <h1>Rahsia yang ramai<br/>belum tahu.</h1>
+    <p class="hero-subtitle">Ada yang anda kenali. Kebanyakannya belum pun ada nama sehingga kajian ini dijalankan.</p>
+  </div>
+</section>
+
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:var(--plum);padding-top:64px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{width:100%;height:100%}
+.petal{animation:petalDrift 28s linear infinite}
+.p2{animation-duration:34s;animation-direction:reverse}
+.p3{animation-duration:24s}
+@keyframes petalDrift{to{transform:rotate(360deg)}}
+
+.hero-content{position:relative;z-index:2;max-width:880px;padding:2rem;width:100%}
+.hero-illustration{width:100%;max-width:620px;margin:0 auto 1.5rem}
+.hero-illustration svg{width:100%;height:auto;display:block}
+
+/* Contour draw-in */
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn 2.2s cubic-bezier(.65,0,.35,1) forwards}
+.d0{animation-delay:.1s}
+.d1{animation-delay:.35s}
+.d2{animation-delay:.8s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+
+.dt{stroke-width:1.2;opacity:0;animation:fadeIn .8s ease 2.2s forwards}
+@keyframes fadeIn{to{opacity:.45}}
+.an{stroke-width:1.6;opacity:0;animation:fadeAn .8s ease 2.2s forwards}
+@keyframes fadeAn{to{opacity:.85}}
+
+.link{opacity:0;animation:fadeIn2 .8s ease 2.4s forwards}
+@keyframes fadeIn2{to{opacity:1}}
+.heart{transform-box:fill-box;transform-origin:center;animation:heartPulse 2.2s ease-in-out infinite}
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:var(--font-weight-extrabold);line-height:1.1;color:var(--porcelain);letter-spacing:-.03em;opacity:0;animation:heroText .8s ease .6s forwards}
+.hero-subtitle{font-family:var(--font-body);font-size:clamp(1rem,2vw,1.2rem);color:rgba(252,250,246,.6);max-width:520px;margin:1.5rem auto 0;line-height:1.75;opacity:0;animation:heroText .8s ease .9s forwards}
+@keyframes heroText{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  .hero{padding-top:80px;min-height:auto;padding-bottom:3rem}
+  .hero-illustration{max-width:100%}
+  h1{font-size:clamp(2rem,8vw,3rem)}
+}
+</style>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  semakan: { status: 'draf' | 'disemak'; oleh?: string; tarikh?: Date };
+}
+const { semakan } = Astro.props;
+const tarikh = semakan.tarikh?.toLocaleDateString('ms-MY', { month: 'long', year: 'numeric' });
+---
+
+{semakan.status === 'disemak' ? (
+  <p class="badge ok">✓ Disemak oleh {semakan.oleh} · {tarikh}</p>
+) : (
+  <p class="badge draft">Draf · belum disemak doktor</p>
+)}
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-full);
+  }
+  .ok { color: var(--sage); background: var(--sage-light); }
+  .draft { color: var(--amber); background: var(--amber-light); }
+</style>

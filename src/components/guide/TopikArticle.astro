@@ -1,0 +1,194 @@
+---
+import { render, getEntries, getCollection, type CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AgeGate from './AgeGate.astro';
+import Passthrough from './Passthrough.astro';
+import ReviewBadge from './ReviewBadge.astro';
+import References from './References.astro';
+import Cite from './Cite.astro';
+import MythFact from './MythFact.astro';
+import Callout from './Callout.astro';
+import StatRow from './StatRow.astro';
+import StatFigure from './StatFigure.astro';
+import HelpLines from './HelpLines.astro';
+import FgmTypesDiagram from './FgmTypesDiagram.astro';
+import { KATEGORI_INFO, BABAK_LABEL } from '../../data/kategori';
+import { topikUrl } from '../../lib/topik';
+import '../../styles/prose.css';
+
+interface Props {
+  entry: CollectionEntry<'topik'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+
+// Cite.astro reads this to number citations in frontmatter order.
+Astro.locals.citeOrder = data.rujukan.map((r) => r.id);
+const refs = await getEntries(data.rujukan);
+
+const all = (await getCollection('topik')).sort((a, b) => a.data.susunan - b.data.susunan);
+const i = all.findIndex((e) => e.id === entry.id);
+const prev = all[i - 1];
+const next = all[i + 1];
+const related = all.filter((e) => e.data.kategori === data.kategori && e.id !== entry.id);
+const toc = headings.filter((h) => h.depth === 2);
+
+const components = { Cite, MythFact, Callout, StatRow, StatFigure, HelpLines, FgmTypesDiagram };
+const Wrap = data.dewasa ? AgeGate : Passthrough;
+---
+
+<SiteLayout title={`${data.tajuk} — IsteriSihat`} description={data.ringkasan} noindex={data.dewasa}>
+  <article class="topik">
+    <header class="topik-hero">
+      <div class="topik-wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/topik/">Topik</a>
+          <span aria-hidden="true">›</span>
+          <a href={`/topik/#${data.kategori}`}>{KATEGORI_INFO[data.kategori].label}</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{data.tajuk}</span>
+        </nav>
+        <div class="tags">
+          {data.dewasa && <span class="tag tag-18">18+</span>}
+          {data.babak.map((b) => <span class="tag">{BABAK_LABEL[b]}</span>)}
+        </div>
+        <h1>{data.tajuk}</h1>
+        <p class="lede">{data.ringkasan}</p>
+        <ReviewBadge semakan={data.semakan} />
+      </div>
+    </header>
+
+    <Wrap>
+      <div class="topik-wrap topik-body">
+        <div class="prose">
+          {data.amaranKandungan && <p class="cw"><strong>Amaran kandungan:</strong> {data.amaranKandungan}</p>}
+          <Content components={components} />
+          <References entries={refs} />
+        </div>
+        {toc.length > 1 && (
+          <aside class="toc" aria-label="Kandungan halaman">
+            <p class="toc-title">Dalam halaman ini</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </aside>
+        )}
+      </div>
+    </Wrap>
+
+    <footer class="topik-foot">
+      <div class="topik-wrap">
+        {related.length > 0 && (
+          <section class="related">
+            <h2>Topik berkaitan</h2>
+            <div class="related-grid">
+              {related.map((r) => (
+                <a href={topikUrl(r)} class="rcard">
+                  {r.data.dewasa && <span class="tag tag-18">18+</span>}
+                  <strong>{r.data.tajuk}</strong>
+                  <span>{r.data.ringkasan}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        <nav class="pager" aria-label="Topik sebelum dan seterusnya">
+          {prev ? <a href={topikUrl(prev)} class="pg prev"><span>← Sebelumnya</span><strong>{prev.data.tajuk}</strong></a> : <span />}
+          {next && <a href={topikUrl(next)} class="pg next"><span>Seterusnya →</span><strong>{next.data.tajuk}</strong></a>}
+        </nav>
+      </div>
+    </footer>
+  </article>
+</SiteLayout>
+
+<style>
+  .topik-wrap { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
+
+  .topik-hero {
+    padding: calc(var(--header-h) + 3rem) 0 2.5rem;
+    background: linear-gradient(180deg, var(--porcelain) 0%, var(--orchid-light) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .crumbs a { color: var(--orchid-text); }
+  .crumbs a:hover { text-decoration: underline; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    color: var(--orchid-text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .tag-18 { color: #fff; background: var(--plum); border-color: var(--plum); }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--plum);
+    max-width: 22ch;
+  }
+  .lede { font-size: 1.15rem; color: var(--text-sec); max-width: var(--measure); margin: 1rem 0 1.25rem; line-height: 1.65; }
+
+  .topik-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+  .cw {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--amber-light);
+    color: #6b3a10 !important;
+    font-size: 0.92rem;
+  }
+
+  .toc { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .toc-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .toc ol { list-style: none; border-left: 2px solid var(--border); }
+  .toc li a { display: block; padding: 0.35rem 0 0.35rem 0.9rem; margin-left: -2px; border-left: 2px solid transparent; font-size: 0.88rem; color: var(--text-sec); }
+  .toc li a:hover { color: var(--orchid-text); border-left-color: var(--orchid); }
+
+  .topik-foot { background: var(--surface); border-top: 1px solid var(--border); padding: 3rem 0; }
+  .related h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--plum); margin-bottom: 1rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .rcard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--porcelain);
+    transition: border-color 0.2s;
+  }
+  .rcard:hover { border-color: var(--orchid); }
+  .rcard strong { font-family: var(--font-display); color: var(--plum); }
+  .rcard span:not(.tag) { font-size: 0.85rem; color: var(--text-sec); }
+
+  .pager { display: flex; justify-content: space-between; gap: 1rem; }
+  .pg { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border); max-width: 48%; }
+  .pg:hover { border-color: var(--orchid); }
+  .pg span { font-size: 0.8rem; color: var(--text-muted); }
+  .pg strong { font-family: var(--font-display); color: var(--plum); }
+  .next { margin-left: auto; text-align: right; }
+
+  @media (max-width: 1024px) {
+    .topik-body { grid-template-columns: 1fr; gap: 0; }
+    .toc { display: none; }
+    .related-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .related-grid { grid-template-columns: 1fr; }
+    .pager { flex-direction: column; }
+    .pg { max-width: none; }
+  }
+</style>

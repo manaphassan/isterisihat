@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/site/SiteHeader.astro';
+import SiteFooter from '../../components/site/SiteFooter.astro';
+import PositionCard from '../../components/PositionCard.astro';
+import positions from '../../data/positions.json';
+
+const sections = [
+  { id: 'asas', label: 'Kategori 1', title: 'Posisi Asas', sub: 'Titik permulaan yang selesa dan mudah untuk dikuasai' },
+  { id: 'wanita-atas', label: 'Kategori 2', title: 'Wanita Di Atas', sub: 'Anda menentukan kedalaman, sudut dan irama' },
+  { id: 'belakang', label: 'Kategori 3', title: 'Dari Belakang', sub: 'Sudut berbeza untuk rangsangan titik-G yang lebih tepat' },
+  { id: 'sisi', label: 'Kategori 4', title: 'Berbaring Sisi', sub: 'Santai, rapat dan penuh keintiman' },
+  { id: 'duduk', label: 'Kategori 5', title: 'Duduk & Berdiri', sub: 'Berdepan, rapat dan bertenaga' },
+  { id: 'kreatif', label: 'Kategori 6', title: 'Kreatif', sub: 'Untuk pasangan yang mahu mencuba sesuatu yang baharu' },
+];
+
+const tips = [
+  ['Komunikasi terbuka', 'Beritahu pasangan apa yang terasa nikmat. Panduan tanpa rasa malu ialah kunci utama kepuasan.'],
+  ['Pemanasan yang cukup', 'Luangkan 15-20 minit. Rangsangan klitoral sebelum penembusan meningkatkan kepekaan.'],
+  ['Gunakan pelincir', 'Pelincir berasaskan air mengurangkan geseran tidak selesa. Ia alat keseronokan, bukan tanda masalah.'],
+  ['Bantal ubah sudut', 'Bantal di bawah pinggul mengubah sudut penembusan dengan ketara.'],
+  ['Kekalkan irama', 'Apabila sesuatu terasa nikmat, kekalkan. Ramai wanita perlukan rangsangan konsisten untuk mencapai puncak.'],
+  ['Rangsangan berganda', 'Gabungkan penembusan dengan sentuhan klitoral. Majoriti wanita memerlukannya untuk orgasme.'],
+];
+
+const sources = [
+  ['Men\u2019s Health \u2014 G-Spot Positions', 'https://www.menshealth.com/sex-women/g23458984/sex-positions-to-stimulate-g-spot/'],
+  ['SELF \u2014 G-Spot Sex Positions', 'https://www.self.com/story/g-spot-sex-positions'],
+  ['Bad Girls Bible \u2014 Female Orgasm Positions', 'https://badgirlsbible.com/best-sex-positions-for-female-orgasm'],
+  ['Women\u2019s Health \u2014 Deep Sex Positions', 'https://www.womenshealthmag.com/sex-and-love/a19997457/11-positions-for-crazy-deep-sex/'],
+  ['Promescent \u2014 Positions to Last Longer', 'https://www.promescent.com/blogs/learn/sex-positions-to-last-longer'],
+  ['Lynk Pleasure \u2014 Female Orgasm Positions', 'https://lynkpleasure.com/blogs/knowledge-center/best-sex-positions-for-female-orgasm'],
+  ['Durex UK \u2014 Positions for First Time', 'https://www.durex.co.uk/blogs/explore-sex/5-sex-positions-to-try-for-your-first-time'],
+];
+---
+
+<BaseLayout
+  title="24 Posisi Terbaik Untuk Kepuasan Wanita — IsteriSihat"
+  description="24 posisi intim yang memberi tumpuan kepada kepuasan wanita, lengkap dengan ilustrasi siluet beranimasi."
+>
+  <SiteHeader />
+
+  <section class="pos-hero">
+    <div class="section-container">
+      <h1>24 Posisi Terbaik Untuk<br />Kepuasan Wanita</h1>
+      <p class="subtitle">
+        Dipilih berdasarkan rangsangan titik-G, klitoris, kedalaman dan kawalan wanita.
+        Setiap posisi disertai ilustrasi siluet beranimasi.
+      </p>
+    </div>
+  </section>
+
+  <nav class="pos-nav" aria-label="Kategori posisi">
+    <div class="pos-nav-inner">
+      {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </div>
+  </nav>
+
+  {sections.map((s, i) => (
+    <section class:list={['section', { 'section-alt': i % 2 === 0 }]} id={s.id}>
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">{s.label}</span>
+          <h2>{s.title}</h2>
+          <p>{s.sub}</p>
+        </div>
+        <div class="position-grid">
+          {positions.filter((p) => p.category === s.id).map((p) => <PositionCard {...p} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section-dark">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Petua</span>
+        <h2 class="on-dark">Petua Untuk Kepuasan Maksimum</h2>
+      </div>
+      <div class="tips-grid">
+        {tips.map(([t, d]) => (
+          <div class="tip">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sources">
+    <div class="section-container">
+      <h3>Sumber Rujukan</h3>
+      <ul>
+        {sources.map(([label, href]) => (
+          <li><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
+        ))}
+      </ul>
+      <p class="disclaimer">
+        Kandungan ini bersifat pendidikan dan bukan nasihat perubatan. Sentiasa utamakan persetujuan,
+        keselesaan dan komunikasi bersama pasangan. Dewasa 18+ sahaja.
+      </p>
+    </div>
+  </section>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .pos-hero {
+    padding: 10rem 1.5rem 4rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--porcelain) 0%, var(--orchid-light) 100%);
+  }
+  .pos-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--plum);
+    margin-bottom: 1.25rem;
+  }
+  .subtitle {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-sec);
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .pos-nav {
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .pos-nav-inner {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .pos-nav a {
+    white-space: nowrap;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-sec);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pos-nav a:hover {
+    background: var(--orchid-light);
+    color: var(--orchid-text);
+  }
+
+  section[id] { scroll-margin-top: 130px; }
+
+  .position-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .on-dark { color: var(--porcelain); }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .tip {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+  .tip h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--orchid);
+  }
+  .tip p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(252, 250, 246, 0.8);
+  }
+
+  .sources { padding: 3rem 0; }
+  .sources h3 { font-size: 1rem; margin-bottom: 1rem; }
+  .sources ul { list-style: none; columns: 2; column-gap: 2rem; }
+  .sources li { font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .sources a { color: var(--orchid-text); text-decoration: underline; }
+  .disclaimer {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    max-width: 640px;
+  }
+
+  @media (max-width: 1024px) {
+    .position-grid, .tips-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .pos-hero { padding: 8rem 1rem 3rem; }
+    .position-grid, .tips-grid { grid-template-columns: 1fr; }
+    .pos-nav-inner { justify-content: flex-start; }
+    .sources ul { columns: 1; }
+  }
+</style>

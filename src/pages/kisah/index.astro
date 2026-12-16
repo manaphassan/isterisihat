@@ -1,0 +1,160 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import KisahNav from '../../components/story/KisahNav.astro';
+import { KISAH, kisahUrl } from '../../data/kisah';
+---
+
+<SiteLayout
+  title="Kisah Aisyah — IsteriSihat"
+  description="Ikuti kisah Aisyah dari kanak-kanak hingga opah — perjalanan kesihatan seksual wanita Malaysia."
+>
+  <section class="kisah-hero">
+    <div class="wrap">
+      <span class="section-label">Kisah</span>
+      <h1>Kisah Aisyah</h1>
+      <p class="lede">
+        Ikuti perjalanan seorang wanita Malaysia — dari haid pertama di tandas sekolah
+        hingga malam dia akhirnya bercerita kepada cucunya.
+        Ini bukan kisah seorang sahaja.
+      </p>
+    </div>
+  </section>
+
+  <section class="kisah-list">
+    <div class="wrap">
+      <KisahNav />
+
+      <div class="char-strip">
+        <div class="char-row">
+          <div class="char-node">
+            <div class="char-dot ch-aisyah"></div>
+            <span>Aisyah</span>
+          </div>
+          <div class="char-node">
+            <div class="char-dot ch-mak"></div>
+            <span>Mak Rohani</span>
+          </div>
+          <div class="char-node">
+            <div class="char-dot ch-opah"></div>
+            <span>Opah Zainab</span>
+          </div>
+          <div class="char-node">
+            <div class="char-dot ch-mei"></div>
+            <span>Mei Ling</span>
+          </div>
+          <div class="char-node">
+            <div class="char-dot ch-priya"></div>
+            <span>Dr. Priya</span>
+          </div>
+        </div>
+        <p class="char-note">Watak-watak dalam kisah ini mencerminkan kepelbagaian Malaysia.</p>
+      </div>
+
+      <!-- Full babak cards -->
+      <div class="babak-full">
+        {KISAH.map((b, i) => (
+          <div class:list={['bf-row', { 'bf-flip': i % 2 !== 0, 'bf-tbd': !b.siap }]}>
+            <div class="bf-visual" aria-hidden="true">
+              <div class="bf-swatch" style={`background:var(--palet-${b.palet})`}>
+                <span class="bf-no">{`0${b.no}`}</span>
+                <span class="bf-masa">{b.masa}</span>
+              </div>
+            </div>
+            <div class="bf-content">
+              <div class="bf-tags">
+                <span class="bf-babak">Babak {b.no}</span>
+                <span class="bf-usia">{b.umur}</span>
+              </div>
+              <h2>{b.tajuk}</h2>
+              <p class="bf-label">{b.label} · {b.tempat}</p>
+              <p class="bf-ring">{b.ringkasan}</p>
+              {b.siap ? (
+                <a href={kisahUrl(b)} class="btn-primary">Baca sekarang →</a>
+              ) : (
+                <p class="bf-coming">Sedang ditulis — akan datang tidak lama lagi.</p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
+
+  .kisah-hero {
+    padding: calc(var(--header-h) + 3.5rem) 0 3rem;
+    background: linear-gradient(180deg, var(--plum) 0%, #3A1028 100%);
+    color: var(--porcelain);
+  }
+  .kisah-hero .section-label { background: rgba(208,101,165,.2); color: var(--orchid); }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0.6rem 0 1rem;
+  }
+  .lede { font-size: 1.1rem; color: rgba(252,250,246,.7); max-width: 56ch; line-height: 1.75; }
+
+  .kisah-list { padding: 3rem 0 5rem; }
+
+  /* character strip */
+  .char-strip { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .char-row { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 0.6rem; }
+  .char-node { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-sec); font-weight: 500; }
+  .char-dot { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border); }
+  .ch-aisyah { background: linear-gradient(135deg,#D065A5,#A63A7C); }
+  .ch-mak    { background: linear-gradient(135deg,#9B59B6,#6C3483); }
+  .ch-opah   { background: linear-gradient(135deg,#4A1530,#2A0C1C); }
+  .ch-mei    { background: linear-gradient(135deg,#E74C3C,#C0392B); }
+  .ch-priya  { background: linear-gradient(135deg,#2ECC71,#1A8A4A); }
+  .char-note { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* full babak rows */
+  .babak-full { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 3rem; }
+  .bf-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2rem;
+    background: var(--porcelain);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: box-shadow 0.3s;
+  }
+  .bf-row:not(.bf-tbd):hover { box-shadow: 0 8px 32px rgba(74,21,48,0.08); }
+  .bf-flip { direction: rtl; }
+  .bf-flip > * { direction: ltr; }
+  .bf-tbd { opacity: 0.6; }
+
+  .bf-swatch {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+  .bf-no { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: rgba(255,255,255,0.3); line-height: 1; }
+  .bf-masa { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-style: italic; }
+
+  .bf-tags { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .bf-babak, .bf-usia {
+    font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full); background: var(--orchid-light); color: var(--orchid-text);
+  }
+  .bf-content h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: var(--plum); letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .bf-label { font-size: 0.85rem; color: var(--orchid-text); font-weight: 600; margin-bottom: 0.6rem; }
+  .bf-ring { color: var(--text-sec); line-height: 1.65; margin-bottom: 1.25rem; }
+  .bf-coming { font-size: 0.88rem; color: var(--text-muted); font-style: italic; }
+
+  @media (max-width: 860px) {
+    .bf-row, .bf-flip { grid-template-columns: 1fr; direction: ltr; }
+    .bf-swatch { aspect-ratio: 16/5; }
+  }
+</style>

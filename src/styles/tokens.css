@@ -1,0 +1,124 @@
+/* ============================================================
+   DESIGN TOKENS — IsteriSihat
+   CSS custom properties for the entire design system.
+   60/30/10 brand split: Plum · Black · Orchid
+   ============================================================ */
+
+:root {
+
+  /* --------------------------------------------------------
+     Brand Palette
+     60 % Foundation · 30 % Structure · 10 % Accent
+     -------------------------------------------------------- */
+
+  /* Foundation (60 %) */
+  --plum:            #4A1530;
+  --porcelain:       #FCFAF6;
+
+  /* Structure (30 %) */
+  --black:           #1C1C1C;
+
+  /* Accent (10 %) */
+  --orchid:          #D065A5;
+  --orchid-text:     #A63A7C;   /* accessible on white */
+
+
+  /* --------------------------------------------------------
+     Derived / Semantic Colours
+     -------------------------------------------------------- */
+  --orchid-light:    #F9EEF5;   /* card bg, badge bg          */
+  --orchid-glow:     rgba(208, 101, 165, 0.3); /* SVG glows   */
+  --plum-light:      #6B1A3A;   /* subtle dark section bg      */
+
+  --surface:         #FFFFFF;
+  --border:          #E8E0E5;
+
+  --text:            #1C1C1C;
+  --text-sec:        #4A3F47;
+  --text-muted:      #8E7E88;
+
+  /* Semantic signals (guide) */
+  --sage:            #3F7D6B;   /* Fakta / sains          */
+  --sage-light:      #E8F2EE;
+  --amber:           #B5651D;   /* Jumpa doktor / amaran  */
+  --amber-light:     #FBF0E4;
+  --danger:          #A3302A;   /* Mitos                  */
+  --danger-light:    #FBEAE8;
+
+  /* Story palettes — time of day per life stage */
+  --palet-subuh:     #F9EEF5;
+  --palet-pagi:      #F3D9E8;
+  --palet-tengahari: #D065A5;
+  --palet-petang:    #E0A46A;
+  --palet-senja:     #6B1A3A;
+  --palet-malam:     #2A0C1C;
+
+
+  /* --------------------------------------------------------
+     Typography
+     -------------------------------------------------------- */
+  --font-display:          'Poppins', sans-serif;
+  --font-body:             'Inter', sans-serif;
+
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+
+  /* --------------------------------------------------------
+     Spacing Scale (4 px base)
+     -------------------------------------------------------- */
+  --space-1:   0.25rem;   /*  4 px  */
+  --space-2:   0.5rem;    /*  8 px  */
+  --space-3:   0.75rem;   /* 12 px  */
+  --space-4:   1rem;      /* 16 px  */
+  --space-5:   1.25rem;   /* 20 px  */
+  --space-6:   1.5rem;    /* 24 px  */
+  --space-7:   1.75rem;   /* 28 px  */
+  --space-8:   2rem;      /* 32 px  */
+  --space-9:   2.25rem;   /* 36 px  */
+  --space-10:  2.5rem;    /* 40 px  */
+  --space-11:  2.75rem;   /* 44 px  */
+  --space-12:  3rem;      /* 48 px  */
+  --space-13:  3.25rem;   /* 52 px  */
+  --space-14:  3.5rem;    /* 56 px  */
+  --space-15:  3.75rem;   /* 60 px  */
+  --space-16:  4rem;      /* 64 px  */
+
+
+  /* --------------------------------------------------------
+     Border Radius
+     -------------------------------------------------------- */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-full: 9999px;
+
+
+  /* --------------------------------------------------------
+     Layout
+     -------------------------------------------------------- */
+  --container:      1200px;
+  --container-wide: 1440px;
+  --measure:        65ch;
+  --header-h:       64px;
+
+  --z-sticky:  10;
+  --z-rail:    50;
+  --z-header:  100;
+  --z-dialog:  200;
+  --z-gate:    300;
+
+
+  /* --------------------------------------------------------
+     Transitions & Easing
+     -------------------------------------------------------- */
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring:   cubic-bezier(0.22, 1.00, 0.36, 1);
+
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   600ms;
+}

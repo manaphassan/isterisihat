@@ -1,0 +1,43 @@
+---
+const zones = [
+  ['perut', 'Bawah perut', 'Adakah rasa kejang di tengah atau lebih kuat di sebelah?'],
+  ['belakang', 'Belakang bawah', 'Adakah sakit menjalar ke belakang? Bila ia bermula?'],
+  ['paha', 'Paha', 'Adakah sakit menjalar ke paha hingga susah berjalan atau bersukan?'],
+];
+---
+<fieldset>
+  <legend>Di mana rasa sakit?</legend>
+  <p>Pilih satu atau lebih tempat untuk berlatih menerangkan sakit kepada doktor. Peta ini tidak menentukan punca sakit.</p>
+  <div class="map">
+    <svg viewBox="0 0 260 215" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      {['Hadapan','Belakang'].map((title,i) => (
+        <g transform={`translate(${i*130} 0)`}>
+          <text x="65" y="17" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">{title}</text>
+          <path d="M32 32Q40 60 24 92Q17 112 29 193H56L65 128L74 193H101Q113 112 106 92Q90 60 98 32M24 92H106M26 100H104" />
+          {i ? <rect class="back" x="37" y="60" width="56" height="30" rx="10"/> : <>
+            <circle cx="65" cy="52" r="2"/>
+            <ellipse class="belly" cx="65" cy="79" rx="25" ry="15"/>
+            <path class="legs" d="M29 118H58L51 176H34ZM72 118H101L96 176H79Z"/>
+          </>}
+        </g>
+      ))}
+    </svg>
+    <div>
+      {zones.map(([id,title,prompt]) => (
+        <label><input type="checkbox" value={id} /> {title}<span>{prompt}</span></label>
+      ))}
+    </div>
+  </div>
+</fieldset>
+<style>
+  fieldset { padding:1rem; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); color:var(--plum); }
+  legend { font:700 1.1rem var(--font-display); }
+  .map { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; align-items:center; }
+  svg { width:100%; max-width:260px; margin:auto; }
+  .belly,.back,.legs { fill:var(--orchid-light); stroke-dasharray:3 4; }
+  .map:has([value=perut]:checked) .belly,.map:has([value=belakang]:checked) .back,.map:has([value=paha]:checked) .legs { fill:var(--orchid); stroke-dasharray:none; }
+  label { display:block; cursor:pointer; padding:.65rem; font-weight:600; }
+  input { accent-color:var(--plum); }
+  span { display:none; font-size:.9rem; font-weight:400; }
+  input:checked + span { display:block; }
+</style>

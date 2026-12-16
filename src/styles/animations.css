@@ -1,0 +1,213 @@
+/* ============================================================
+   ANIMATIONS — IsteriSihat
+   Keyframes & utility classes.
+   Grouped: hand-drawn · organic · entrances · demos · utils
+   ============================================================ */
+
+
+/* ==========================================================
+   1. HAND-DRAWN FEEL
+   ========================================================== */
+
+/* Stroke reveal — pair with stroke-dasharray/dashoffset on SVG */
+@keyframes handDraw {
+  0%   { stroke-dashoffset: 1000; opacity: 0.6; }
+  50%  { opacity: 1; }
+  60%  { stroke-dashoffset: 200; transform: rotate(0.3deg); }
+  80%  { transform: rotate(-0.2deg); }
+  100% { stroke-dashoffset: 0; opacity: 1; transform: rotate(0deg); }
+}
+
+/* Soft brush-stroke entrance */
+@keyframes brushStroke {
+  0%   { opacity: 0; transform: scale(0.98) rotate(-0.5deg); }
+  60%  { opacity: 0.8; transform: scale(1.01) rotate(0.2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Ink spreading from centre */
+@keyframes inkBleed {
+  0%   { opacity: 0; transform: scale(0.4); }
+  40%  { opacity: 0.7; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================
+   2. ORGANIC MOTION  (technique icons / decorative)
+   ========================================================== */
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  50%      { opacity: 1;   transform: scale(1.08); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ==========================================================
+   3. BOLD ENTRANCES  (scroll-triggered)
+   ========================================================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Line-reveal via clip-path */
+@keyframes revealDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Cascading card entrances (combine with animation-delay) */
+@keyframes staggerFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ==========================================================
+   4. POSITION / TECHNIQUE DEMO
+   ========================================================== */
+
+@keyframes gentleRock {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes gentleRise {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes gentleSlide {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(4px); }
+}
+
+/* SVG circle glow pulse */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; r: 8; }
+  50%      { opacity: 0.6; r: 14; }
+}
+
+/* Complex rocking ride (e.g. birthing ball demo) */
+@keyframes rideUp {
+  0%   { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-8px) rotate(2deg); }
+  50%  { transform: translateY(-3px) rotate(-1deg); }
+  75%  { transform: translateY(-10px) rotate(1.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.5; }
+}
+
+
+/* ==========================================================
+   5. UTILITY CLASSES
+   ========================================================== */
+
+/* Organic motion helpers */
+.anim-pulse   { animation: pulse   2s ease-in-out infinite; }
+.anim-breathe { animation: breathe 3s ease-in-out infinite; }
+.anim-orbit   { animation: orbit   6s linear infinite; }
+.anim-wave    { animation: wave    2s ease-in-out infinite; }
+.anim-bounce  { animation: bounce  1.4s ease-in-out infinite; }
+.anim-sway    { animation: sway    2.5s ease-in-out infinite; }
+.anim-flicker { animation: flicker 1.8s ease-in-out infinite; }
+.anim-spin    { animation: spin    1.5s linear infinite; }
+
+/* Scroll-triggered entrance — start invisible, animated by IO */
+.anim-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-spring),
+              transform var(--duration-slow) var(--ease-spring);
+}
+
+.anim-fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SVG stroke draw */
+.anim-draw {
+  animation: handDraw 1.6s var(--ease-spring) forwards;
+}
+
+/* Clip-path line reveal */
+.anim-reveal {
+  animation: revealDraw 0.8s var(--ease-spring) forwards;
+}
+
+
+/* ==========================================================
+   Respect reduced-motion preference
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

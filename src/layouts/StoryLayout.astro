@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import StageRail from '../components/story/StageRail.astro';
+import type { BabakInfo } from '../data/kisah';
+
+interface Props {
+  title: string;
+  description?: string;
+  babak: BabakInfo;
+}
+
+const { title, description, babak } = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <div class="story-root" data-palet={babak.palet} style={`--palet-active: var(--palet-${babak.palet})`}>
+    <SiteHeader />
+    <StageRail semasa={babak} />
+    <main id="kandungan">
+      <slot />
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>
+
+<style>
+  .story-root {
+    --bg-scene: var(--palet-active);
+    min-height: 100vh;
+  }
+</style>

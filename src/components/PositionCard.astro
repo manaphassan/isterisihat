@@ -1,0 +1,96 @@
+---
+import { poses } from '../data/poses';
+import { renderPose } from '../lib/figure';
+
+interface Props {
+  id: string;
+  nameMy: string;
+  nameEn: string;
+  desc: string;
+  benefits: string[];
+  difficulty: number;
+  satisfaction: number;
+}
+
+const { id, nameMy, nameEn, desc, benefits, difficulty, satisfaction } = Astro.props;
+
+const art = poses[id] ? renderPose(poses[id], nameMy) : '';
+
+const benefitLabels: Record<string, string> = {
+  gspot: 'Titik-G',
+  clitoral: 'Klitoral',
+  deep: 'Dalam',
+  intimate: 'Intim',
+  control: 'Kawalan',
+};
+
+const dots = Array.from({ length: 5 }, (_, i) => i < difficulty);
+---
+
+<div class="pos-card anim-on-scroll" data-position={id}>
+  <div class="pos-visual">
+    <div class="pos-dots">
+      {dots.map(active => <span class:list={['dot', { active }]} />)}
+    </div>
+    <div class="pos-icon-wrap" set:html={art} />
+  </div>
+
+  <div class="pos-body">
+    <h3>{nameMy}</h3>
+    <p class="pos-en">{nameEn}</p>
+    <p class="pos-desc">{desc}</p>
+
+    <div class="pos-tags">
+      {benefits.map(b => <span class={`tag tag-${b}`}>{benefitLabels[b] ?? b}</span>)}
+    </div>
+
+    <div class="pos-meter">
+      <span class="meter-label">Kepuasan</span>
+      <div class="meter-track"><div class="meter-fill" style={`width:${satisfaction}%`}/></div>
+      <span class="meter-val">{satisfaction}%</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.pos-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pos-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(208,101,165,.12);border-color:var(--orchid-light)}
+.pos-visual{position:relative;aspect-ratio:16/10;background:var(--orchid-light);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pos-visual svg,.pos-icon-wrap :global(svg){width:100%;height:100%;display:block}
+.pos-icon-wrap{width:100%;height:100%}
+.pos-dots{position:absolute;top:.6rem;right:.6rem;display:flex;gap:3px;z-index:2}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(74,21,48,.15)}
+.dot.active{background:var(--orchid)}
+.pos-body{padding:1.25rem}
+.pos-body h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--text);margin:0}
+.pos-en{font-size:.78rem;color:var(--text-muted);margin:0 0 .6rem}
+.pos-desc{font-size:.88rem;color:var(--text-sec);line-height:1.6;margin:0 0 .8rem}
+.pos-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.tag{font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:var(--radius-full)}
+.tag-gspot{background:#FEE2E2;color:#991B1B}
+.tag-clitoral{background:#FCE7F3;color:#9D174D}
+.tag-deep{background:#EDE9FE;color:#5B21B6}
+.tag-intimate{background:#FFF7ED;color:#9A3412}
+.tag-control{background:#ECFDF5;color:#065F46}
+.pos-meter{display:flex;align-items:center;gap:.6rem}
+.meter-label{font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+.meter-track{flex:1;height:5px;background:var(--orchid-light);border-radius:3px;overflow:hidden}
+.meter-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--orchid),var(--orchid-text));transition:width 1s ease}
+.meter-val{font-size:.82rem;font-weight:700;color:var(--orchid-text);min-width:32px;text-align:right}
+</style>
+
+<script>
+  // SMIL ignores the CSS reduced-motion rule, so pause explicitly; also pause cards that are off-screen.
+  const svgs = document.querySelectorAll<SVGSVGElement>('.pos-icon-wrap svg');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    svgs.forEach((s) => s.pauseAnimations());
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const s = e.target as SVGSVGElement;
+        e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
+      });
+    });
+    svgs.forEach((s) => io.observe(s));
+  }
+</script>

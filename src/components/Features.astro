@@ -1,0 +1,69 @@
+---
+// Education features section
+---
+
+<section class="features section section-alt" id="tentang">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">Tentang</span>
+      <h2>Pendidikan intim berasaskan kajian saintifik</h2>
+      <p>Dibina untuk pasangan yang ingin memahami tubuh badan dan meningkatkan keintiman bersama.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card anim-on-scroll">
+        <div class="feat-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M12 36V18L24 10L36 18V36" stroke="#D065A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 36V28H28V36" stroke="#A63A7C" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3>Berasaskan Kajian</h3>
+        <p>Setiap teknik disokong oleh penyelidikan saintifik terhadap ribuan wanita.</p>
+      </div>
+      <div class="feat-card anim-on-scroll">
+        <div class="feat-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="18" r="8" stroke="#D065A5" stroke-width="2.5" fill="none"/>
+            <path d="M12 38C12 32 17 28 24 28C31 28 36 32 36 38" stroke="#D065A5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="36" cy="18" r="5" stroke="#A63A7C" stroke-width="2" fill="none" opacity="0.6"/>
+            <path d="M31 32C33 30 35 29 38 29" stroke="#A63A7C" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>Untuk Pasangan</h3>
+        <p>Panduan bersama suami isteri, bukan hanya untuk satu pihak sahaja.</p>
+      </div>
+      <div class="feat-card anim-on-scroll">
+        <div class="feat-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="8" width="32" height="32" rx="6" stroke="#D065A5" stroke-width="2.5" fill="none"/>
+            <path d="M18 24L22 28L30 20" stroke="#A63A7C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>220 Animasi Tangan</h3>
+        <p>Setiap teknik dan posisi ditunjukkan melalui lukisan garisan tanpa ketelanjangan.</p>
+      </div>
+      <div class="feat-card anim-on-scroll">
+        <div class="feat-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 8V24L32 32" stroke="#D065A5" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="16" stroke="#D065A5" stroke-width="2" fill="none" opacity="0.4"/>
+          </svg>
+        </div>
+        <h3>Belajar Ikut Masa Anda</h3>
+        <p>Akses bila-bila masa. Tiada tekanan, tiada tarikh luput.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.75rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(208,101,165,.08)}
+.feat-icon{width:56px;height:56px;background:var(--orchid-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.feat-icon svg{width:32px;height:32px}
+.feat-card h3{font-size:1.05rem;font-weight:var(--font-weight-bold);margin-bottom:.5rem;font-family:var(--font-display);color:var(--text)}
+.feat-card p{font-size:.88rem;color:var(--text-sec);line-height:1.6}
+@media(max-width:1024px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.feat-grid{grid-template-columns:1fr}}
+</style>

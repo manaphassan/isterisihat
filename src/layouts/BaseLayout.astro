@@ -1,0 +1,71 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  /** Adult (/dewasa/) pages must not be indexed. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Panduan kesihatan seksual wanita dalam Bahasa Malaysia, berasaskan kajian.',
+  noindex = false,
+} = Astro.props;
+
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Discreet mode: applied before paint so the real title never flashes -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (localStorage.getItem('is-diskret') === '1') {
+        document.documentElement.classList.add('diskret');
+        document.title = 'Nota';
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Scroll-triggered animations -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('anim-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.anim-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

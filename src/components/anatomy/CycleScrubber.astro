@@ -1,0 +1,275 @@
+---
+/**
+ * CycleScrubber — interactive 28-day menstrual cycle diagram.
+ * Illustrative cycle only; phase timing varies.
+ */
+const uid = 'cs-' + Math.random().toString(36).slice(2, 6);
+
+const PHASES = [
+  { id: 'haid',      days: [1,7],   label: 'Haid',       color: '#C0392B', desc: 'Lapisan rahim luruh. Pendarahan berlaku. Estrogen dan progesteron pada tahap terendah.' },
+  { id: 'folikular', days: [8,13],  label: 'Folikular',  color: '#E67E22', desc: 'Estrogen meningkat. Folikel membesar dalam ovari. Lapisan rahim menebal semula.' },
+  { id: 'ovulasi',   days: [14,14], label: 'Ovulasi',    color: '#27AE60', desc: 'Telur dilepaskan. Tempoh paling subur. Lendir serviks menjadi licin seperti putih telur.' },
+  { id: 'luteal',    days: [15,28], label: 'Luteal',     color: '#8E44AD', desc: 'Progesteron meningkat. Jika tiada kehamilan, hormon menurun dan haid seterusnya menandakan hari pertama kitaran baharu.' },
+];
+
+
+---
+
+<figure class="cs" id={uid}>
+  <!-- SVG uterus diagram -->
+  <div class="cs-vis" aria-hidden="true">
+    <svg class="cs-svg" viewBox="0 0 320 260" fill="none">
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#D065A5" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#D065A5" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Background glow -->
+      <ellipse class="cs-glow" cx="160" cy="150" rx="100" ry="80" fill={`url(#${uid}-glow)`}/>
+
+      <!-- Uterus body -->
+      <path class="cs-uterus" d="M110 100 Q80 110 75 145 Q72 175 100 190 Q130 205 160 206 Q190 205 220 190 Q248 175 245 145 Q240 110 210 100 Q190 88 160 86 Q130 88 110 100Z"
+        stroke="rgba(252,250,246,0.6)" stroke-width="1.8"/>
+
+      <!-- Endometrium lining (animatable thickness) -->
+      <path class="cs-endo" d="M120 112 Q100 122 97 148 Q95 170 115 182 Q138 194 160 195 Q182 194 205 182 Q225 170 223 148 Q220 122 200 112 Q182 100 160 98 Q138 100 120 112Z"
+        fill="rgba(208,101,165,0.12)" stroke="rgba(208,101,165,0.4)" stroke-width="1.2"/>
+
+      <!-- Fallopian tubes -->
+      <path class="cs-tube cs-tube-l" d="M75 145 Q40 130 20 100 Q14 90 20 85"
+        stroke="rgba(252,250,246,0.5)" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="cs-tube cs-tube-r" d="M245 145 Q280 130 300 100 Q306 90 300 85"
+        stroke="rgba(252,250,246,0.5)" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Fimbriae -->
+      <path d="M20 85 Q12 80 8 72 M20 85 Q14 78 18 68 M20 85 Q22 76 28 72"
+        stroke="rgba(252,250,246,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M300 85 Q308 80 312 72 M300 85 Q306 78 302 68 M300 85 Q298 76 292 72"
+        stroke="rgba(252,250,246,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- Ovaries -->
+      <ellipse class="cs-ovary cs-ovary-l" cx="20" cy="110" rx="13" ry="10"
+        stroke="rgba(252,250,246,0.6)" stroke-width="1.6" fill="rgba(208,101,165,0.08)"/>
+      <ellipse class="cs-ovary cs-ovary-r" cx="300" cy="110" rx="13" ry="10"
+        stroke="rgba(252,250,246,0.6)" stroke-width="1.6" fill="rgba(208,101,165,0.08)"/>
+
+      <!-- Follicle (left ovary) — size changes by phase -->
+      <circle class="cs-follicle" cx="20" cy="108" r="4"
+        fill="rgba(208,101,165,0.6)" stroke="none"/>
+
+      <!-- Ovum travelling down tube (ovulation phase) -->
+      <circle class="cs-ovum" cx="20" cy="108" r="3"
+        fill="#D065A5" opacity="0"/>
+
+      <!-- Cervix / vagina channel -->
+      <path d="M148 206 Q148 230 160 236 Q172 230 172 206"
+        stroke="rgba(252,250,246,0.4)" stroke-width="1.4"/>
+
+      <!-- Phase label inside uterus -->
+      <text class="cs-phase-text" x="160" y="155" text-anchor="middle"
+        font-family="Poppins,sans-serif" font-size="11" font-weight="700"
+        fill="rgba(252,250,246,0.6)">Haid</text>
+      <text class="cs-day-text" x="160" y="170" text-anchor="middle"
+        font-family="Inter,sans-serif" font-size="9"
+        fill="rgba(252,250,246,0.4)">Hari 1</text>
+    </svg>
+  </div>
+
+  <!-- Scrubber track -->
+  <div class="cs-scrubber-wrap">
+    <!-- Phase colour bands -->
+    <div class="cs-bands" aria-hidden="true">
+      {PHASES.map(p => (
+        <div class="cs-band"
+          style={`flex:${p.days[1]-p.days[0]+1};background:${p.color}22;border-top:2px solid ${p.color}88`}
+          title={p.label}></div>
+      ))}
+    </div>
+
+    <!-- Range input -->
+    <input
+      type="range"
+      class="cs-range"
+      id={`${uid}-range`}
+      min="1" max="28" value="1" step="1"
+      aria-label="Hari dalam kitaran haid (1 hingga 28)"
+    />
+
+    <!-- Day markers -->
+    <div class="cs-markers" aria-hidden="true">
+      {[1,7,14,21,28].map(d => (
+        <span class="cs-marker" style={`left:${((d-1)/27)*100}%`}>{d}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Phase info -->
+  <div class="cs-info" aria-live="polite">
+    {PHASES.map(p => (
+      <div class="cs-phase-info" data-phase={p.id} hidden={p.id !== 'haid'}>
+        <span class="cs-phase-dot" style={`background:${p.color}`}></span>
+        <div>
+          <strong>{p.label}</strong>
+          <p>{p.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Discharge indicator -->
+  <div class="cs-discharge">
+    <span class="cs-dis-label">Lendir serviks:</span>
+    <span class="cs-dis-val" data-dis="haid">Darah / tiada lendir</span>
+    <span class="cs-dis-val" data-dis="folikular" hidden>Pekat, putih atau kuning</span>
+    <span class="cs-dis-val" data-dis="ovulasi" hidden>Licin, jernih, anjal seperti putih telur — subur</span>
+    <span class="cs-dis-val" data-dis="luteal" hidden>Pekat semula, putih atau kering</span>
+  </div>
+
+  <figcaption>
+    Ini contoh kitaran 28 hari. Haid berlaku pada awal fasa folikular. Tempoh haid dan hari ovulasi boleh berbeza, terutama pada tahun-tahun awal selepas haid pertama.
+  </figcaption>
+</figure>
+
+<style>
+  .cs {
+    background: var(--plum);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    color: var(--porcelain);
+  }
+
+  .cs-vis { display: flex; justify-content: center; }
+  .cs-svg { width: 100%; max-width: 320px; height: auto; display: block; }
+
+  /* Scrubber */
+  .cs-scrubber-wrap { position: relative; margin: 1.25rem 0 2rem; }
+
+  .cs-bands {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  .cs-band { transition: opacity 0.3s; }
+
+  .cs-range {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(252,250,246,0.15);
+    outline-offset: 10px;
+    cursor: pointer;
+  }
+  .cs-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--orchid);
+    border: 3px solid var(--porcelain);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    cursor: grab;
+    transition: transform 0.15s;
+  }
+  .cs-range::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.2); }
+  .cs-range::-moz-range-thumb {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--orchid); border: 3px solid var(--porcelain); cursor: grab;
+  }
+
+  .cs-markers { position: relative; height: 1.2rem; margin-top: 0.3rem; }
+  .cs-marker {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    color: rgba(252,250,246,0.35);
+  }
+
+  /* Phase info */
+  .cs-phase-info[hidden] { display: none; }
+  .cs-phase-info strong, .cs-phase-info p, .cs-discharge, figcaption { color: var(--porcelain); }
+  .cs-phase-info {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    animation: csFade 0.3s ease;
+  }
+  @keyframes csFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .cs-phase-dot { flex:none; width:12px; height:12px; border-radius:50%; margin-top:0.3rem; }
+  .cs-phase-info strong { display:block; font-family:var(--font-display); font-size:1rem; margin-bottom:0.3rem; }
+  .cs-phase-info p { font-size:0.88rem; color:rgba(252,250,246,0.75); line-height:1.6; margin:0; }
+
+  /* Discharge */
+  .cs-discharge {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: rgba(252,250,246,0.5);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .cs-dis-label { font-weight:600; }
+  .cs-dis-val { color:rgba(252,250,246,0.8); }
+
+  figcaption { font-size:0.75rem; color:rgba(252,250,246,0.35); margin-top:1rem; }
+</style>
+
+<script define:vars={{ uid, PHASES }}>
+  const rangeEl    = document.getElementById(`${uid}-range`);
+  const phaseTexts = document.querySelector(`#${uid} .cs-phase-text`);
+  const dayTexts   = document.querySelector(`#${uid} .cs-day-text`);
+  const follicle   = document.querySelector(`#${uid} .cs-follicle`);
+  const ovum       = document.querySelector(`#${uid} .cs-ovum`);
+  const endo       = document.querySelector(`#${uid} .cs-endo`);
+  const glow       = document.querySelector(`#${uid} .cs-glow`);
+
+
+
+  function phaseFor(day) {
+    return PHASES.find(p => day >= p.days[0] && day <= p.days[1]) || PHASES[0];
+  }
+
+  function update(day) {
+    const p = phaseFor(day);
+
+    // Update text labels
+    phaseTexts.textContent = p.label;
+    phaseTexts.setAttribute('fill', 'white');
+    rangeEl.setAttribute('aria-valuetext', `Hari ${day}, ${p.label}`);
+    if (dayTexts)   dayTexts.textContent = `Hari ${day}`;
+
+    // Phase info panels
+    document.querySelectorAll(`#${uid} .cs-phase-info`).forEach(el => {
+      el.hidden = el.dataset.phase !== p.id;
+    });
+    // Discharge values
+    document.querySelectorAll(`#${uid} .cs-dis-val`).forEach(el => {
+      el.hidden = el.dataset.dis !== p.id;
+    });
+
+
+
+    // Follicle size: grows through follicular, pops at ovulation
+    const follicleR = p.id === 'haid' ? 3 : p.id === 'folikular' ? 5 + (day-8)*0.4 : p.id === 'ovulasi' ? 2 : 3;
+    follicle.setAttribute('r', follicleR);
+
+    ovum.setAttribute('cy', 88);
+    ovum.setAttribute('opacity', p.id === 'ovulasi' ? 1 : 0);
+
+    // Endometrium: thick in luteal, thin in haid
+    const endoOpacity = p.id === 'haid' ? 0.06 : p.id === 'luteal' ? 0.22 : 0.12;
+    endo.setAttribute('fill', `rgba(208,101,165,${endoOpacity})`);
+    glow.setAttribute('opacity', p.id === 'ovulasi' ? 1 : 0.4);
+  }
+
+  if (rangeEl) {
+    rangeEl.addEventListener('input', () => update(Number(rangeEl.value)));
+    update(1);
+  }
+</script>

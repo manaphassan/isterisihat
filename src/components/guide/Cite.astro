@@ -1,0 +1,23 @@
+---
+/**
+ * Inline citation. Numbering follows the topic's frontmatter `rujukan` order,
+ * so the number always matches the reference list at the bottom.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const order = Astro.locals.citeOrder ?? [];
+const n = order.indexOf(id) + 1;
+if (n === 0) {
+  throw new Error(`<Cite id="${id}"> tidak disenaraikan dalam "rujukan" topik ini.`);
+}
+---
+
+<sup class="cite"><a href={`#ruj-${id}`} aria-label={`Rujukan ${n}`}>[{n}]</a></sup>
+
+<style>
+  .cite { font-size: 0.7em; line-height: 0; margin-left: 0.1em; }
+  .cite a { color: var(--orchid-text); font-weight: 600; text-decoration: none; }
+  .cite a:hover { text-decoration: underline; }
+</style>

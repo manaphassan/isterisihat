@@ -1,0 +1,262 @@
+/* ============================================================
+   GLOBAL STYLES — IsteriSihat
+   Base reset, typography, shared layout primitives, and
+   reusable section / grid patterns.
+   NO component-specific styles — those live in scoped CSS.
+   ============================================================ */
+
+@import './tokens.css';
+@import './animations.css';
+
+
+/* ==========================================================
+   Reset
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ==========================================================
+   Base Elements
+   ========================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--porcelain);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--orchid-light);
+  color: var(--plum);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ==========================================================
+   Custom Scrollbar
+   ========================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--porcelain);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orchid-light);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orchid);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--orchid-light) var(--porcelain);
+}
+
+
+/* ==========================================================
+   Layout Container
+   ========================================================== */
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+
+/* ==========================================================
+   Section Primitives
+   ========================================================== */
+
+.section {
+  padding: var(--space-16) 0;
+}
+
+.section-alt {
+  background: var(--surface);
+}
+
+.section-dark {
+  background: var(--plum);
+  color: var(--porcelain);
+}
+
+
+/* ==========================================================
+   Section Headers
+   ========================================================== */
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orchid-text);
+  background: var(--orchid-light);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  color: var(--text-sec);
+  font-size: 1.05rem;
+  margin-top: 0.75rem;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+
+/* ==========================================================
+   Category Title (technique sections)
+   ========================================================== */
+
+.category-title {
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orchid-text);
+  padding-left: 1rem;
+  border-left: 3px solid var(--orchid);
+  margin: 3rem 0 1.25rem;
+}
+
+.category-title:first-of-type {
+  margin-top: 0;
+}
+
+
+/* ==========================================================
+   Technique Grid
+   ========================================================== */
+
+.technique-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .technique-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .technique-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
+
+.btn-primary {
+  display: inline-block;
+  background: var(--orchid);
+  color: #fff;
+  padding: 1rem 3rem;
+  border-radius: var(--radius-full);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(208, 101, 165, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--plum);
+  transform: scale(1.03);
+  box-shadow: 0 6px 25px rgba(74, 21, 48, 0.3);
+}
+
+
+/* ==========================================================
+   Responsive Overrides
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 0;
+  }
+}
+
+
+/* ==========================================================
+   Discreet mode — blur sensitive illustrations until hovered/tapped
+   ========================================================== */
+
+.diskret [data-sensitif]:not(:hover):not(:focus-within) {
+  filter: blur(18px) grayscale(1);
+}
+
+[data-sensitif] {
+  transition: filter 0.3s;
+}
+
+/* ==========================================================
+   Pre-animation state. Only hidden when JS runs and motion is allowed,
+   so content is always readable without JS or with reduced motion.
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-anim='in'] { opacity: 0; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

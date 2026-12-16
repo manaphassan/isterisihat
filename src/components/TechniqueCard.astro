@@ -1,0 +1,182 @@
+---
+import { techniqueIcons } from '../data/icons-all';
+
+interface Props {
+  id: string;
+  nameMy: string;
+  nameEn: string;
+  desc: string;
+  stat: number;
+}
+
+const { id, nameMy, nameEn, desc, stat } = Astro.props;
+
+/* Resolve technique-specific icon, fall back to generic placeholder */
+const iconSvg = techniqueIcons[id] ?? null;
+const circleR = 30 + (stat / 100) * 30;
+const circumference = 2 * Math.PI * circleR;
+const dashVisible = (stat / 100) * circumference;
+---
+
+<div class="technique-card anim-on-scroll" data-technique={id} tabindex="0">
+  <!-- Animation canvas: 200×160 area for future Lottie/SVG animation -->
+  <div class="tc-canvas">
+    {iconSvg ? (
+      <div class="tc-canvas-icon" set:html={iconSvg} />
+    ) : (
+      <div class="tc-canvas-placeholder">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id={`wash-${id}`} cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="#D065A5" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#4A1530" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="200" height="160" fill={`url(#wash-${id})`} />
+          <circle class="tc-pulse-dot" cx="100" cy="80" r="5" fill="#D065A5" opacity="0.6" />
+          <circle class="tc-pulse-ring" cx="100" cy="80" r="5" fill="none" stroke="#D065A5" stroke-width="1.5" opacity="0.3" />
+        </svg>
+      </div>
+    )}
+  </div>
+
+  <!-- Card content -->
+  <div class="tc-body">
+    <div class="tc-name">{nameMy}</div>
+    <div class="tc-name-en">{nameEn}</div>
+    <div class="tc-desc">{desc}</div>
+    <div class="tc-stat">
+      <span class="tc-stat-label">Disukai</span>
+      <span class="tc-stat-number">{stat}%</span>
+      <span class="tc-stat-label">wanita</span>
+    </div>
+    <div class="tc-bar">
+      <div class="tc-bar-fill" style={`width:${stat}%`}></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ---- Card shell ---- */
+  .technique-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--duration-normal) ease,
+                box-shadow var(--duration-normal) ease,
+                border-color var(--duration-normal) ease;
+    cursor: default;
+  }
+
+  .technique-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(208, 101, 165, 0.1);
+    border-color: var(--orchid-light);
+  }
+
+  /* ---- Canvas (animation area) ---- */
+  .tc-canvas {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: linear-gradient(135deg, var(--plum), #3A1028);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tc-canvas svg,
+  .tc-canvas-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .tc-canvas-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fallback pulsing dot */
+  .tc-pulse-dot {
+    animation: dotPulse 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 0.9; }
+  }
+  .tc-pulse-ring {
+    animation: ringExpand 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes ringExpand {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 0; }
+  }
+
+  /* ---- Card body ---- */
+  .tc-body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .tc-name {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text);
+    font-family: var(--font-display);
+  }
+
+  .tc-name-en {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: var(--font-weight-regular);
+    margin-top: 0.1rem;
+  }
+
+  .tc-desc {
+    font-size: 0.9rem;
+    color: var(--text-sec);
+    margin-top: var(--space-2);
+    line-height: 1.55;
+    flex-grow: 1;
+  }
+
+  .tc-stat {
+    margin-top: var(--space-3);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .tc-stat-number {
+    font-weight: var(--font-weight-bold);
+    color: var(--orchid);
+    font-size: 1rem;
+  }
+
+  .tc-bar {
+    height: 4px;
+    background: var(--orchid-light);
+    border-radius: 2px;
+    margin-top: var(--space-2);
+    overflow: hidden;
+  }
+
+  .tc-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--orchid), var(--orchid-text));
+    transition: width 0.8s ease;
+  }
+</style>

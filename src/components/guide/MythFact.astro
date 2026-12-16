@@ -1,0 +1,51 @@
+---
+/** Myth on the left, fact (slot) on the right. */
+interface Props {
+  mitos: string;
+}
+const { mitos } = Astro.props;
+---
+
+<div class="mf">
+  <div class="mf-myth">
+    <svg class="mf-tag" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="stroke:#fff;stroke-width:2.4;stroke-linecap:round">
+      <path d="M4 4l8 8M12 4L4 12"/>
+    </svg>
+    <span class="visually-hidden">Mitos:</span>
+    <p>{mitos}</p>
+  </div>
+  <div class="mf-fact">
+    <svg class="mf-tag" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M3 8l4 4 6-7" style="stroke-dasharray:18;stroke-dashoffset:18;animation:mfDraw .35s ease .05s forwards"/>
+      <style>@keyframes mfDraw{to{stroke-dashoffset:0}}</style>
+    </svg>
+    <span class="visually-hidden">Fakta:</span>
+    <div><slot /></div>
+  </div>
+</div>
+
+<style>
+  .mf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin: 0.75rem 0;
+  }
+  .mf-myth, .mf-fact { display: flex; gap: 0.75rem; padding: 1rem 1.1rem; font-size: 0.95rem; }
+  .mf-myth { background: var(--danger-light); color: #5b211d; }
+  .mf-myth p { text-decoration: line-through; text-decoration-color: rgba(163, 48, 42, 0.35); }
+  .mf-fact { background: var(--sage-light); color: #1f3d34; }
+  .mf-tag {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    padding: 0.3rem;
+  }
+  .mf-myth .mf-tag { background: var(--danger); }
+  .mf-fact .mf-tag { background: var(--sage); }
+  .mf-fact :global(p) { margin: 0; }
+  @media (max-width: 640px) { .mf { grid-template-columns: 1fr; } }
+</style>

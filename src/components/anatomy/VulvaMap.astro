@@ -1,0 +1,230 @@
+---
+/**
+ * VulvaMap — interactive labelled SVG diagram.
+ * Click / tap any part to highlight it and show its description.
+ * CSS-only initial state; JS enhances with anime.js label animation.
+ */
+const uid = 'vm-' + Math.random().toString(36).slice(2, 6);
+
+const PARTS = [
+  { id: 'mons',    label: 'Mons pubis',       desc: 'Lapisan lemak di atas tulang pubis. Biasanya berbulu selepas akil baligh. Ia melindungi tulang pubis semasa tekanan.' },
+  { id: 'majora',  label: 'Labia majora',      desc: 'Bibir luar vulva. Saiz, bentuk dan warna labia berbeza antara setiap wanita — semua variasi adalah normal.' },
+  { id: 'minora',  label: 'Labia minora',      desc: 'Bibir dalam yang lebih nipis. Melindungi bukaan uretra dan faraj. Boleh kelihatan di luar labia majora — ini normal.' },
+  { id: 'hood',    label: 'Hud klitoris',      desc: 'Lipatan kulit yang melindungi glans klitoris yang sangat sensitif, serupa dengan kulup pada penis.' },
+  { id: 'glans',   label: 'Glans klitoris',    desc: 'Bahagian klitoris yang kelihatan di bawah hud. Bahagian ini sangat peka terhadap sentuhan.' },
+  { id: 'urethra', label: 'Bukaan uretra',     desc: 'Tempat air kencing keluar. Terletak di antara klitoris dan faraj. Bukan tempat yang sama dengan faraj.' },
+  { id: 'vagina',  label: 'Bukaan faraj',      desc: 'Pintu masuk ke saluran faraj. Darah haid keluar dari sini, bukan dari bukaan uretra.' },
+  { id: 'perineum',label: 'Perineum',          desc: 'Kulit di antara faraj dan dubur. Kawasan ini mengandungi banyak saraf deria dan boleh meregang semasa bersalin.' },
+];
+---
+
+<figure class="vmap" id={uid} data-sensitif tabindex="0" aria-label="Rajah anatomi vulva interaktif">
+  <div class="vmap-stage">
+    <!-- SVG diagram -->
+    <svg class="vmap-svg" viewBox="0 0 320 400" fill="none" role="img"
+         aria-label="Rajah skematik vulva. Klik atau ketik bahagian untuk maklumat lanjut.">
+
+      <!-- Mons pubis -->
+      <path id={`${uid}-mons`} class="vmap-part" data-part="mons"
+        d="M78 90 Q160 36 242 90"
+        stroke-width="3" stroke-linecap="round" fill="none"/>
+
+      <!-- Labia majora (outer pair) -->
+      <path id={`${uid}-majora`} class="vmap-part" data-part="majora"
+        d="M78 90 C52 115 44 185 52 255 C60 310 90 350 120 365 Q160 378 200 365 C230 350 260 310 268 255 C276 185 268 115 242 90"
+        stroke-width="2.2"/>
+
+      <!-- Labia minora (inner pair) — clipping mask so inner parts sit correctly -->
+      <path id={`${uid}-minora`} class="vmap-part" data-part="minora"
+        d="M120 128 C100 150 94 210 100 262 C106 300 128 326 160 334 C192 326 214 300 220 262 C226 210 220 150 200 128 C186 112 174 108 160 108 C146 108 134 112 120 128Z"
+        stroke-width="1.8"/>
+
+      <!-- Clitoral hood -->
+      <path id={`${uid}-hood`} class="vmap-part" data-part="hood"
+        d="M136 136 C138 112 182 112 184 136 C174 124 146 124 136 136Z"
+        stroke-width="1.8"/>
+
+      <!-- Glans clitoris -->
+      <circle id={`${uid}-glans`} class="vmap-part" data-part="glans"
+        cx="160" cy="137" r="8"
+        stroke-width="2"/>
+
+      <!-- Urethral opening -->
+      <ellipse id={`${uid}-urethra`} class="vmap-part" data-part="urethra"
+        cx="160" cy="190" rx="5" ry="3.5"
+        stroke-width="1.8"/>
+
+      <!-- Vaginal opening -->
+      <ellipse id={`${uid}-vagina`} class="vmap-part" data-part="vagina"
+        cx="160" cy="252" rx="18" ry="28"
+        stroke-width="2"/>
+
+      <!-- Perineum -->
+      <path id={`${uid}-perineum`} class="vmap-part" data-part="perineum"
+        d="M130 340 Q160 356 190 340"
+        stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+      <!-- Label connector lines (shown when part is active) -->
+      <g class="vmap-connectors" aria-hidden="true">
+        <line class="vmap-conn" data-for="mons"     x1="82"  y1="80"  x2="30"  y2="58"/>
+        <line class="vmap-conn" data-for="majora"   x1="52"  y1="200" x2="10"  y2="200"/>
+        <line class="vmap-conn" data-for="minora"   x1="96"  y1="210" x2="10"  y2="230"/>
+        <line class="vmap-conn" data-for="hood"     x1="140" y1="128" x2="40"  y2="108"/>
+        <line class="vmap-conn" data-for="glans"    x1="152" y1="133" x2="40"  y2="118"/>
+        <line class="vmap-conn" data-for="urethra"  x1="155" y1="190" x2="10"  y2="170"/>
+        <line class="vmap-conn" data-for="vagina"   x1="178" y1="252" x2="295" y2="252"/>
+        <line class="vmap-conn" data-for="perineum" x1="160" y1="348" x2="295" y2="340"/>
+      </g>
+    </svg>
+
+    <!-- Info panel -->
+    <div class="vmap-panel" aria-live="polite" id={`${uid}-panel`}>
+      <p class="vmap-hint">Tekan mana-mana bahagian untuk maklumat</p>
+      {PARTS.map((p) => (
+        <div class="vmap-info" data-info={p.id} hidden>
+          <h3>{p.label}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Part selector chips (accessible fallback + mobile) -->
+  <div class="vmap-chips" role="group" aria-label="Pilih bahagian anatomi">
+    {PARTS.map((p) => (
+      <button class="vmap-chip" data-chip={p.id} type="button">{p.label}</button>
+    ))}
+  </div>
+
+  <figcaption>
+    Rajah skematik berdasarkan sumber anatomi piawai. Bentuk vulva sebenar berbeza-beza antara individu — semua variasi adalah normal.
+  </figcaption>
+</figure>
+
+<style>
+  .vmap {
+    margin: 2rem 0;
+    background: var(--plum);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    color: var(--porcelain);
+  }
+
+  .vmap-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    min-height: 320px;
+  }
+
+  /* SVG */
+  .vmap-svg { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; }
+
+  /* Parts — default state */
+  .vmap-part {
+    stroke: rgba(252, 250, 246, 0.35);
+    fill: transparent;
+    cursor: pointer;
+    transition: stroke 0.25s, fill 0.25s;
+  }
+  .vmap-part:hover,
+  .vmap-part:focus { stroke: var(--orchid); }
+  .vmap-chip { min-height: 44px; }
+  .vmap-part.active {
+    stroke: var(--orchid);
+    fill: rgba(208, 101, 165, 0.18);
+  }
+
+  /* Connector lines */
+  .vmap-conn {
+    stroke: rgba(208, 101, 165, 0.4);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .vmap-conn.active { opacity: 1; }
+
+  /* Info panel */
+  .vmap-panel { display: flex; flex-direction: column; justify-content: center; }
+  .vmap-hint { font-size: 0.85rem; color: rgba(252,250,246,0.4); font-style: italic; }
+  .vmap-info { animation: vmFadeIn 0.3s ease; }
+  .vmap-info h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--orchid); margin-bottom: 0.6rem; }
+  .vmap-info p { font-size: 0.92rem; color: rgba(252,250,246,0.85); line-height: 1.65; }
+  @keyframes vmFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Chips */
+  .vmap-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(252,250,246,0.1);
+  }
+  .vmap-chip {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(252,250,246,0.2);
+    background: none;
+    color: rgba(252,250,246,0.6);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .vmap-chip:hover { border-color: var(--orchid); color: var(--orchid); }
+  .vmap-chip.active { background: var(--orchid); border-color: var(--orchid); color: #fff; }
+
+  figcaption { font-size: 0.75rem; color: rgba(252,250,246,0.4); margin-top: 1rem; }
+
+  @media (max-width: 640px) {
+    .vmap-stage { grid-template-columns: 1fr; }
+    .vmap-svg { max-width: 220px; }
+  }
+</style>
+
+<script define:vars={{ uid }}>
+
+
+  const root     = document.getElementById(uid);
+  if (!root) throw new Error('VulvaMap root missing');
+
+  const parts    = root.querySelectorAll('.vmap-part');
+  const conns    = root.querySelectorAll('.vmap-conn');
+  const infos    = root.querySelectorAll('.vmap-info');
+  const hint     = root.querySelector('.vmap-hint');
+  const chips    = root.querySelectorAll('.vmap-chip');
+  let   active   = '';
+
+  function activate(id) {
+    if (active === id) { deactivate(); return; }
+    active = id;
+    parts.forEach(el => el.classList.toggle('active', el.dataset.part === id));
+    conns.forEach(el => el.classList.toggle('active', el.dataset.for  === id));
+    infos.forEach(el => { const show = el.dataset.info === id; el.hidden = !show; });
+    chips.forEach(el => el.classList.toggle('active', el.dataset.chip === id));
+    if (hint) hint.hidden = true;
+  }
+
+  function deactivate() {
+    active = '';
+    parts.forEach(el => el.classList.remove('active'));
+    conns.forEach(el => el.classList.remove('active'));
+    infos.forEach(el => { el.hidden = true; });
+    chips.forEach(el => el.classList.remove('active'));
+    if (hint) hint.hidden = false;
+  }
+
+  parts.forEach(el => {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', root.querySelector(`[data-chip="${el.dataset.part}"]`).textContent);
+    el.addEventListener('click', () => activate(el.dataset.part));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(el.dataset.part); } });
+  });
+
+  chips.forEach(el => el.addEventListener('click', () => activate(el.dataset.chip)));
+</script>

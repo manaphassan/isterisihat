@@ -1,0 +1,151 @@
+---
+/**
+ * Schematic vulva (WHO-style textbook diagram) showing which tissue each
+ * WHO FGM type removes or injures. CSS-only (:has) so it works without JS.
+ */
+const uid = 'fgm-' + Math.random().toString(36).slice(2, 7);
+
+const JENIS = [
+  { id: 'normal', label: 'Tanpa sunat', desc: 'Vulva tanpa sebarang pemotongan. Hud melindungi glans klitoris yang sangat kaya dengan saraf. Labia minora melindungi bukaan uretra dan bukaan faraj.' },
+  { id: 'j1a', label: 'Jenis 1a', desc: 'Membuang sebahagian atau keseluruhan hud (prepus) klitoris.' },
+  { id: 'j1b', label: 'Jenis 1b', desc: 'Membuang glans klitoris bersama hud. Kajian di Malaysia mendapati sebilangan doktor melakukan Jenis 1.' },
+  { id: 'j2', label: 'Jenis 2', desc: 'Membuang glans klitoris dan labia minora, dengan atau tanpa labia majora.' },
+  { id: 'j3', label: 'Jenis 3', desc: 'Infibulasi: labia dipotong dan dijahit untuk membentuk “penutup” yang menyempitkan bukaan faraj. Jarang dilaporkan di Malaysia.' },
+  { id: 'j4', label: 'Jenis 4', desc: 'Semua prosedur lain yang mencederakan genital untuk tujuan bukan perubatan: mencucuk, menggores, mengikis atau membakar. Bentuk paling kerap dilaporkan di Malaysia, biasanya pada bayi perempuan.' },
+];
+---
+
+<figure class="fgm" data-sensitif tabindex="0">
+  <fieldset class="fgm-picker">
+    <legend class="visually-hidden">Pilih jenis</legend>
+    {JENIS.map((j, i) => (
+      <label class={`chip chip-${j.id}`}>
+        <input type="radio" name={uid} value={j.id} class={`r-${j.id}`} checked={i === 0} />
+        <span>{j.label}</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <div class="fgm-stage">
+    <svg viewBox="0 0 380 380" role="img" aria-labelledby={`${uid}-t`}>
+      <title id={`${uid}-t`}>Rajah skematik vulva dengan label bahagian. Kawasan merah menunjukkan tisu yang dipotong atau dicederakan bagi jenis yang dipilih.</title>
+      <defs>
+        <pattern id={`${uid}-hatch`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#FF8A80" stroke-width="2" />
+        </pattern>
+      </defs>
+
+      <g class="base" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="mons" d="M88 62 Q150 18 212 62" />
+        <path class="majora" d="M150 50 C100 62 84 140 92 230 C98 290 128 322 150 328 C172 322 202 290 208 230 C216 140 200 62 150 50 Z" />
+        <path class="z z-majora" d="M150 50 C100 62 84 140 92 230 C98 290 128 322 150 328 C172 322 202 290 208 230 C216 140 200 62 150 50 Z M150 92 C128 104 120 160 126 222 C130 258 140 278 150 284 C160 278 170 258 174 222 C180 160 172 104 150 92 Z" fill-rule="evenodd" />
+        <path class="minora" d="M150 92 C128 104 120 160 126 222 C130 258 140 278 150 284 C160 278 170 258 174 222 C180 160 172 104 150 92 Z" />
+        <path class="z z-minora" d="M150 92 C128 104 120 160 126 222 C130 258 140 278 150 284 C160 278 170 258 174 222 C180 160 172 104 150 92 Z M150 140 C140 150 137 190 139 222 C141 246 145 258 150 262 C155 258 159 246 161 222 C163 190 160 150 150 140 Z" fill-rule="evenodd" />
+        <path class="hood z z-hood" d="M134 121 C136 98 164 98 166 121 C158 111 142 111 134 121 Z" />
+        <circle class="glans z z-glans" cx="150" cy="122" r="5.5" />
+        <circle class="urethra" cx="150" cy="170" r="2.5" />
+        <ellipse class="vagina" cx="150" cy="222" rx="12" ry="24" />
+        <circle class="anus" cx="150" cy="352" r="7" />
+
+        <!-- Type 3: covering seal with stitches and a small remaining opening -->
+        <g class="z-seal">
+          <path d="M150 104 C132 116 126 165 130 222 C133 254 141 272 150 278 C159 272 167 254 170 222 C174 165 168 116 150 104 Z" fill={`url(#${uid}-hatch)`} />
+          <path d="M150 112 V270" class="seam" />
+          <path d="M143 130 H157 M141 160 H159 M140 190 H160 M140 220 H160 M142 248 H158" class="stitch" />
+          <circle cx="150" cy="272" r="3" class="hole" />
+        </g>
+
+        <!-- Type 4: pricking / scraping marks on the hood -->
+        <g class="z-marks">
+          <path d="M139 106 l6 6 M145 106 l-6 6 M147 100 l6 6 M153 100 l-6 6 M155 106 l6 6 M161 106 l-6 6" />
+        </g>
+      </g>
+
+      <g class="labels">
+        <path d="M162 108 L226 88" /><text x="230" y="92">Hud klitoris</text>
+        <path d="M156 122 L226 122" /><text x="230" y="126">Glans klitoris</text>
+        <path d="M153 170 L226 163" /><text x="230" y="167">Bukaan uretra</text>
+        <path d="M173 198 L226 200" /><text x="230" y="204">Labia minora</text>
+        <path d="M162 228 L226 238" /><text x="230" y="242">Bukaan faraj</text>
+        <path d="M204 262 L226 276" /><text x="230" y="280">Labia majora</text>
+        <path d="M152 338 L226 334" /><text x="230" y="338">Perineum</text>
+        <path d="M158 352 L226 362" /><text x="230" y="366">Dubur</text>
+      </g>
+    </svg>
+
+    <div class="fgm-desc" aria-live="polite">
+      {JENIS.map((j) => (
+        <p class={`d d-${j.id}`}><strong>{j.label}.</strong> {j.desc}</p>
+      ))}
+      <p class="legend"><span class="sw" aria-hidden="true"></span> Merah = tisu yang dipotong atau dicederakan</p>
+    </div>
+  </div>
+
+  <figcaption>
+    Rajah skematik berdasarkan klasifikasi WHO (2025). Bukan lukisan berskala. Bentuk vulva sebenar berbeza-beza antara individu.
+  </figcaption>
+</figure>
+
+<style>
+  .fgm {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    background: var(--plum);
+    border-radius: var(--radius-lg);
+    color: var(--porcelain);
+  }
+  .fgm-picker { border: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(252, 250, 246, 0.25);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .chip input:checked + span { background: var(--orchid); border-color: var(--orchid); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .fgm-stage { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+  svg { width: 100%; height: auto; display: block; }
+
+  .base path, .base circle, .base ellipse { stroke: rgba(252, 250, 246, 0.85); stroke-width: 1.6; }
+  .mons { stroke-dasharray: 4 5; opacity: 0.5; }
+  .z { fill: transparent; transition: fill 0.35s; }
+  .z-majora, .z-minora { stroke: none !important; }
+  .z-seal, .z-marks { opacity: 0; transition: opacity 0.35s; }
+  .z-seal .seam, .z-seal .stitch { stroke: #FF8A80 !important; stroke-width: 1.4; }
+  .z-seal .hole { fill: var(--plum); }
+  .z-marks path { stroke: #FF8A80 !important; stroke-width: 2.2; }
+
+  .labels path { stroke: rgba(252, 250, 246, 0.35); stroke-width: 0.8; fill: none; }
+  .labels text { fill: rgba(252, 250, 246, 0.85); font: 500 12px var(--font-body); }
+
+  /* Removed tissue per type */
+  .fgm:has(.r-j1a:checked) .z-hood,
+  .fgm:has(.r-j1b:checked) :is(.z-hood, .z-glans),
+  .fgm:has(.r-j2:checked) :is(.z-hood, .z-glans, .z-minora) { fill: rgba(255, 82, 70, 0.75); }
+  .fgm:has(.r-j2:checked) .z-majora { fill: rgba(255, 82, 70, 0.18); }
+  .fgm:has(.r-j3:checked) .z-seal,
+  .fgm:has(.r-j4:checked) .z-marks { opacity: 1; }
+
+  .fgm-desc .d { display: none; font-size: 0.95rem; line-height: 1.6; color: rgba(252, 250, 246, 0.9); margin: 0 0 1rem !important; }
+  .fgm:has(.r-normal:checked) .d-normal,
+  .fgm:has(.r-j1a:checked) .d-j1a,
+  .fgm:has(.r-j1b:checked) .d-j1b,
+  .fgm:has(.r-j2:checked) .d-j2,
+  .fgm:has(.r-j3:checked) .d-j3,
+  .fgm:has(.r-j4:checked) .d-j4 { display: block; }
+  .fgm-desc strong { color: var(--orchid); }
+  .legend { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: rgba(252, 250, 246, 0.6); margin: 0 !important; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; background: rgba(255, 82, 70, 0.75); }
+
+  figcaption { margin-top: 1rem; font-size: 0.8rem; color: rgba(252, 250, 246, 0.55); }
+
+  @media (max-width: 720px) { .fgm-stage { grid-template-columns: 1fr; } }
+</style>

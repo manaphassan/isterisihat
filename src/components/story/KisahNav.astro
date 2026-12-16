@@ -1,0 +1,67 @@
+---
+import { KISAH, kisahUrl } from '../../data/kisah';
+
+const GRAD: Record<string, string> = {
+  subuh:'linear-gradient(135deg,#F9EEF5,#EDD5E8)',pagi:'linear-gradient(135deg,#F3D9E8,#D9A8C8)',
+  tengahari:'linear-gradient(135deg,#D065A5,#A63A7C)',petang:'linear-gradient(135deg,#E0A46A,#C07840)',
+  senja:'linear-gradient(135deg,#6B1A3A,#4A1530)',malam:'linear-gradient(135deg,#2A0C1C,#1A0510)',
+};
+const CLRS: Record<string, string> = {
+  subuh:'var(--plum)',pagi:'var(--plum)',tengahari:'#fff',petang:'#fff',senja:'var(--porcelain)',malam:'var(--porcelain)'
+};
+---
+
+<nav class="kisah-nav" aria-label="Babak-babak kisah Aisyah">
+  {KISAH.map((b) => (
+    <div
+      class:list={['kn-card', { 'kn-tbd': !b.siap }]}
+      style={`background:${GRAD[b.palet]};--clr:${CLRS[b.palet]}`}
+    >
+      <span class="kn-no">Babak {b.no}</span>
+      <strong class="kn-label" style="color:var(--clr)">{b.label}</strong>
+      <small style="color:var(--clr);opacity:.7">{b.umur}</small>
+      {b.siap
+        ? <a href={kisahUrl(b)} class="kn-link" aria-label={`Baca Babak ${b.no}`}><span>→</span></a>
+        : <span class="kn-soon">Akan datang</span>
+      }
+    </div>
+  ))}
+</nav>
+
+<style>
+  .kisah-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .kn-card {
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .kn-card:not(.kn-tbd):hover { transform: translateY(-3px); }
+  .kn-tbd { opacity: 0.5; }
+  .kn-no { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clr); opacity: 0.65; }
+  .kn-label { font-family: var(--font-display); font-size: 1rem; font-weight: 800; }
+  small { font-size: 0.72rem; }
+  .kn-link {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end end;
+    padding: 0.75rem;
+    text-decoration: none;
+    color: var(--clr);
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+  .kn-link:hover { opacity: 1; }
+  .kn-soon { font-size: 0.7rem; color: var(--clr); opacity: 0.5; margin-top: 0.25rem; }
+  @media (max-width: 1024px) { .kisah-nav { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 540px)  { .kisah-nav { grid-template-columns: repeat(2,1fr); } }
+</style>

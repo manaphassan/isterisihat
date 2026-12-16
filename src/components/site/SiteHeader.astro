@@ -1,0 +1,194 @@
+---
+const links = [
+  { href: '/topik/', label: 'Topik' },
+  { href: '/anatomi/', label: 'Anatomi' },
+  { href: '/teknik/', label: 'Teknik' },
+  { href: '/kisah/', label: 'Kisah Aisyah' },
+  { href: '/posisi/', label: 'Posisi' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header" id="site-header">
+  <div class="hdr-inner">
+    <a href="/" class="hdr-logo" aria-label="IsteriSihat — laman utama">
+      <img src="/logo_isterisihat.svg" alt="IsteriSihat" width="150" height="40" />
+    </a>
+
+    <nav class="hdr-links" id="hdr-links" aria-label="Navigasi utama">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== '/' ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a href="/bantuan/" class="hdr-help">Talian Bantuan</a>
+      <button type="button" class="hdr-discreet" id="discreet-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Mod Diskret</span>
+      </button>
+    </nav>
+
+    <div class="hdr-actions">
+      <button type="button" class="quick-exit" id="quick-exit" title="Keluar segera (tekan Esc dua kali)">
+        Keluar <span aria-hidden="true">✕</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="hdr-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-header);
+    background: rgba(252, 250, 246, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .site-header.scrolled { box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06); }
+
+  .hdr-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--header-h);
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .hdr-logo img { height: 32px; width: auto; }
+
+  .hdr-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+  .hdr-links a, .hdr-discreet {
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-sec);
+    transition: color 0.2s;
+  }
+  .hdr-links a:hover, .hdr-links a[aria-current='page'] { color: var(--orchid-text); }
+
+  .hdr-help {
+    background: var(--orchid);
+    color: #fff !important;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+  }
+  .hdr-help:hover { background: var(--plum); }
+
+  .hdr-discreet {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .hdr-discreet[aria-pressed='true'] { background: var(--plum); color: var(--porcelain); border-color: var(--plum); }
+
+  .hdr-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+  .quick-exit {
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--plum);
+    background: var(--surface);
+    color: var(--plum);
+    font: 700 0.85rem var(--font-body);
+    cursor: pointer;
+  }
+  .quick-exit:hover { background: var(--plum); color: var(--porcelain); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; margin: 0 auto; background: var(--text-sec); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 1080px) {
+    .hamburger { display: flex; }
+    .hdr-actions { margin-left: auto; }
+    .hdr-links {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      background: rgba(252, 250, 246, 0.98);
+      border-bottom: 1px solid var(--border);
+      visibility: hidden;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hdr-links.active { visibility: visible; transform: translateY(0); opacity: 1; pointer-events: auto; }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const links = document.getElementById('hdr-links');
+  hamburger?.addEventListener('click', () => {
+    const open = links?.classList.toggle('active');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', String(!!open));
+  });
+
+  // Quick exit: replace() so the Back button cannot return here.
+  const leave = () => {
+    sessionStorage.clear();
+    window.location.replace('https://www.google.com/search?q=resepi+nasi+lemak');
+  };
+  document.getElementById('quick-exit')?.addEventListener('click', leave);
+  let lastEsc = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const now = Date.now();
+    if (now - lastEsc < 600) leave();
+    lastEsc = now;
+  });
+
+  // Discreet mode: neutral tab title and blurred illustrations.
+  const toggle = document.getElementById('discreet-toggle');
+  const realTitle = document.title === 'Nota' ? document.querySelector('meta[property="og:title"]')?.getAttribute('content') ?? '' : document.title;
+  const apply = (on: boolean) => {
+    document.documentElement.classList.toggle('diskret', on);
+    document.title = on ? 'Nota' : realTitle;
+    toggle?.setAttribute('aria-pressed', String(on));
+  };
+  apply(localStorage.getItem('is-diskret') === '1');
+  toggle?.addEventListener('click', () => {
+    const on = !document.documentElement.classList.contains('diskret');
+    localStorage.setItem('is-diskret', on ? '1' : '0');
+    apply(on);
+  });
+</script>

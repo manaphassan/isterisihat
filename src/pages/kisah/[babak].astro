@@ -1,0 +1,102 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import * as anak from '../../content/anak.mdx';
+import * as remaja from '../../content/remaja.mdx';
+import * as dewasa from '../../content/dewasa-muda.mdx';
+import * as ibu from '../../content/ibu.mdx';
+import * as matang from '../../content/matang.mdx';
+import * as opah from '../../content/opah.mdx';
+import sunset from '../../assets/photography/senja.jpg';
+import office from '../../assets/photography/pejabat.jpg';
+import baby from '../../assets/photography/bayi.jpg';
+import city from '../../assets/photography/kl.jpg';
+import { KISAH, kisahUrl, type BabakInfo } from '../../data/kisah';
+import StoryPhoto from '../../components/story/StoryPhoto.astro';
+import sea from '../../assets/photography/laut.jpg';
+import bike from '../../assets/photography/basikal.jpg';
+import '../../styles/prose.css';
+
+export function getStaticPaths() {
+  return KISAH.filter(b => b.siap).map(babak => ({ params: { babak: babak.id }, props: { babak } }));
+}
+interface Props { babak: BabakInfo }
+const { babak } = Astro.props;
+const chapters = new Map([
+  ['anak', { story: anak, cover: sea, age: '11 tahun' }],
+  ['remaja', { story: remaja, cover: bike, age: '15 tahun' }],
+  ['dewasa-muda', { story: dewasa, cover: city, age: '18–29 tahun' }],
+  ['ibu', { story: ibu, cover: baby, age: '32 tahun' }],
+  ['matang', { story: matang, cover: office, age: '48–52 tahun' }],
+  ['opah', { story: opah, cover: sunset, age: '68 tahun' }],
+]);
+const chapter = chapters.get(babak.id);
+if (!chapter) throw new Error(`Kandungan babak ${babak.id} tiada`);
+const { story: { Content, frontmatter }, cover, age } = chapter;
+const next = KISAH.find(b => b.siap && b.no === babak.no + 1);
+const guides: Partial<Record<BabakInfo['id'], [string, string]>> = {
+  'dewasa-muda': ['/topik/sakit-semasa-seks/', 'Panduan sakit semasa hubungan'],
+  ibu: ['/topik/kehamilan/', 'Kehamilan dan kontrasepsi'],
+  matang: ['/anatomi/#menopaus', 'Menopaus dalam Makmal Anatomi'],
+  opah: ['/kisah/anak/', 'Kembali ke Babak 1: Anak'],
+};
+const [guideUrl, guideTitle] = guides[babak.id] ?? ['/topik/haid/', 'Baca panduan haid'];
+---
+
+<StoryLayout title={`${frontmatter.title} — Kisah Aisyah`} description={frontmatter.description} {babak}>
+  <article>
+    <header>
+      <StoryPhoto src={cover} alt="" cover />
+      <a href="/kisah/">Kisah Aisyah</a> · Babak {babak.no} · {babak.label}
+      <h1>{frontmatter.title}</h1>
+      <p>{babak.tempat} · Aisyah, {age}</p>
+      <small>Cerita rekaan · Draf belum disemak doktor</small>
+    </header>
+    <div class="prose"><Content /></div>
+    <nav aria-label="Bacaan seterusnya">
+      <a href={guideUrl}>{guideTitle}</a>
+      {next && <a href={kisahUrl(next)}>Babak {next.no}: {next.label}</a>}
+      <a href="/kisah/">Semua babak</a>
+    </nav>
+  </article>
+</StoryLayout>
+
+<style>
+  header {
+    position: relative;
+    isolation: isolate;
+    padding: calc(var(--header-h) + 12svh) 1rem 12svh;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--porcelain);
+    background: var(--plum);
+  }
+  h1 { font: 800 clamp(2rem, 5vw, 4rem)/1.15 var(--font-display); margin: 1rem auto; max-width: 18ch; }
+  a { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+  .prose, nav { margin: auto; width: min(var(--measure), 100% - 2.5rem); font-size: 1.0625rem; }
+  .prose :global(details) { background: var(--surface); padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .prose :global(summary) { cursor: pointer; color: var(--plum); font-weight: 700; min-height: 44px; align-content: center; }
+  article { overflow-wrap: anywhere; }
+  .prose :global(.growth li) { border-left: 2px solid var(--orchid); padding: .5rem 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .prose :global(details[open] .growth li) { animation: fadeInUp .35s ease-out both; }
+    .prose :global(.growth li:nth-child(2)) { animation-delay: .14s; }
+    .prose :global(.growth li:nth-child(3)) { animation-delay: .28s; }
+  }
+  .prose :global(.scene > *) { min-width: 0; }
+  .prose :global(details > :not(summary)) { margin-top: 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: 3rem 0; color: var(--orchid-text); }
+  .prose :global(.scene) { display: grid; gap: 1.5rem; margin-block: 2.5rem; }
+  .prose :global(.scene p + p) { margin-top: 1em; }
+  .prose :global(.pair) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .prose :global(.pair .photo) { aspect-ratio: 1; }
+  @media (min-width: 1024px) {
+    .prose :global(.scene) {
+      width: min(78vw, 65rem);
+      margin-inline: calc((100% - min(78vw, 65rem)) / 2);
+      grid-template-columns: 2fr 3fr;
+      gap: 3rem;
+    }
+    .prose :global(.scene .photo) { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; aspect-ratio: 4 / 5; }
+  }
+  @media (max-width: 1023px) { :global(.story-root) { padding-bottom: 4rem; } }
+</style>

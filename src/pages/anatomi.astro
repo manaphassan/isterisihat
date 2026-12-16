@@ -1,0 +1,70 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PelvisMap from '../components/anatomy/PelvisMap.astro';
+import VulvaMap from '../components/anatomy/VulvaMap.astro';
+import CycleScrubber from '../components/anatomy/CycleScrubber.astro';
+const sections = [
+  ['pembiakan', 'Sistem pembiakan'], ['sisi', 'Pelvis dari sisi'], ['luaran', 'Vulva'], ['haid', 'Kitaran haid'],
+  ['kehamilan', 'Kehamilan'], ['masalah', 'Masalah kesihatan'], ['menopaus', 'Menopaus'],
+];
+const topics = [
+  [
+    ['Persenyawaan', 'Jika sperma bertemu sel telur, persenyawaan biasanya berlaku di dalam tiub fallopio.'],
+    ['Implantasi', 'Embrio awal bergerak ke rahim dan boleh melekat pada lapisan dalamnya.'],
+    ['Perkembangan', 'Embrio berkembang menjadi janin. Plasenta membekalkan oksigen dan nutrien melalui tali pusat.'],
+  ],
+  [
+    ['Endometriosis', 'Tisu yang menyerupai lapisan dalam rahim tumbuh di luar rahim. Sakit haid yang mengganggu aktiviti harian wajar diperiksa.'],
+    ['Sindrom ovari polisistik (PCOS)', 'Gangguan hormon ini boleh menyebabkan ovulasi tidak teratur. Kehadiran sista sahaja tidak menentukan diagnosis PCOS.'],
+    ['Fibroid', 'Ketumbuhan bukan kanser pada otot rahim. Ada yang menyebabkan pendarahan haid banyak atau tekanan di pelvis.'],
+    ['Sista ovari', 'Kantung berisi cecair pada atau di dalam ovari. Dapatkan rawatan kecemasan jika sakit pelvis tiba-tiba teruk, terutama jika disertai muntah.'],
+  ],
+  [
+    ['Perimenopaus', 'Paras hormon berubah-ubah. Jarak antara haid boleh berubah dan sesetengah wanita terasa panas secara tiba-tiba.'],
+    ['Menopaus', 'Menopaus semula jadi biasanya dikenal pasti selepas 12 bulan tanpa haid apabila tiada sebab lain. Penurunan estrogen boleh menyebabkan kekeringan faraj.'],
+    ['Selepas menopaus', 'Jika ada pendarahan faraj selepas menopaus, walaupun hanya sekali atau sedikit, dapatkan pemeriksaan doktor.'],
+  ],
+];
+---
+<SiteLayout title="Makmal Anatomi — IsteriSihat" description="Terokai organ pembiakan wanita, kitaran haid dan perubahan tubuh melalui rajah interaktif.">
+  <div class="section-container">
+    <header>
+      <span class="section-label">Panduan interaktif</span>
+      <h1>Makmal Anatomi</h1>
+      <p>Pilih nama atau bahagian pada rajah untuk melihat fungsinya. Rajah ini tidak mengikut skala.</p>
+      <small>Draf pendidikan · Belum disemak doktor</small>
+      <nav aria-label="Modul makmal">{sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    </header>
+    {sections.map(([id, title], i) => (
+      <section id={id}>
+        <h2><span>0{i+1}</span> {title}</h2>
+        {i === 0 && <PelvisMap />}
+        {i === 1 && <><p>Bahagian hadapan tubuh di sebelah kiri rajah. Perhatikan kedudukan pundi kencing dan rektum.</p><PelvisMap sisi /></>}
+        {i === 2 && <><p>Vulva ialah bahagian luar. Air kencing keluar melalui bukaan uretra, manakala darah haid keluar melalui bukaan faraj.</p><VulvaMap /></>}
+        {i === 3 && <><p>Gerakkan penanda hari. Contoh ini tidak boleh digunakan untuk meramal hari subur atau mencegah kehamilan.</p><CycleScrubber /></>}
+        {topics[i-4]?.map(([label,text]) => <details><summary>{label}</summary><p>{text}</p></details>)}
+        {i === 4 && <a href="/topik/kehamilan/">Baca panduan kehamilan</a>}
+        <a class="back" href="#kandungan">Kembali ke senarai modul</a>
+      </section>
+    ))}
+    <footer><a href="/kisah/remaja/">Kembali ke kisah Aisyah di asrama</a></footer>
+  </div>
+</SiteLayout>
+<style>
+  header { padding-top:calc(var(--header-h) + 3rem); }
+  h1,h2,summary { font-family:var(--font-display); color:var(--plum); }
+  h1 { font-size:clamp(2rem,5vw,4rem); }
+  h2 { margin-bottom:1rem; line-height:1.2; }
+  h2 span { color:var(--orchid-text); margin-right:.5rem; }
+  p { max-width:var(--measure); margin-bottom:1rem; }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  a { color:var(--orchid-text); text-decoration:underline; display:inline-block; padding:.75rem 0; }
+  nav a { background:var(--orchid-light); color:var(--plum); text-decoration:none; border-radius:var(--radius-full); padding:.7rem 1rem; }
+  nav a:hover { background:var(--plum); color:var(--porcelain); }
+  section { padding-top:2.5rem; scroll-margin-top:var(--header-h); }
+  section:target h2 { text-decoration:underline var(--orchid); text-underline-offset:.2em; }
+  details { border-bottom:1px solid var(--border); }
+  summary { padding:1rem 0; cursor:pointer; font-weight:600; }
+  .back { display:block; width:fit-content; font-size:.9rem; }
+  footer { margin:2rem 0 4rem; }
+</style>

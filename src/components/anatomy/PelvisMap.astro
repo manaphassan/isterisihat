@@ -1,0 +1,96 @@
+---
+interface Props { sisi?: boolean }
+const { sisi = false } = Astro.props;
+const parts = sisi ? [
+  ['Pundi kencing', 'Menyimpan air kencing. Kedudukannya di hadapan rahim dan faraj.'],
+  ['Uretra', 'Saluran pendek yang membawa air kencing ke luar dari pundi kencing.'],
+  ['Rahim', 'Di sini rahim condong ke hadapan. Kedudukan rahim boleh berbeza antara individu.'],
+  ['Faraj', 'Saluran dari serviks ke luar tubuh, di belakang uretra dan di hadapan rektum.'],
+  ['Rektum', 'Bahagian akhir usus besar yang menyimpan najis sebelum keluar melalui dubur.'],
+] : [
+  ['Ovari', 'Tempat sel telur matang. Ovari juga menghasilkan hormon seperti estrogen dan progesteron.'],
+  ['Tiub fallopio', 'Hujung berjumbai membantu membawa sel telur masuk ke dalam tiub. Persenyawaan biasanya berlaku di sini.'],
+  ['Rahim', 'Organ berotot. Lapisan dalamnya, endometrium, menebal sepanjang kitaran dan luruh semasa haid jika tiada kehamilan.'],
+  ['Serviks', 'Pangkal rahim yang sempit. Darah haid melalui bukaan kecil di sini untuk masuk ke faraj.'],
+  ['Faraj', 'Saluran yang menghubungkan serviks dengan bukaan faraj pada vulva.'],
+];
+---
+<div class="atlas" data-sensitif>
+  <div class="viewport" tabindex="0" aria-label="Rajah boleh ditatal apabila dizum" role="region">
+    <svg viewBox="0 0 500 360" role="img" aria-label={sisi ? 'Keratan sisi pelvis. Bahagian hadapan tubuh di sebelah kiri.' : 'Sistem pembiakan dilihat dari hadapan.'}>
+      {sisi ? (
+        <>
+          <g><path d="M102 182Q159 140 197 196T147 263Q80 260 102 182Z"/></g>
+          <g><path d="M144 263L129 309H141L157 262Z"/></g>
+          <g><path d="M157 91C163 36 274 59 283 146L278 207L244 212Q237 158 194 146Q141 133 157 91Z"/><path d="M185 104Q257 106 261 196" fill="none"/></g>
+          <g><path d="M231 191L172 310H208L291 207L285 182L277 208L244 212L241 190Z"/></g>
+          <g><path d="M335 43C394 140 315 162 330 209S303 267 292 310H263C266 259 305 256 291 207S351 131 305 53Z"/></g>
+        </>
+      ) : (
+        <>
+          <g><ellipse cx="91" cy="148" rx="33" ry="21"/><ellipse cx="409" cy="148" rx="33" ry="21"/></g>
+          <g fill="none">
+            {[false,true].map(mirror => <g transform={mirror ? 'translate(500 0) scale(-1 1)' : undefined}>
+              <path d="M180 96C126 96 80 19 48 100L41 136M180 107C126 107 84 42 61 103L58 132M55 105L72 119M49 102L32 120"/>
+            </g>)}
+          </g>
+          <g><path d="M177 91Q250 52 323 91C335 155 286 168 275 215H225C214 168 165 155 177 91Z"/><path d="M194 103Q250 120 306 103Q254 156 250 213Q246 156 194 103Z"/></g>
+          <g><path d="M225 215H275L280 249Q250 267 220 249Z"/><path d="M250 215V257"/></g>
+          <g><path d="M217 239L211 324H289L283 239L280 249Q250 267 220 249Z"/></g>
+        </>
+      )}
+    </svg>
+  </div>
+  <div>
+    <label hidden>Zum rajah <input type="range" min="100" max="200" step="25" value="100" /> <output>100%</output></label>
+    {parts.map(([label, text], i) => (
+      <details name={sisi ? 'sisi' : 'hadapan'} open={i === 0}>
+        <summary>{i+1}. {label}</summary><p>{text}</p>
+      </details>
+    ))}
+  </div>
+</div>
+<style>
+  .atlas { display:grid; grid-template-columns: 3fr 2fr; gap:1rem; background:var(--plum); color:var(--porcelain); padding:clamp(1rem,3vw,2rem); border-radius:var(--radius-lg); }
+  .viewport { overflow:auto; aspect-ratio: 500/360; align-self:center; width:100%; }
+  .atlas > div { min-width:0; }
+  svg { width:100%; display:block; stroke:var(--porcelain); stroke-width:2; fill:var(--plum-light); stroke-linejoin:round; }
+  svg > g { cursor:pointer; transition:stroke .25s; }
+  svg > g:hover, svg > g.active { stroke:var(--palet-petang); stroke-width:4; }
+  summary { padding:.7rem 0; cursor:pointer; font-weight:700; }
+  details { border-top:1px solid var(--orchid); }
+  details[open] summary { color:var(--palet-petang); }
+  p { padding-bottom:1rem; }
+  label:not([hidden]) { display:flex; gap:.5rem; align-items:center; min-height:48px; }
+  input { flex:1; min-width:0; accent-color:var(--orchid); }
+  @media(max-width:800px) { .atlas { grid-template-columns:100%; } }
+</style>
+<script>
+  import { animate } from 'animejs';
+  for (const atlas of document.querySelectorAll<HTMLElement>('.atlas')) {
+    const svg = atlas.querySelector('svg')!;
+    const sections = atlas.querySelectorAll('details');
+    const groups = svg.querySelectorAll<SVGGElement>(':scope > g');
+    groups.forEach((group, i) => {
+      const section = sections[i];
+      group.classList.toggle('active', section.open);
+      group.addEventListener('click', () => { section.open = true; });
+      section.addEventListener('toggle', () => {
+        group.classList.toggle('active', section.open);
+        if (section.open && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animate(group, { opacity: [.45, 1], duration: 280 });
+        }
+      });
+    });
+    const range = atlas.querySelector('input')!;
+    atlas.querySelector('label')!.hidden = false;
+    range.addEventListener('input', () => {
+      const zoom = range.value + '%';
+      svg.style.width = zoom;
+      atlas.querySelector('output')!.value = zoom;
+      const view = svg.parentElement!;
+      view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+      view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+    });
+  }
+</script>
