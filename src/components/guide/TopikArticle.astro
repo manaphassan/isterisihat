@@ -182,7 +182,7 @@ const Wrap = data.dewasa ? AgeGate : Passthrough;
   .next { margin-left: auto; text-align: right; }
 
   @media (max-width: 1024px) {
-    .topik-body { grid-template-columns: 1fr; gap: 0; }
+    .topik-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .toc { display: none; }
     .related-grid { grid-template-columns: 1fr 1fr; }
   }

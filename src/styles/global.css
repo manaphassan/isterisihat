@@ -26,9 +26,12 @@
    Base Elements
    ========================================================== */
 
-html {
-  scroll-behavior: smooth;
+html { scroll-padding-top: calc(var(--header-h) + 1rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main:focus { outline: none; }
 
 body {
   font-family: var(--font-body);

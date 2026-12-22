@@ -1,82 +1,207 @@
 ---
-import { KATEGORI, KATEGORI_INFO } from '../../data/kategori';
+import { KATEGORI, KATEGORI_INFO } from "../../data/kategori";
+import { siteBrand } from '../../lib/brand';
+const shared = siteBrand(Astro.url.pathname) !== 'isteri';
 ---
 
 <footer class="site-footer">
-  <div class="ftr-inner">
-    <div class="ftr-grid">
-      <div class="ftr-brand">
-        <img src="/logo_isterisihat.svg" alt="IsteriSihat" width="140" height="38" class="ftr-logo" />
-        <p>Panduan kesihatan seksual wanita dalam Bahasa Malaysia, berasaskan kajian dan tanpa rasa malu.</p>
-      </div>
+    <div class="ftr-inner">
+        {shared ? (
+            <nav aria-label="Pautan bawah">
+                <a href="/">KitaSihat</a>
+                <a href="/suami/">SuamiSihat</a>
+                <a href="/isteri/">IsteriSihat</a>
+                <a href="/bantuan/">Dapatkan bantuan</a>
+            </nav>
+        ) : (
+            <div class="ftr-grid">
+                <div class="ftr-brand">
+                    <img
+                        src="/logo_isterisihat.svg"
+                        alt="IsteriSihat"
+                        width="140"
+                        height="38"
+                        class="ftr-logo"
+                    />
+                    <p>
+                        Panduan kesihatan seksual wanita dalam Bahasa Malaysia,
+                        berasaskan kajian dan tanpa rasa malu.
+                    </p>
+                </div>
 
-      <div>
-        <h4>Topik</h4>
-        <ul>
-          {KATEGORI.map((k) => <li><a href={`/topik/#${k}`}>{KATEGORI_INFO[k].label}</a></li>)}
-        </ul>
-      </div>
+                <div>
+                    <h4>Topik</h4>
+                    <ul>
+                        {KATEGORI.map((k) => (
+                            <li>
+                                <a href={`/topik/#${k}`}>
+                                    {KATEGORI_INFO[k].label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
 
-      <div>
-        <h4>Pelajari</h4>
-        <ul>
-          <li><a href="/teknik/">36 Teknik</a></li>
-          <li><a href="/posisi/">24 Posisi</a></li>
-          <li><a href="/anatomi/">Makmal Anatomi</a></li>
-        </ul>
-      </div>
+                <div>
+                    <h4>Pelajari</h4>
+                    <ul>
+                        <li>
+                            <a href="/teknik/">36 Teknik</a>
+                        </li>
+                        <li>
+                            <a href="/posisi/">24 Posisi</a>
+                        </li>
+                        <li>
+                            <a href="/anatomi/">Makmal Anatomi</a>
+                        </li>
+                    </ul>
+                </div>
 
-      <div>
-        <h4>Perlukan bantuan?</h4>
-        <ul>
-          <li><a href="/bantuan/">Semua talian bantuan</a></li>
-          <li><a href="tel:999">Kecemasan: 999</a></li>
-          <li><a href="tel:15999">Talian Kasih: 15999</a></li>
-          <li><a href="mailto:hai@isterisihat.my">Email kami</a></li>
-        </ul>
-      </div>
+                <div>
+                    <h4>Perlukan bantuan?</h4>
+                    <ul>
+                        <li>
+                            <a href="/bantuan/">Semua talian bantuan</a>
+                        </li>
+                        <li>
+                            <a href="tel:999">Kecemasan: 999</a>
+                        </li>
+                        <li>
+                            <a href="tel:15999">Talian Kasih: 15999</a>
+                        </li>
+                        <li>
+                            <a href="mailto:hai@isterisihat.my">Email kami</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        )}
+        <p class="ftr-disclaimer">
+            Mod Diskret menukar tajuk tab kepada “Nota”. Keluar membuka laman
+            cuaca tanpa memadam sejarah pelayar. Dengan JavaScript, tekan Esc
+            dua kali untuk keluar segera.
+        </p>
+        <p class="ftr-disclaimer">
+            Kandungan ini bersifat pendidikan dan bukan pengganti nasihat
+            perubatan. Kandungan bertanda
+            <strong>Draf</strong> belum disemak oleh doktor. Bahagian{" "}
+            <strong>18+</strong> untuk dewasa sahaja.
+        </p>
+
+        <div class="ftr-bottom">
+            <p>{shared ? "KitaSihat" : "© 2026 IsteriSihat Sdn Bhd"}</p>
+            <div class="ftr-legal">
+                <a href="/privasi">Dasar Privasi</a>
+                <a href="/terma">Terma Perkhidmatan</a>
+            </div>
+        </div>
     </div>
-
-    <p class="ftr-disclaimer">
-      Kandungan ini bersifat pendidikan dan bukan pengganti nasihat perubatan. Kandungan bertanda
-      <strong>Draf</strong> belum disemak oleh doktor. Bahagian <strong>18+</strong> untuk dewasa sahaja.
-    </p>
-
-    <div class="ftr-bottom">
-      <p>&copy; 2026 IsteriSihat Sdn Bhd</p>
-      <div class="ftr-legal">
-        <a href="/privasi">Dasar Privasi</a>
-        <a href="/terma">Terma Perkhidmatan</a>
-      </div>
-    </div>
-  </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--plum); color: var(--porcelain); padding: 4rem 0 2rem; }
-  .ftr-inner { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
-  .ftr-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
-  .ftr-logo { margin-bottom: 0.75rem; filter: brightness(0) invert(1); opacity: 0.9; }
-  .ftr-brand p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); max-width: 300px; }
-  h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #b9a8b2; margin-bottom: 1rem; }
-  ul { list-style: none; }
-  li { margin-bottom: 0.6rem; }
-  a { color: rgba(255, 255, 255, 0.75); font-size: 0.9rem; transition: color 0.2s; }
-  a:hover { color: var(--orchid); }
-  .ftr-disclaimer {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.55);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 1.5rem;
-    max-width: 760px;
-  }
-  .ftr-disclaimer strong { color: rgba(255, 255, 255, 0.8); }
-  .ftr-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); }
-  .ftr-legal { display: flex; gap: 1.5rem; }
-  .ftr-legal a { font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); }
-  @media (max-width: 1024px) { .ftr-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) {
-    .ftr-grid { grid-template-columns: 1fr; }
-    .ftr-bottom { flex-direction: column; gap: 1rem; text-align: center; }
-  }
+    .site-footer {
+        background: var(--plum);
+        color: var(--porcelain);
+        padding: 4rem 0 2rem;
+    }
+    :global(html[data-brand="kita"]) .site-footer {
+        background: var(--text);
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+    .site-footer :is(.ftr-disclaimer, .ftr-bottom, .ftr-legal a) {
+        color: #eee8de;
+    }
+    .site-footer a:hover {
+        color: white;
+        text-decoration: underline;
+    }
+    .ftr-inner {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+    .ftr-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+    .ftr-logo {
+        margin-bottom: 0.75rem;
+        filter: brightness(0) invert(1);
+        opacity: 0.9;
+    }
+    .ftr-brand p {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 300px;
+    }
+    h4 {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #b9a8b2;
+        margin-bottom: 1rem;
+    }
+    ul {
+        list-style: none;
+    }
+    li {
+        margin-bottom: 0.6rem;
+    }
+    a {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.9rem;
+        transition: color 0.2s;
+    }
+    a:hover {
+        color: var(--orchid);
+    }
+    .ftr-disclaimer {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.55);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+        max-width: 760px;
+    }
+    .ftr-disclaimer strong {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    .ftr-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.4);
+    }
+    .ftr-legal {
+        display: flex;
+        gap: 1.5rem;
+    }
+    .ftr-legal a {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.4);
+    }
+    @media (max-width: 1024px) {
+        .ftr-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    @media (max-width: 640px) {
+        .ftr-grid {
+            grid-template-columns: 1fr;
+        }
+        .ftr-bottom {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+    }
 </style>

@@ -1,251 +1,277 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/site/SiteHeader.astro';
-import SiteFooter from '../components/site/SiteFooter.astro';
-import PrologHero from '../components/story/PrologHero.astro';
-import StoryPhoto from '../components/story/StoryPhoto.astro';
-import pen from '../assets/photography/pena.jpg';
-import PrologDiam from '../components/story/PrologDiam.astro';
-import PrologTimeline from '../components/story/PrologTimeline.astro';
-import { KATEGORI, KATEGORI_INFO } from '../data/kategori';
+import SiteLayout from "../layouts/SiteLayout.astro";
+const guides = [
+    {
+        href: "/suami/",
+        name: "SuamiSihat",
+        line: "Perkara yang lelaki jarang ceritakan.",
+        action: "Baca kisah Farid",
+    },
+    {
+        href: "/isteri/",
+        name: "IsteriSihat",
+        line: "Tubuh anda. Fakta anda.",
+        action: "Ikuti perjalanan Aisyah",
+    },
+];
 ---
 
-<BaseLayout
-  title="IsteriSihat — Tubuh anda. Fakta anda."
-  description="Panduan kesihatan seksual wanita dalam Bahasa Malaysia, berasaskan kajian saintifik dan tanpa rasa malu."
+<SiteLayout
+    title="KitaSihat — Panduan kesihatan intim"
+    description="Kenali tubuh dan fahami pasangan melalui SuamiSihat dan IsteriSihat."
 >
-  <SiteHeader />
-
-  <PrologHero />
-  <PrologDiam />
-
-  <!-- Hadith quote -->
-  <section class="hadith-section">
-    <StoryPhoto src={pen} alt="Mata pena di atas halaman bertulis tangan" />
-    <div class="hadith-inner">
-      <blockquote>
-        <p class="hadith-text">
-          Sebaik-baik wanita ialah wanita Ansar. Rasa malu tidak menghalang mereka daripada memperdalam ilmu agama.
-        </p>
-        <footer>
-          <cite>— Riwayat Imam Muslim, daripada Aisyah r.a.</cite>
-          <p class="hadith-note">Menuntut ilmu tentang tubuh dan kesihatan sendiri bukan perkara yang patut disorokkan.</p>
-        </footer>
-      </blockquote>
+    <div class="spread">
+        <section class="opening" aria-labelledby="intro">
+            <div>
+                <p class="eyebrow">Panduan kesihatan intim</p>
+                <h1 id="intro">
+                    Ada perkara yang kita <em>tidak pernah diajar.</em>
+                </h1>
+                <div class="story">
+                    <p>
+                        Kita diajar menjaga kesihatan.
+                        <br />
+                        Kita diajar membina keluarga.
+                        <br />
+                        Kita diajar menjadi suami dan isteri.
+                    </p>
+                    <p>
+                        Tetapi siapa yang mengajar kita memahami tubuh sendiri?
+                    </p>
+                    <p>
+                        Siapa yang mengajar kita bercakap tentang keinginan,
+                        menghormati batas dan memahami pasangan?
+                    </p>
+                    <p>Di sini, kita boleh mula bertanya.</p>
+                </div>
+            </div>
+            <svg
+                class="art"
+                viewBox="0 0 500 510"
+                fill="none"
+                aria-hidden="true"
+            >
+                <defs>
+                    <clipPath id="arch">
+                        <path d="M35 465V231a215 215 0 0 1 430 0v234Z" />
+                    </clipPath>
+                    <linearGradient id="dawn" x2="0" y2="1">
+                        <stop stop-color="#e7d6b9" />
+                        <stop offset="1" stop-color="#fff6df" />
+                    </linearGradient>
+                    <filter id="grain">
+                        <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency=".62"
+                            numOctaves="3"
+                            stitchTiles="stitch"
+                        />
+                    </filter>
+                </defs>
+                <g clip-path="url(#arch)">
+                    <path fill="url(#dawn)" d="M0 0H500V465H0z" />
+                    <circle
+                        class="sun"
+                        cx="250"
+                        cy="189"
+                        r="95"
+                        fill="#cf9343"
+                    />
+                    <g stroke="#fff8df" opacity=".8">
+                        <circle cx="250" cy="189" r="105" />
+                        <circle cx="250" cy="189" r="115" />
+                    </g>
+                    <path
+                        d="M0 280Q130 238 258 308T500 249V480H0"
+                        fill="#bdac89"
+                    />
+                    <path
+                        d="M0 339Q133 376 255 309T500 305V480H0"
+                        fill="#77928c"
+                    />
+                    <path
+                        d="M0 431Q135 301 285 363T500 354V480H0"
+                        fill="#e8d3a7"
+                    />
+                    <path
+                        fill="#263e45"
+                        d="M0 480V100Q74 56 138 98C174 107 199 153 192 173L186 197Q188 204 204 225Q211 236 190 238L188 249L180 254L186 261Q179 266 178 279Q176 291 148 286L133 283Q123 318 152 345C201 377 232 385 252 480Z"
+                    />
+                    <path
+                        fill="#613646"
+                        d="M500 480V126Q453 93 396 117C348 127 317 159 318 201L310 219L293 240Q288 249 308 251L311 261L318 265L313 271Q319 281 320 294Q325 304 360 294L369 293Q375 329 335 356Q265 394 254 480Z"
+                    />
+                    <g
+                        stroke="#f9e1ae"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                    >
+                        <path d="M25 142Q58 188 175 128M30 127Q74 160 161 115M177 195q-12-7-25 1m26 8q-9 5-18 0M128 283Q91 272 80 237M75 305Q94 373 170 390T224 470" />
+                        <path d="M321 187Q381 198 414 118M331 174Q374 174 394 118M326 212q13-6 26 1m-25 9q8 5 19 0M370 293Q396 286 409 259M407 174Q370 254 456 330M428 339Q380 390 300 417L274 471" />
+                    </g>
+                    <path
+                        filter="url(#grain)"
+                        opacity=".14"
+                        d="M0 0H500V480H0z"
+                    />
+                </g>
+                <path
+                    d="M24 465V231a226 226 0 0 1 452 0v234M5 465H495M250 483v21m-10-11h20"
+                    stroke="#94703d"
+                />
+            </svg>
+        </section>
+        <h2 id="pilihan">Apa yang anda ingin fahami hari ini?</h2>
+        <nav aria-labelledby="pilihan">
+            {guides.map((g) => (
+                <a href={g.href}>
+                    <h3>{g.name}</h3>
+                    <p>{g.line}</p>
+                    <span>
+                        {g.action} <b aria-hidden="true">→</b>
+                    </span>
+                </a>
+            ))}
+        </nav>
+        <p class="note">Kedua-dua panduan terbuka kepada anda dan pasangan.</p>
     </div>
-  </section>
-
-  <PrologTimeline />
-
-  <!-- Topic quick-access -->
-  <section class="topik-section section-alt section">
-    <div class="section-container">
-      <div class="section-header">
-        <span class="section-label">Ensiklopedia</span>
-        <h2>Cari mengikut topik</h2>
-        <p>Tidak mahu mengikut kisah? Terus ke topik yang anda perlukan.</p>
-      </div>
-      <div class="topik-grid">
-        {KATEGORI.map((k) => (
-          <a href={`/topik/#${k}`} class="topik-card">
-            <strong>{KATEGORI_INFO[k].label}</strong>
-            <span>{KATEGORI_INFO[k].desc}</span>
-          </a>
-        ))}
-      </div>
-      <p style="text-align:center;margin-top:2rem">
-        <a href="/topik/" class="btn-primary">Lihat semua topik</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Trust strip -->
-  <section class="trust-strip">
-    <div class="trust-inner">
-      <div class="trust-item">
-        <svg class="ti-ico" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="6" y="4" width="18" height="24" rx="2" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M10 10h10M10 14h10M10 18h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="27" cy="27" r="5" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M31 31l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <span>Kandungan berasaskan kajian bertanda semakan</span>
-      </div>
-      <div class="trust-item">
-        <svg class="ti-ico" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="8" y="16" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M12 16v-4a6 6 0 0 1 12 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="18" cy="23" r="2.5" stroke="currentColor" stroke-width="1.4"/>
-          <path d="M18 25.5v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-        <span>Mod Diskret — tab bertukar kepada "Nota"</span>
-      </div>
-      <div class="trust-item">
-        <svg class="ti-ico" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="8" y="4" width="16" height="28" rx="2" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M24 18h8M28 15l4 3-4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Keluar pantas — tekan Esc dua kali</span>
-      </div>
-      <div class="trust-item">
-        <svg class="ti-ico" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path d="M18 3L6 8v10c0 7 5.5 12 12 15 6.5-3 12-8 12-15V8L18 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <text x="18" y="22" text-anchor="middle" font-size="9" font-weight="700" font-family="Poppins,sans-serif" fill="currentColor">18+</text>
-        </svg>
-        <span>Kandungan dewasa dipisahkan dan dikawal umur</span>
-      </div>
-    </div>
-  </section>
-
-  <SiteFooter />
-</BaseLayout>
-
+</SiteLayout>
 <style>
-  /* ── Hadith quote ── */
-  .hadith-section {
-    background: var(--plum);
-    padding: 4rem max(1.5rem, (100% - var(--container)) / 2);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-    gap: 2rem;
-    align-items: center;
-  }
-  .hadith-inner {
-    max-width: 740px;
-    margin: 0 auto;
-  }
-  blockquote {
-    border: none;
-    padding: 0;
-  }
-  .hadith-text {
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
-    font-weight: 600;
-    line-height: 1.6;
-    color: var(--porcelain);
-    font-style: italic;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.01em;
-  }
-  .hadith-text::before { content: '\201C'; }
-  .hadith-text::after  { content: '\201D'; }
-  cite {
-    display: block;
-    font-size: 0.9rem;
-    font-style: normal;
-    color: var(--orchid);
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-  }
-  .hadith-note {
-    font-size: 0.88rem;
-    color: rgba(252,250,246,0.5);
-  }
-
-  /* ── Topik quick-access ── */
-  .topik-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-  .topik-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.4rem;
-    background: var(--porcelain);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .topik-card:hover { border-color: var(--orchid); transform: translateY(-2px); }
-  .topik-card strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--plum); }
-  .topik-card span { font-size: 0.88rem; color: var(--text-sec); }
-
-  /* ── Trust strip ── */
-  .trust-strip {
-    background: var(--orchid-light);
-    padding: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-  .trust-inner {
-    max-width: var(--container);
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
-  }
-  .trust-item {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.85rem;
-    color: var(--text-sec);
-  }
-  .ti-ico {
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    padding: 0.3rem;
-    background: var(--surface);
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    color: var(--orchid-text);
-    stroke: currentColor;
-  }
-
-  @media (max-width: 900px) { .topik-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .topik-grid { grid-template-columns: 1fr; } }
+    .spread {
+        width: min(70rem, 89%);
+        margin: auto;
+        padding: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)) 0 4rem;
+    }
+    .opening {
+        display: grid;
+        align-items: center;
+        gap: 2rem;
+    }
+    .eyebrow {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .eyebrow::before {
+        content: "";
+        width: 2.5rem;
+        border-top: 1px solid;
+    }
+    h1 {
+        font: 400 clamp(2.55rem, 5.5vw, 4.85rem)/1.03 var(--editorial);
+        letter-spacing: -0.045em;
+        max-width: 17ch;
+        margin: 1.25rem 0 1.6rem;
+        text-wrap: balance;
+    }
+    em,
+    .story p:last-child {
+        color: var(--gold);
+    }
+    .story {
+        font: clamp(1.1rem, 1.5vw, 1.3rem)/1.45 var(--editorial);
+        max-width: 47ch;
+    }
+    .story p + p {
+        margin-top: 0.8em;
+    }
+    .story p:last-child {
+        font-style: italic;
+    }
+    .art {
+        width: min(100%, 20rem);
+        margin: auto;
+    }
+    h2 {
+        margin: clamp(2rem, 5vw, 4rem) auto 1.6rem;
+        font: 400 clamp(1.85rem, 3vw, 2.6rem)/1.1 var(--editorial);
+        text-align: center;
+        text-wrap: balance;
+        letter-spacing: -0.03em;
+    }
+    nav {
+        display: grid;
+        gap: 1rem;
+    }
+    nav a {
+        padding: clamp(1.35rem, 3vw, 2.35rem);
+        display: flex;
+        flex-direction: column;
+        background: var(--navy);
+        color: var(--ivory);
+        border-radius: 4px;
+    }
+    nav a + a {
+        background: var(--plum);
+    }
+    h3 {
+        font: 400 clamp(2rem, 3.5vw, 3rem)/1.1 var(--editorial);
+        letter-spacing: -0.035em;
+    }
+    nav p {
+        margin: 0.55rem 0 1.6rem;
+    }
+    span {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid #fff5;
+        padding-top: 0.8rem;
+        font-size: 0.94rem;
+        font-weight: 600;
+    }
+    b {
+        font: 1.6rem var(--editorial);
+    }
+    nav a:focus-visible {
+        outline-color: var(--text);
+    }
+    nav a:is(:hover, :focus-visible) span {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+    .note {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--text-sec);
+    }
+    @media (min-width: 46rem) {
+        .opening {
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5%;
+        }
+        .art {
+            width: 100%;
+        }
+        nav {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .story {
+            animation: fadeInUp 0.65s ease-out;
+        }
+        .sun {
+            animation: rise 1.8s ease-out;
+        }
+        @keyframes rise {
+            from {
+                transform: translateY(42px);
+                opacity: 0.5;
+            }
+        }
+        b {
+            transition: transform 0.28s;
+        }
+        nav a:hover b {
+            transform: translateX(0.3rem);
+        }
+    }
 </style>
-
-<script>
-  import { animate, onScroll } from 'animejs';
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Trust strip icons — stagger bounce in
-    const icons = document.querySelectorAll('.ti-ico');
-    animate(icons, {
-      scale: [0.4, 1],
-      opacity: [0, 1],
-      duration: 500,
-      delay: (_, i) => 200 + i * 80,
-      ease: 'spring(1,80,10,0)',
-    });
-
-    // Topik cards — stagger slide in on scroll
-    const cards = document.querySelectorAll<HTMLElement>('.topik-card');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        animate(cards, {
-          opacity: [0, 1],
-          translateY: [32, 0],
-          duration: 550,
-          delay: (_, i) => i * 60,
-          ease: 'out(2)',
-        });
-        io.disconnect();
-      });
-    }, { threshold: 0.15 });
-    if (cards.length) io.observe(cards[0]);
-
-    // Diam cards — stagger
-    const diams = document.querySelectorAll<HTMLElement>('.diam-card');
-    const io2 = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        animate(diams, {
-          opacity: [0, 1],
-          translateY: [24, 0],
-          duration: 600,
-          delay: (_, i) => i * 70,
-          ease: 'out(2)',
-        });
-        io2.disconnect();
-      });
-    }, { threshold: 0.1 });
-    if (diams.length) io2.observe(diams[0]);
-  }
-</script>

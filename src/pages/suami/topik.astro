@@ -1,0 +1,38 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { bahagian, bacaan, babUrl, noBab } from '../../lib/suami';
+const entries = await bacaan();
+const tersedia = new Map(entries.map(entry => [entry.data.nombor, entry]));
+---
+<SiteLayout title="Indeks bab — SuamiSihat" description="Cari kisah dan topik kesihatan lelaki mengikut 12 bahagian." noindex>
+  <section class="index">
+    <a href="/suami/">← Prolog Farid dan Nadia</a>
+    <h1>Cari mengikut topik</h1>
+    <p>{entries.length} daripada 60 bab tersedia sebagai draf untuk pembaca dewasa. Tajuk tanpa pautan masih dalam penulisan.</p>
+    <nav aria-label="Bab tersedia">
+      {entries.map(e => <a href={babUrl(e)}>Bab {noBab(e.data.nombor)} · {e.data.tajuk}</a>)}
+    </nav>
+    {bahagian.map(({tajuk, bab}, i) => (
+      <details id={`bahagian-${i+1}`}>
+        <summary>{tajuk}</summary>
+        <ol start={bab[0].nombor}>
+          {bab.map(b => {
+            const entry = tersedia.get(b.nombor);
+            return <li>{entry ? <a href={babUrl(entry)}>{b.tajuk} · Draf</a> : b.tajuk}</li>;
+          })}
+        </ol>
+      </details>
+    ))}
+  </section>
+</SiteLayout>
+<style>
+  .index { width:min(90%,48rem); margin:auto; padding:calc(var(--header-h) + 3rem) 0 5rem; }
+  h1 { font:400 clamp(2.4rem,6vw,4.4rem)/1.05 var(--editorial); margin:1.5rem 0; }
+  nav { display:grid; gap:1rem; padding:1.5rem; margin:2rem 0; background:var(--sage-mist); }
+  a { color:var(--teal); font-weight:650; text-decoration:underline; text-underline-offset:.22em; }
+  details { border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; padding:1.4rem 0; font:600 clamp(1.2rem,3vw,1.55rem)/1.4 var(--editorial); }
+  summary::marker, li::marker { color:var(--copper); }
+  ol { padding:0 0 1rem 2rem; list-style:decimal-leading-zero; }
+  li { padding:.55rem 0 .55rem .5rem; }
+</style>

@@ -1,30 +1,59 @@
-# Kisah Aisyah · produksi foto melalui Google Flow dan Playwright
+# KitaSihat · Pelan pembangunan
 
-**Status: perancangan sahaja.** Belum ada sesi Flow, automasi, penjanaan atau penggantian aset. [Arahan 48 bingkai](../src/assets/photography/BABAK.md) · [Senarai semak](todo.md)
+[Senarai semak dan status tugas](todo.md) · 22 Disember 2026
 
-## Hasil yang dikehendaki
+Versi terdahulu IsteriSihat sudah diterbitkan di [SSNAS](https://isteri.suamisihat.myds.me/). Binaan terdahulu menghasilkan 29 halaman. Versi KitaSihat masih tempatan. Pembetulan ilustrasi Teknik disahkan melalui HTTPS dan direkodkan dalam `origin/main` (`bab6c20`). Semak perbezaan binaan dengan `npm run deploy` sebelum penerbitan seterusnya.
+
+## Keutamaan KitaSihat
+
+1. Halaman induk dengan dua pilihan setara, navigasi bersama dan [bantuan](../spec/SPEC-support.md) tanpa halangan. Kekalkan semua URL IsteriSihat dan satu binaan Astro.
+2. [SuamiSihat](../spec/SPEC-guide.md): mulakan dengan prolog Farid dan Nadia, bab 01 dan 17, indeks dan atlas. Bahagian I (01–05) kini lengkap sebagai draf bersama Aiman dan Hani. Bahagian II (06–10) meliputi keinginan, persetujuan, tekanan dan testosteron. Bahagian III (11–15) mengikuti Amir dan Sara dari persoalan tentang onani dan pornografi hingga lawatan ke klinik. Seterusnya, lengkapkan Bahagian IV (16, 18–20) dengan mengekalkan Bab 17 sebagai sambungan prolog. Bezakan nilai peribadi daripada penilaian klinikal dan jangan membuat diagnosis berdasarkan kekerapan semata-mata. Tulis satu kisah penuh setiap kali; uji navigasi, rujukan, keselamatan dan pengalaman membaca sebelum meneruskan.
+3. Kembangkan kisah Amir, Syafiq, Azlan, Hakim, Ravi dan Rahman mengikut [indeks](../spec/kandungan.md). Untuk trauma, sediakan amaran dan cara melangkau; kandungan bawah umur terhad kepada keselamatan dan perlindungan.
+4. [Modul bersama](../spec/capability-map.md): carian tempatan, Aku Normal Ke?, mitos, glosari, pandangan pasangan, Ruang Selamat dan pilihan bacaan. Jangan simpan carian atau jawapan peribadi secara lalai.
+
+Setiap peringkat: `npm run build`, ujian pautan, telefon, papan kekunci, gerakan minimum dan tanpa skrip. Jangan terbitkan draf; semak sumber, anatomi dan pandangan klinikal dengan penyemak sebenar. Kerja foto Aisyah dijeda.
+
+## Pelan terdahulu IsteriSihat dan syarat siap
+
+| Fasa | Hasil dan cara mengesahkan |
+| --- | --- |
+| 1. Asas | Selaraskan `README.md` dengan laluan, versi Node dan arahan sebenar. Pastikan binaan daripada versi Git yang dipilih mengekalkan pembetulan Teknik. |
+| 2. Antara muka | Uji navigasi, Mod Diskret, Keluar dan pengesahan umur pada telefon dan desktop. Pastikan ilustrasi Teknik tidak terpotong apabila dipaparkan. |
+| 3. Kandungan | Semak sumber, talian bantuan dan bahasa. Kesemua 14 artikel topik masih berstatus `draf`; hanya tandakan `disemak` selepas semakan klinikal sebenar dengan nama dan tarikh. |
+| 4. Kisah Aisyah | Ikut pelan foto di bawah. Sasaran ialah 48 imej unik yang diluluskan, bukan sekadar 48 slot yang sepadan. |
+| 5. Animasi | Bandingkan senarai lama dalam `README.md` dengan komponen aktif. Uji satu contoh yang diluluskan sebelum memperluasnya; kandungan mesti boleh dibaca tanpa gerakan. |
+| 6. Jaminan kualiti | Uji binaan setiap perubahan yang bakal diterbitkan. Catat halaman, pelayar, saiz skrin dan keputusan; baiki kegagalan sebelum penerbitan. |
+| 7. Penerbitan | Semak SEO tanpa membuka halaman `noindex`. Uji proses penerbitan dan pemulihan sebelum mengautomasikannya. Sahkan HTML dan aset melalui HTTPS selepas penerbitan. |
+
+**Urutan kerja:** Simpan salinan versi langsung sebelum setiap penerbitan. Semakan antara muka dan kandungan boleh berjalan serentak. Dahulukan semakan fakta kesihatan dan nombor bantuan. Kelulusan foto tidak menghalang pembetulan lain. Setiap keluaran melalui fasa 6 dan 7 tanpa perlu menunggu semua foto atau animasi siap.
+
+## Fasa 4 · Kisah Aisyah — Google Flow dan Playwright
+
+**Status: 12/48 foto disimpan.** Matang: 8 diluluskan dan dipasang secara tempatan. Opah: 4 menunggu semakan. Enam kulit Astro dan 42 slot MDX sepadan dengan arahan. Babak Matang didahulukan untuk ujian. Potret rujukan usia 48 dan 68 tahun tidak termasuk dalam jumlah foto. [Arahan 48 bingkai](../src/assets/photography/BABAK.md) · [Senarai semak](todo.md)
+
+### Hasil yang dikehendaki
 
 Gantikan 6 foto muka babak dan 42 foto dalam cerita dengan 48 imej pegun AI yang unik. Kekalkan foto Prolog, rajah klinikal dan laluan laman. Enam potret rujukan, variasi dan percubaan semula tidak termasuk dalam 48 hasil akhir. Google Flow ialah penjana pilihan; Playwright mengendalikan pelayar dan ujian laman. Tiada integrasi API atau penjanaan semasa pembaca membuka laman.
 
-## 1. Sebelum menjana
+### 1. Sebelum menjana
 
 Selepas pengguna membenarkan sesi, buka pelayar yang kelihatan dengan profil berasingan di luar projek. Pengguna sendiri mengurus log masuk dan pengesahan. Jangan simpan kata laluan, kuki, jejak atau tangkap layar akaun dalam projek. Sahkan syarat penggunaan automasi, hak penerbitan, mod imej pegun, sokongan rujukan, nisbah, bilangan variasi, muat turun dan kos sebenar dalam akaun. Jika automasi tidak dibenarkan, serahkan interaksi Flow kepada pengguna dan gunakan Playwright untuk QA laman sahaja.
 
-Uji pemetaan 48 ID secara tempatan dahulu. Gunakan pengecam peranan dan nama kawalan berdasarkan UI sebenar, bukan koordinat. Jangan tekan Jana semasa ujian ini. Hantar hanya arahan visual untuk satu bingkai dan aset rujukan rekaan yang diluluskan. Jangan muat naik bab MDX, gambar stok berwajah, data klinikal atau maklumat pembaca.
+Jika arahan atau susunan foto berubah, ulang semakan tempatan tanpa Flow: padankan `01-cover` dengan kulit babak dan `02` hingga `08` dengan nama `src` setiap `StoryPhoto` mengikut turutan MDX. Pastikan 48 ID penuh unik. Gunakan pengecam peranan dan nama kawalan berdasarkan UI sebenar, bukan koordinat. Jangan tekan Jana semasa ujian ini. Hantar hanya arahan visual untuk satu bingkai dan aset rujukan rekaan yang diluluskan. Jangan muat naik bab MDX, gambar stok berwajah, data klinikal atau maklumat pembaca.
 
-## 2. Ujian seni sebelum produksi penuh
+### 2. Ujian seni sebelum produksi penuh
 
 Minta kelulusan had kredit untuk ujian kecil, termasuk rujukan dan variasi. Mulakan dengan Aisyah dewasa 48 tahun dan dua bingkai Babak 5: `matang/01-cover` (rasa panas dalam mesyuarat) dan `matang/05-phone` (perbualan dengan Mei Ling di kedai mamak). Bandingkan ekspresi, kesinambungan wajah, cahaya Malaysia dan ruang tajuk pada 375px serta 1440px. Jika lulus, kedua-dua bingkai dikira dalam 48, bukan dijana semula.
 
 Tunjukkan kos sebenar dan minta kelulusan bajet seterusnya. Lengkapkan rujukan Aisyah pada usia 11, 15, 19, 32, 48 dan 68 tahun. Sesuaikan usia bagi adegan lain mengikut cerita. Semak watak berulang dan motif poket kuning. Guna hanya adegan harian berpakaian lengkap. Jika sesuatu adegan tidak sesuai atau disekat, hentikan dan bincangkan alternatif objek atau latar yang selamat. Jangan pintas sekatan.
 
-## 3. Pengeluaran dan semakan
+### 3. Pengeluaran dan semakan
 
 Proses satu babak pada satu masa, ikut susunan cerita. Untuk setiap ID, gabungkan arahan bersama, kesinambungan watak, komposisi slot dan baris adegan. Tunggu pengesahan hasil sebelum memuat turun fail asal ke ruang semakan di luar `src/` dan `public/`. Catat ID, versi arahan, rujukan, tetapan, kos jika tersedia, fail dan status (`belum`, `dihantar`, `disemak`, `lulus`, `dipasang`).
 
 Jika sesi terputus, semak hasil yang telah dihantar sebelum menyambung. Jangan hantar semula secara automatik. Berhenti jika ada pengesahan akaun, skrin tidak dikenali, kos berubah atau had dicapai. Semak helaian lapan gambar setiap babak bersama pengguna sebelum pemasangan. Bandingkan khususnya `anak/02-bag` dan `opah/08-bag`.
 
-## 4. Pemasangan Astro dan QA
+### 4. Pemasangan Astro dan QA
 
 Salin hanya hasil lulus ke `src/assets/photography/<babak>/<NN>-<slot>.<format>` dalam format imej sebenar. Jangan tindih asal yang dikongsi. Tukar import kulit di `src/pages/kisah/[babak].astro` dan tujuh import setiap MDX. Kekalkan `StoryPhoto.astro`, `alt=""` untuk kulit hiasan dan teks alternatif BM yang menggambarkan foto sebenar untuk imej bermakna. Kemas kini `SOURCES.md` dan paparkan pendedahan AI untuk babak yang sudah bertukar sahaja. Kekalkan tanda asal yang diwajibkan penyedia.
 

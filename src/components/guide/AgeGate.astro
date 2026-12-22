@@ -5,8 +5,8 @@
  */
 ---
 
-<div class="age-gate" data-age-gate>
-  <div class="gate-panel" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<dialog class="age-gate" data-age-gate aria-labelledby="gate-title">
+  <div class="gate-panel">
     <p class="gate-badge">18+</p>
     <h2 id="gate-title">Kandungan untuk dewasa</h2>
     <p>
@@ -14,11 +14,13 @@
       Ia sesuai untuk pembaca berumur 18 tahun ke atas.
     </p>
     <div class="gate-actions">
-      <button type="button" class="btn-primary" data-age-confirm>Saya berumur 18 tahun ke atas</button>
+      <button type="button" class="btn-primary" data-age-confirm autofocus>Saya berumur 18 tahun ke atas</button>
       <a href="/topik/" class="gate-back">Kembali ke topik umum</a>
+      <a href="/bantuan/" class="gate-back">Dapatkan bantuan</a>
+      <a href="https://www.met.gov.my/" rel="noreferrer" class="gate-back">Keluar ke laman cuaca</a>
     </div>
   </div>
-</div>
+</dialog>
 <div class="gated" data-gated>
   <slot />
 </div>
@@ -29,19 +31,22 @@
   .age-gate {
     position: fixed;
     inset: 0;
-    z-index: var(--z-gate);
-    display: grid;
-    place-items: center;
-    padding: 1.5rem;
+    margin: auto;
+    border: 0;
+    border-radius: var(--radius-lg);
+    max-height: 94dvh;
+    max-width: 94vw;
+  }
+  .age-gate::backdrop {
     background: rgba(42, 12, 28, 0.82);
     backdrop-filter: blur(6px);
   }
-  .age-gate[hidden] { display: none; }
+
   .gate-panel {
     max-width: 440px;
     background: var(--porcelain);
     border-radius: var(--radius-lg);
-    padding: 2rem;
+    padding: clamp(1rem, 5vw, 2rem);
     text-align: center;
   }
   .gate-badge {
@@ -54,9 +59,9 @@
     margin-bottom: 1rem;
   }
   h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--plum); margin-bottom: 0.75rem; }
-  .gate-panel p { color: var(--text-sec); font-size: 0.95rem; }
+  .gate-panel p:not(.gate-badge) { color: var(--text-sec); font-size: 0.95rem; }
   .gate-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; align-items: center; }
-  .gate-actions .btn-primary { font-size: 1rem; padding: 0.85rem 1.75rem; }
+  .gate-actions .btn-primary { background: var(--orchid-text); font-size: 1rem; padding: 0.85rem 1.75rem; }
   .gate-back { font-size: 0.9rem; color: var(--orchid-text); text-decoration: underline; }
   .gated { filter: blur(10px); }
   .gated.open { filter: none; }
@@ -64,16 +69,18 @@
 
 <script>
   const KEY = 'is-18';
-  const gate = document.querySelector<HTMLElement>('[data-age-gate]');
-  const gated = document.querySelector<HTMLElement>('[data-gated]');
-  const open = () => {
-    gate?.setAttribute('hidden', '');
-    gated?.classList.add('open');
+  const gate = document.querySelector<HTMLDialogElement>('[data-age-gate]')!;
+  const reveal = () => {
+    gate.close();
+    document.querySelector('[data-gated]')?.classList.add('open');
   };
-  if (sessionStorage.getItem(KEY) === '1') open();
-  else gate?.querySelector<HTMLButtonElement>('[data-age-confirm]')?.focus();
-  gate?.querySelector('[data-age-confirm]')?.addEventListener('click', () => {
-    sessionStorage.setItem(KEY, '1');
-    open();
+  let confirmed = false;
+  try { confirmed = sessionStorage.getItem(KEY) === '1'; } catch { /* Private browsing */ }
+  if (confirmed) reveal();
+  else gate.showModal();
+  gate.addEventListener('cancel', event => event.preventDefault());
+  gate.querySelector('[data-age-confirm]')?.addEventListener('click', () => {
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* Confirm only for this page. */ }
+    reveal();
   });
 </script>

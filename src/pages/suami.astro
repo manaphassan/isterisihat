@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { Image } from 'astro:assets';
+import city from '../assets/photography/kl.jpg';
+import kitchen from '../assets/photography/dapur.jpg';
+import { bacaan, babUrl } from '../lib/suami';
+const entries = await bacaan();
+const first = entries.find(e => e.data.nombor === 1);
+const farid = entries.find(e => e.data.nombor === 17);
+if (!first || !farid) throw new Error('Prolog SuamiSihat memerlukan bab 01 dan 17.');
+---
+<SiteLayout title="SuamiSihat — KitaSihat" description="Kisah Farid dan panduan kesihatan seksual lelaki untuk pembaca dewasa dan pasangan." noindex>
+  <section class="opening" aria-labelledby="intro">
+    <Image src={city} alt="" widths={[480,960,1440]} sizes="100vw" loading="eager" />
+    <div>
+      <p class="label">SuamiSihat · Panduan dewasa</p>
+      <h1 id="intro">Perkara yang lelaki <em>jarang ceritakan.</em></h1>
+      <nav aria-label="Mula meneroka">
+        <a href="#prolog">Prolog Farid dan Nadia ↓</a>
+        <a href={babUrl(first)}>Mula membaca</a>
+        <a href="/suami/topik/">Cari mengikut topik</a>
+      </nav>
+    </div>
+  </section>
+  <article id="prolog">
+    <aside>
+      <Image src={kitchen} widths={[400,800,1080]} sizes="(min-width: 800px) 38vw, 90vw" alt="" />
+      <p class="label">Di dapur · Selepas makan malam</p>
+    </aside>
+    <div>
+      <p class="label">Prolog fiksyen · Draf</p>
+      <h2>“Abang pernah tanya saya puas atau tidak?”</h2>
+      <p>Farid berhenti mengelap pinggan. Enam tahun berkahwin, dia tahu Nadia suka kopi tanpa gula dan tak boleh tidur kalau pintu almari terbuka. Soalan yang satu ini, dia tak tahu nak jawab.</p>
+      <p>“Abang ingat kalau ada yang tak kena, awak akan cakap.”</p>
+      <p>“Saya pernah cuba. Abang terus tanya apa salah abang. Lepas tu saya pula yang kena pujuk.”</p>
+      <p>Farid hampir menjawab, “Bila masa?” Dia letak pinggan di rak dan tutup paip.</p>
+      <p>“Kalau awak masih nak cerita, abang nak dengar.”</p>
+      <p>Malam itu, Nadia mula dengan sesuatu yang dia rindukan. Pelukan yang tak perlu membawa kepada apa-apa lagi.</p>
+      <a class="continue" href={babUrl(farid)}>Sambung kisah Farid <span>Bab 17 →</span></a>
+    </div>
+  </article>
+  <section class="reading" aria-labelledby="jalan">
+    <div>
+      <h2 id="jalan">Dari mana hendak bermula?</h2>
+      <p>Anda boleh ikut kisah mengikut urutan, atau terus kepada persoalan yang dekat dengan anda.</p>
+      <a href={babUrl(first)}>Bab 01 · {first.data.tajuk}</a>
+      <a href="/suami/anatomi/">Atlas anatomi lelaki</a>
+      <a href="/suami/topik/">Indeks 12 bahagian · {entries.length} daripada 60 bab tersedia sebagai draf</a>
+      <a href="/isteri/">Terokai IsteriSihat</a>
+    </div>
+  </section>
+</SiteLayout>
+<style>
+  .opening { position:relative; isolation:isolate; margin-top:var(--header-h); background:var(--navy); color:var(--ivory); }
+  .opening img, .opening::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+  .opening::after { content:''; background:linear-gradient(90deg,#142b3bfa,#142b3ba6 70%,#142b3b66); }
+  .opening div,article { width:min(88%,68rem); margin:auto; padding-block:clamp(3rem,9vw,8rem); }
+  .label { font:650 .78rem/1.5 var(--font-body); text-transform:uppercase; letter-spacing:.11em; }
+  h1,h2 { font:400 clamp(2.1rem,4vw,3.7rem)/1.1 var(--editorial); letter-spacing:-.035em; text-wrap:balance; margin:1rem 0 2rem; }
+  h1 { font-size:clamp(2.75rem,7vw,6rem); max-width:15ch; }
+  em { color:var(--sage-mist); }
+  nav { display:flex; gap:1rem 2rem; flex-wrap:wrap; }
+  a { font:600 1rem/1.6 var(--font-body); text-decoration:underline; text-underline-offset:.3em; }
+  article { display:grid; gap:2rem; align-items:start; font:1.27rem/1.65 var(--editorial); }
+  article p+p { margin-top:1em; }
+  article .label { color:var(--copper); }
+  aside img { width:100%; height:clamp(11rem,30vw,28rem); object-fit:cover; margin-bottom:1rem; }
+  .continue,.reading a { display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; padding:1rem 0; color:var(--teal); border-top:1px solid #a8bcb4; }
+  .continue { margin-top:2rem; }
+  .reading { padding:4rem 0; background:var(--sage-mist); }
+  .reading div { width:min(88%,var(--measure)); margin:auto; }
+  .reading p { margin-bottom:2rem; }
+  @media(min-width:50rem){ article { grid-template-columns:2fr 3fr; gap:7%; } aside { position:sticky; top:calc(var(--header-h) + 2rem); } }
+  @media(prefers-reduced-motion:no-preference){ .opening div { animation:fadeInUp .7s ease-out; } }
+</style>

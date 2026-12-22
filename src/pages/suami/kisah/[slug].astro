@@ -1,0 +1,63 @@
+---
+import { render, getEntries, type CollectionEntry } from 'astro:content';
+import { bahagian, bacaan, babUrl, noBab } from '../../../lib/suami';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ReviewBadge from '../../../components/guide/ReviewBadge.astro';
+import References from '../../../components/guide/References.astro';
+import '../../../styles/prose.css';
+
+type Bab = CollectionEntry<'kisah'>;
+interface Props { entry: Bab; prev?: Bab; next?: Bab }
+export async function getStaticPaths() {
+  const all = await bacaan();
+  return all.map((entry,i) => ({ params: {slug: entry.id}, props: {entry, prev: all[i-1], next: all[i+1]} }));
+}
+const {entry,prev,next} = Astro.props;
+const {data} = entry;
+const {Content,headings} = await render(entry);
+Astro.locals.citeOrder = data.rujukan.map(r => r.id);
+const refs = await getEntries(data.rujukan);
+const toc = headings.filter(h => h.depth === 2);
+---
+<SiteLayout title={`${data.tajuk} — SuamiSihat`} description={data.ringkasan} noindex>
+  <article>
+    <header>
+      <a href="/suami/topik/">← Indeks bab</a>
+      <p class="part">{bahagian[data.bahagian-1].tajuk}</p>
+      <h1><small>Bab {noBab(data.nombor)}</small>{data.tajuk}</h1>
+      <p>{data.ringkasan}</p>
+      <ReviewBadge semakan={data.semakan}/>
+      <p class="notice">Watak fiksyen · Bacaan untuk dewasa</p>
+      {data.amaranKandungan && <p>{data.amaranKandungan} <a href={`#${toc[1].slug}`}>Langkau kisah</a> · <a href="/bantuan/">Bantuan</a></p>}
+    </header>
+    <details>
+      <summary>Dalam bab ini</summary>
+      {toc.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+      <a href="#rujukan-tajuk">Rujukan</a>
+    </details>
+    <div class="prose"><Content /></div>
+    {data.nombor === 1 && <a class="atlas" href="/suami/anatomi/">Terokai atlas anatomi lelaki →</a>}
+    <References entries={refs}/>
+    <nav aria-label="Bab yang tersedia">
+      {prev && <a href={babUrl(prev)}>← Bab {noBab(prev.data.nombor)}: {prev.data.tajuk}</a>}
+      <a href="/suami/">Prolog SuamiSihat</a>
+      {next && <a href={babUrl(next)}>Bab {noBab(next.data.nombor)}: {next.data.tajuk} →</a>}
+    </nav>
+  </article>
+</SiteLayout>
+<style>
+  article { width:min(89%,var(--measure)); margin:auto; padding:calc(var(--header-h) + 2.5rem) 0 5rem; overflow-wrap:anywhere; font-size:1.0625rem; }
+  h1 { font:400 clamp(2.5rem,6vw,4.5rem)/1.06 var(--editorial); letter-spacing:-.035em; }
+  .part { padding:2rem 0 1rem; color:var(--teal); }
+  small { display:block; font:700 .88rem var(--font-body); color:var(--copper); margin-bottom:.5rem; letter-spacing:.1em; text-transform:uppercase; }
+  h1+p { font:1.35rem/1.5 var(--editorial); margin:1.2rem 0; }
+  .notice { margin-top:.5rem; font-size:.9rem; }
+  details,.atlas { display:block; padding:1rem 1.3rem; background:var(--sage-mist); margin:2rem 0; }
+  summary { cursor:pointer; font-weight:650; }
+  details a { display:block; margin-top:.8rem; }
+  a { color:var(--teal); text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; margin-top:3rem; border-top:1px solid var(--border); padding-top:2rem; }
+  .prose :global(h2:first-child) { margin-top:1rem; }
+  .prose :global(p) { font:1.25rem/1.65 var(--editorial); }
+  .prose :global(h2:nth-of-type(2) ~ p), .prose :global(.mf p) { font:inherit; }
+</style>

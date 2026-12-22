@@ -1,3 +1,7 @@
+# Google Flow · 17 December 2026
+
+`matang/01-cover.jpg` through `matang/08-cloth.jpg` are eight approved AI illustrations of fictional characters generated with Nano Banana 3 using a fictional reference portrait of Aisyah at 48. The portrait is not published. See [scene descriptions](BABAK.md).
+
 # Unsplash
 
 [License](https://unsplash.com/license). Illustrative stock photos; not actual story characters or locations.

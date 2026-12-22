@@ -1,44 +1,211 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HelpLines from '../components/guide/HelpLines.astro';
-import Callout from '../components/guide/Callout.astro';
+import HelpLines from "../components/guide/HelpLines.astro";
+import Callout from "../components/guide/Callout.astro";
+import { TARIKH_SUMBER } from "../data/bantuan";
 ---
 
-<SiteLayout title="Talian Bantuan — IsteriSihat" description="Talian bantuan kecemasan, keganasan seksual dan sokongan emosi di Malaysia.">
-  <section class="help-page">
-    <div class="wrap">
-      <span class="section-label">Bantuan</span>
-      <h1>Anda tidak bersendirian</h1>
-      <p class="lede">Jika anda dalam bahaya sekarang, hubungi <a href="tel:999"><strong>999</strong></a>. Semua talian di bawah adalah sulit.</p>
+<SiteLayout title="Bantuan di Malaysia — KitaSihat" description="Talian kecemasan, rawatan selepas serangan seksual, perlindungan kanak-kanak dan sokongan emosi di Malaysia.">
+    <div class="support">
+        <small>Keluar membuka laman cuaca. Sejarah pelayar tidak dipadam.</small>
+        <h1>Anda tidak bersendirian</h1>
+        <div class="urgent">
+            <p>
+                <strong>Dalam bahaya atau cedera parah?</strong>{" "}
+                <a href="tel:999">Telefon 999</a> untuk polis atau ambulans.
+            </p>
+            <p>
+                Jika boleh, pergi ke tempat yang selamat dan hubungi
+                seseorang yang anda percaya.
+            </p>
+        </div>
 
-      <HelpLines />
+        <h2>Jika serangan seksual baru berlaku</h2>
+        <p>
+            <strong>
+                Pergi segera ke Jabatan Kecemasan hospital kerajaan.
+            </strong>{" "}
+            Tanya tentang Pusat Khidmat Krisis Bersepadu (One Stop Crisis
+            Centre, OSCC). Jangan tangguhkan rawatan untuk membuat laporan
+            polis. Kakitangan hospital boleh menerangkan langkah seterusnya.
+        </p>
+        <p>
+            <a href="#talian">Terus ke nombor telefon, SMS dan WhatsApp</a>
+        </p>
+        <ul>
+            <li>
+                <strong>
+                    Tanya doktor segera tentang pencegahan HIV selepas
+                    pendedahan (PEP).
+                </strong>{" "}
+                Jika sesuai, ubat ini perlu dimulakan secepat mungkin,
+                selewat-lewatnya 72 jam selepas pendedahan.
+            </li>
+            <li>
+                <strong>Jika ada risiko kehamilan,</strong> tanya tentang
+                pil kontrasepsi kecemasan sekarang. Sesetengah jenis boleh
+                digunakan sehingga 120 jam (5 hari) selepas kejadian. Lebih
+                awal lebih berkesan.
+            </li>
+            <li>
+                Jika boleh, elakkan mandi atau menukar pakaian dahulu untuk
+                membantu pengumpulan bukti.{" "}
+                <strong>
+                    Keselamatan dan kesihatan anda lebih penting.
+                </strong>{" "}
+                Jika anda sudah mandi, bertukar pakaian atau tempoh tadi
+                sudah berlalu, tetap dapatkan rawatan.
+            </li>
+        </ul>
 
-      <h2>Jika serangan seksual baru berlaku</h2>
-      <ol class="steps">
-        <li><strong>Pergi ke tempat selamat.</strong> Hubungi seseorang yang anda percaya.</li>
-        <li><strong>Pergi ke Jabatan Kecemasan hospital kerajaan</strong> dan minta <strong>One Stop Crisis Centre (OSCC)</strong>. Anda boleh mendapat rawatan walaupun belum membuat laporan polis.</li>
-        <li><strong>Jika boleh, jangan mandi atau tukar pakaian dahulu.</strong> Ini membantu pengumpulan bukti, tetapi keselamatan dan kesihatan anda lebih penting.</li>
-        <li><strong>Kontrasepsi kecemasan</strong> paling berkesan jika diambil secepat mungkin (dalam masa 72 hingga 120 jam bergantung jenis).</li>
-        <li><strong>Ubat pencegahan HIV (PEP)</strong> perlu dimulakan dalam masa 72 jam.</li>
-      </ol>
+        <Callout jenis="info" tajuk="Ia bukan salah anda">
+            <p>
+                Sesiapa pun boleh mengalami serangan seksual, termasuk
+                lelaki. Tubuh boleh menjadi kaku atau “beku” semasa
+                kejadian. Itu bukan tanda persetujuan. Pakaian, tempat atau
+                hubungan anda dengan pelaku tidak mengubah hakikat itu.
+            </p>
+        </Callout>
 
-      <Callout jenis="info" tajuk="Ia bukan salah anda">
-        <p>Kaku atau “beku” semasa kejadian ialah tindak balas biologi biasa, bukan tanda persetujuan. Pakaian, tempat atau hubungan anda dengan pelaku tidak mengubah hakikat itu.</p>
-      </Callout>
+        <h2>Jika kejadian sudah lama berlalu</h2>
+        <p>
+            Anda masih boleh berjumpa doktor di klinik untuk pemeriksaan
+            atau meminta rujukan kepada kaunselor. Jika sukar untuk bermula,
+            cuba katakan, “Saya pernah diserang dan saya perlukan sokongan.”
+        </p>
 
-      <p class="more"><a href="/topik/persetujuan/">Baca: Seks, rogol dan persetujuan →</a></p>
+        <h2>Jika kanak-kanak mungkin didera</h2>
+        <p>
+            Jika ada bahaya segera, <a href="tel:999">telefon 999</a>. Bantu
+            kanak-kanak itu berada bersama orang dewasa yang selamat. Dengar
+            tanpa mendesak mereka mengulangi cerita. Hubungi{" "}
+            <a href="tel:15999">Talian Kasih 15999</a> untuk melaporkan
+            penderaan atau pengabaian dan meminta perlindungan.
+        </p>
+
+        <h2>Jika rakan berkongsi pengalaman</h2>
+        <p>
+            “Saya percaya awak. Apa yang berlaku bukan salah awak.” Tanya
+            apa yang dia perlukan. Tawarkan untuk menemaninya ke hospital.
+            Jangan paksa dia bercerita atau membuat keputusan mengikut
+            kehendak anda.
+        </p>
+
+        <h2>Jika anda bimbang akan mencederakan atau memaksa seseorang</h2>
+        <p>
+            <strong>Berhenti dan jauhkan diri sekarang.</strong> Jangan
+            halang orang itu daripada pergi atau meminta bantuan. Jika
+            sesiapa dalam bahaya segera, <a href="tel:999">telefon 999</a>.
+            Dapatkan bantuan doktor atau kaunselor untuk mengubah tingkah
+            laku anda. Jangan letakkan tanggungjawab itu pada orang yang
+            anda sakiti.
+        </p>
+
+        <h2 id="talian" tabindex="-1">
+            Talian bantuan di Malaysia
+        </h2>
+        <p>
+            Panggilan dan mesej boleh meninggalkan rekod pada peranti. Jika
+            perlu, gunakan peranti yang lebih selamat. Anda boleh bertanya
+            tentang had kerahsiaan sebelum berkongsi maklumat peribadi.
+        </p>
+        <HelpLines />
+
+        <h2>Sumber rawatan</h2>
+        <ul>
+            <li>
+                <a
+                    href="https://wao.org.my/what-to-do-after-rape/"
+                    rel="noreferrer"
+                >
+                    WAO: OSCC dan langkah selepas serangan seksual
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://www.cdc.gov/hiv/prevention/pep.html"
+                    rel="noreferrer"
+                >
+                    CDC: tempoh memulakan PEP untuk HIV
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://www.who.int/news-room/fact-sheets/detail/emergency-contraception"
+                    rel="noreferrer"
+                >
+                    WHO: kontrasepsi kecemasan
+                </a>
+            </li>
+        </ul>
+        <p>
+            <strong>Draf.</strong> Tarikh capaian sumber:{" "}
+            <time datetime={TARIKH_SUMBER}>{TARIKH_SUMBER}</time>. Panduan
+            ini belum melalui semakan klinikal atau undang-undang dan tidak
+            menggantikan nasihat doktor.
+        </p>
+        <p>
+            <a href="/topik/persetujuan/">
+                Baca: Seks, rogol dan persetujuan →
+            </a>
+        </p>
+        <p>
+            <a href="/">Kembali ke KitaSihat</a>
+        </p>
     </div>
-  </section>
 </SiteLayout>
-
 <style>
-  .help-page { padding: calc(var(--header-h) + 3.5rem) 0 4rem; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
-  h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; color: var(--plum); margin: 0.75rem 0; letter-spacing: -0.02em; }
-  .lede { font-size: 1.1rem; color: var(--text-sec); }
-  .lede a { color: var(--orchid-text); }
-  h2 { font-family: var(--font-display); font-size: 1.4rem; color: var(--plum); margin: 2.5rem 0 1rem; }
-  .steps { padding-left: 1.3rem; display: grid; gap: 0.75rem; color: var(--text-sec); }
-  .steps strong { color: var(--text); }
-  .more a { color: var(--orchid-text); font-weight: 600; text-decoration: underline; }
+    .support {
+        padding-top: calc(var(--header-h) + 1rem);
+        width: min(90%, var(--measure));
+        margin: auto;
+        padding-bottom: 4rem;
+        overflow-wrap: anywhere;
+    }
+    small {
+        color: var(--text-sec);
+    }
+    a {
+        color: var(--orchid-text);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        font-weight: 600;
+    }
+    a:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+    }
+    h1,
+    h2 {
+        font-family: var(--font-display);
+        color: var(--plum);
+        line-height: 1.25;
+    }
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        margin: 1rem 0;
+    }
+    h2 {
+        font-size: 1.35rem;
+        margin: 2rem 0 0.75rem;
+    }
+    .urgent {
+        padding: 1rem;
+        background: var(--danger-light);
+        border-left: 4px solid var(--danger);
+    }
+    .urgent a {
+        color: var(--danger);
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+    ul {
+        padding-left: 1.25rem;
+    }
+    p + p,
+    ul,
+    li + li,
+    ul + p {
+        margin-top: 0.75rem;
+    }
 </style>

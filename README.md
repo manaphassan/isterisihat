@@ -1,79 +1,57 @@
-# IsteriSihat — Astro
+# KitaSihat
 
-Women's intimate wellness education platform. Hand-drawn animation-first design.
+[Live site](https://isteri.suamisihat.myds.me/) · [Development plan](tasks/plan.md) · [Checklist](tasks/todo.md)
 
-## Stack
+Satu projek Astro 7, dua panduan kesihatan intim dalam Bahasa Melayu Malaysia dan satu binaan statik. `/` ialah halaman pilihan KitaSihat. `/isteri/` mengekalkan prolog Aisyah serta laluan lama. `/suami/` bermula dengan Farid dan Nadia. `/bantuan/` boleh dicapai tanpa log masuk, borang atau JavaScript. Pengesahan umur dalam pelayar bukan kawalan akses.
 
-- **Astro 7** — static site generator, zero JS by default
-- **Poppins** — display font (headings)
-- **Inter** — body font
-- **Inline SVG** — hand-drawn animated illustrations
-- **CSS custom properties** — design tokens (Plum / Orchid / Porcelain)
+## SuamiSihat · draf tempatan
 
-## Structure
+- [Indeks editorial](spec/kandungan.md) ialah sumber nombor dan tajuk 12 bahagian × 5 bab. `/suami/topik/` hanya memautkan bab yang tersedia. 16 draf tersedia: Bahagian I (Bab 01–05, Aiman dan Hani), Bahagian II (Bab 06–10, Farid dan Nadia serta Hakim dan Mira), Bahagian III (Bab 11–15, Amir dan Sara) dan Bab 17 (Farid dan Nadia).
+- Tambah satu fail MDX berasingan dalam `src/content/kisah/` dengan nama kebab-case yang kekal. Ikut struktur Bab 01 termasuk `semakan`, `rujukan` dan `Cite`. `src/lib/suami.ts` menyemak padanan indeks dan menyusun navigasi mengikut nombor.
+- `/suami/anatomi/` mengandungi empat rajah SVG dengan 15 label. Uji semua pautan nombor dan petunjuk dengan papan kekunci serta tanpa JavaScript.
+- `noindex` tidak menyekat akses. Jangan terbitkan draf atau atlas sehingga semakan klinikal, anatomi, sumber dan sebarang dakwaan undang-undang selesai. Pengesahan sumber bukan kelulusan doktor. Tiada penjanaan foto atau penerbitan automatik.
+- [Peta modul](spec/capability-map.md) · [Panduan](spec/SPEC-guide.md) · [Bantuan](spec/SPEC-support.md)
 
-```
-src/
-├── layouts/BaseLayout.astro        Base HTML shell + scroll observer
-├── components/
-│   ├── Navbar.astro                Glass-morphism fixed nav
-│   ├── Hero.astro                  Bold animated couple illustration
-│   ├── TechniqueCard.astro         Reusable card (36 techniques)
-│   ├── PositionCard.astro          Position card (24 positions)
-│   ├── ScrollStory.astro           Scroll-driven pleasure curve
-│   ├── StatBar.astro               Percentage bar
-│   ├── VideoShowcase.astro         Dual-mode video previews
-│   ├── Features.astro              Features + CTA
-│   └── Footer.astro                Plum footer
-├── data/
-│   ├── techniques-essentials.json  12 foundational techniques
-│   ├── techniques-explore.json     24 advanced techniques
-│   ├── icons-all.ts                Combined icon map
-│   ├── icons-essentials.ts         12 essential technique SVG icons
-│   ├── icons-explore1.ts           12 explore technique SVG icons
-│   ├── icons-explore2.ts           12 explore technique SVG icons
-│   ├── positions.json              24 position definitions
-│   └── categories.json             9 category definitions
-├── styles/
-│   ├── tokens.css                  Design tokens (60/30/10 palette)
-│   ├── animations.css              25 keyframes + utility classes
-│   └── global.css                  Reset, sections, grids, buttons
-├── assets/brand/                   Logo + pattern SVGs
-└── pages/
-    ├── index.astro                 Landing page
-    └── posisi/index.astro          Positions page
-```
+## Local development
 
-## Commands
+Use Node.js `>=22.23.4` and npm. From the repository root:
 
 ```sh
-npm run dev       # Start dev server
-npm run build     # Build to dist/
-npm run preview   # Preview production build
+npm ci
+npm run dev      # local development; stop with Ctrl+C
+npm run build    # generate dist/
+node --test tests/kitasihat.test.mjs  # check the built routes
+npm run preview  # serve the last build locally
 ```
 
-## Brand Colours
+## Where to edit
 
-| Token          | Hex       | Role               |
-|----------------|-----------|--------------------|
-| `--plum`       | `#4A1530` | Background (60%)   |
-| `--porcelain`  | `#FCFAF6` | Light canvas       |
-| `--orchid`     | `#D065A5` | Accent (10%)       |
-| `--orchid-text`| `#A63A7C` | Accessible on white|
-| `--black`      | `#1C1C1C` | Text (30%)         |
+| Routes | Source |
+| --- | --- |
+| `/`, `/anatomi/`, `/bantuan/`, `/privasi/`, `/terma/` | `src/pages/`, `src/components/anatomy/`, `src/data/bantuan.ts` |
+| `/topik/`, `/topik/<slug>/`, `/dewasa/topik/<slug>/` | `src/content/topik/*.mdx`, `src/pages/topik/`, `src/pages/dewasa/topik/`, `src/lib/topik.ts` |
+| `/kisah/`, `/kisah/<babak>/` | `src/pages/kisah/`, `src/content/*.mdx`, `src/components/story/`, `src/assets/photography/` |
+| `/teknik/`, `/posisi/` | `src/pages/teknik/`, `src/pages/posisi/`, `src/data/` |
 
-## Animation Roadmap (220 total)
+Shared layouts live in `src/layouts/`, navigation in `src/components/site/` and design tokens in `src/styles/tokens.css`. Keep MDX citation IDs in sync with `src/data/rujukan.json`. Source checks do not replace clinical review. Keep draft labels until a reviewer and date are confirmed.
 
-- [x] 36 technique card unique animated icons (SVG)
-- [x] Hero couple draw-in sequence (staggered 8-layer)
-- [x] 4 video showcase animated previews
-- [x] 5 background petal drift loops
-- [x] 1 scroll-driven pleasure curve (Staging)
-- [x] 24 position card abstract couple placeholders
-- [x] 25 CSS keyframe animations (tokens)
-- [ ] 36 technique-specific Lottie full demos
-- [ ] 36 mood loop animations
-- [ ] 24 position-specific illustrations
-- [ ] 24 position detail close-ups
-- [ ] 11 more category intro animations
-- [ ] 3 more scroll-driven storytelling sequences
+## Deploy to SSNAS
+
+Requires a POSIX shell, rsync and non-interactive SSH access to SSNAS on port 2222 with a verified host key. Web Station serves `/volume1/web/isterisihat/` at the hostname root, not a subpath. Never upload the repository or credentials.
+
+```sh
+npm run deploy            # build and preview the rsync changes; no upload
+npm run deploy -- --apply # rebuild and publish the full site after approval
+```
+
+Review the file list and back up the current release before applying. Both commands build the current working tree, including uncommitted edits. Stop if unexpected pages appear. `deploy.sh` sends assets before HTML and never deletes remote files. Removed routes therefore require separate cleanup. This is not an atomic release or automatic backup.
+
+After publishing, verify the affected HTTPS pages and their assets against `dist/`. If a release fails, restore the previous assets first and then the previous HTML from the backup. Check for newly introduced routes separately.
+
+## Earlier animation backlog
+
+These are historical proposals, not verified counts of features still needed. Check the active components before scheduling work.
+
+- 36 technique demos and 36 mood loops
+- 24 position illustrations and 24 detail views
+- 11 category introductions and 3 scroll-driven sequences

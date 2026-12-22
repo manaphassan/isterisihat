@@ -12,6 +12,13 @@
      -------------------------------------------------------- */
 
   /* Foundation (60 %) */
+  --navy: #142B3B;
+  --teal: #176B65;
+  --ivory: #FAF8F3;
+  --sage-mist: #DDE9E3;
+  --copper: #A64B2A;
+  --gold: #836026;
+  --editorial: Georgia, 'Times New Roman', serif;
   --plum:            #4A1530;
   --porcelain:       #FCFAF6;
 
@@ -121,4 +128,24 @@
   --duration-fast:   150ms;
   --duration-normal: 300ms;
   --duration-slow:   600ms;
+}
+
+html[data-brand='kita'], html[data-brand='suami'] {
+  --porcelain: var(--ivory);
+  --text: #262820;
+  --text-sec: #484940;
+  --accent: var(--gold);
+  --border: #dcd5c6;
+  --font-body: system-ui, sans-serif;
+  --font-display: var(--editorial);
+}
+html[data-brand='suami'] {
+  --text: var(--navy);
+  --text-sec: #314652;
+  --accent: var(--teal);
+  --plum: var(--navy);
+  --orchid-text: var(--teal);
+  --orchid-light: var(--sage-mist);
+  --orchid: var(--teal);
+  --amber: #873d20;
 }

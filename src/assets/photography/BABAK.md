@@ -1,6 +1,6 @@
 # Kisah Aisyah · arahan fotografi AI
 
-Status: 48 arahan, belum dijana. Hanya untuk enam babak. Kekalkan foto Prolog dan rajah klinikal. Setiap baris ialah satu bingkai berasingan, mengikut urutan dalam `src/pages/kisah/[babak].astro` dan `src/content/<babak>.mdx`. Nama selepas nombor ialah slot asal, bukan nama fail untuk ditindih. Gunakan nama unik seperti `anak/02-bag.webp` dan `opah/08-bag.webp`. Semak hasil sebelum menggantikan import dan tulis teks alternatif BM berdasarkan foto sebenar yang diluluskan.
+48 arahan. Lihat [status penghasilan dan kelulusan](../../../tasks/todo.md). Hanya untuk enam babak. Kekalkan foto Prolog dan rajah klinikal. Setiap baris ialah satu bingkai berasingan, mengikut urutan dalam `src/pages/kisah/[babak].astro` dan `src/content/<babak>.mdx`. Nama selepas nombor ialah slot asal, bukan nama fail untuk ditindih. Gunakan nama unik seperti `anak/02-bag.webp` dan `opah/08-bag.webp`. Semak hasil sebelum menggantikan import dan tulis teks alternatif BM berdasarkan foto sebenar yang diluluskan.
 
 Aliran kerja pilihan: Google Flow untuk imej pegun melalui Playwright, selepas kelulusan pengguna. Ikut [pelan produksi](../../../tasks/plan.md) dan [senarai semak](../../../tasks/todo.md). Hanya bahagian bermula dengan ID babak mengandungi arahan adegan; jangan hantar keseluruhan dokumen ke Flow.
 
@@ -10,7 +10,7 @@ Foto sinematik drama keluarga Malaysia, pelakon rekaan asal, kamera setinggi mat
 
 Aisyah: wanita Melayu Malaysia, wajah bujur, kening lurus, tahi lalat kecil di pipi kiri, senyum sedikit senget. Kekalkan ciri ini dari usia 11 hingga 68, dengan perubahan usia yang wajar. Mak Rohani berbaju kurung bermotif kecil, cermin mata bujur. Amir berwajah panjang, cermin mata bingkai nipis. Hana mewarisi senyum ibunya. Iman ialah anak Hana, bukan Aisyah kecil. Motif berulang: poket kain krim berbunga kuning kecil, daun hijau dan zip biru tua. Kain baharu Hana pada dua babak terakhir berbunga lebih besar.
 
-Mulakan dengan enam potret rujukan Aisyah mengikut usia dalam suasana neutral. Semak sebagai satu keluarga sebelum menggunakan potret rekaan yang diluluskan untuk kesinambungan. Untuk kulit babak, gunakan format lebar, letak ruang gelap untuk tajuk di tengah dan kekalkan aksi penting dalam potongan telefon. Untuk slot `scene`, lindungi komposisi 4:5 dan 16:10; `pair` ialah potongan persegi. Semak tangan, wajah, pakaian, ketepatan lokasi, usia dan arah pandangan. Nyatakan pada laman bahawa foto ialah ilustrasi AI untuk cerita rekaan.
+Selepas kelulusan had kredit, uji satu potret neutral Aisyah pada usia 48 tahun dan dua bingkai Babak 5 mengikut pelan. Selepas kelulusan hasil dan bajet produksi, lengkapkan lima potret neutral yang lain. Semak sebagai satu keluarga sebelum menggunakan potret rekaan yang diluluskan untuk kesinambungan. Untuk kulit babak, gunakan format lebar, letak ruang gelap untuk tajuk di tengah dan kekalkan aksi penting dalam potongan telefon. Untuk slot `scene`, lindungi komposisi 4:5 dan 16:10; `pair` ialah potongan persegi. Semak tangan, wajah, pakaian, ketepatan lokasi, usia dan arah pandangan. Nyatakan pada laman bahawa foto ialah ilustrasi AI untuk cerita rekaan.
 
 ## anak · Kuantan, 11 tahun · cahaya subuh
 

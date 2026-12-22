@@ -1,0 +1,670 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const clinic = "https://my.clevelandclinic.org/health/body/";
+const nhs = "https://www.nhs.uk/conditions/";
+const niddk = "https://www.niddk.nih.gov/health-information/urologic-diseases/";
+const sources = {
+    system: [
+        "Cleveland Clinic · Male reproductive system",
+        clinic + "9117-male-reproductive-system",
+    ],
+    penis: ["Cleveland Clinic · Penis", clinic + "penis"],
+    glans: ["NHS · Balanitis", nhs + "balanitis/"],
+    skin: ["NHS · Tight foreskin (phimosis)", nhs + "phimosis/"],
+    fold: [
+        "British Association of Urological Surgeons · Penile frenulum (PDF)",
+        "https://www.baus.org.uk/_userfiles/pages/files/Patients/Leaflets/Frenuloplasty.pdf",
+    ],
+    tube: ["Cleveland Clinic · Urethra", clinic + "23002-urethra"],
+    erection: [
+        "NHS · Priapism (painful erections)",
+        nhs + "priapism-painful-erections/",
+    ],
+    check: [
+        "NHS · How to check your testicles",
+        nhs + "how-to-check-your-testicles/",
+    ],
+    pain: ["NHS · Testicle pain", nhs + "testicle-pain/"],
+    inflammation: ["NHS · Epididymitis", nhs + "epididymitis/"],
+    duct: ["Cleveland Clinic · Vas deferens", clinic + "22763-vas-deferens"],
+    prostate: ["NHS · Enlarged prostate", nhs + "prostate-enlargement/"],
+    gland: [
+        "Cleveland Clinic · Seminal vesicle",
+        clinic + "22433-seminal-vesicle",
+    ],
+    blood: ["NHS · Blood in semen", nhs + "blood-in-semen/"],
+    urine: [
+        "NIDDK · The urinary tract & how it works",
+        niddk + "urinary-tract-how-it-works",
+    ],
+    retention: [
+        "NIDDK · Symptoms & causes of urinary retention",
+        niddk + "urinary-retention/symptoms-causes",
+    ],
+    muscle: ["NIDDK · Kegel exercises", niddk + "kegel-exercises"],
+};
+
+const plates = [
+    {
+        id: "luaran",
+        title: "Bahagian luar zakar",
+        caption:
+            "Pandangan dari bawah. Kulup ditarik sedikit ke arah pangkal supaya lipatan frenulum di bawah kepala zakar kelihatan.",
+        parts: [
+            {
+                n: 1,
+                bm: "Zakar",
+                en: "Penis",
+                marker: [40, 54, 147, 62],
+                role: "Zakar mengandungi tisu erektil dan salur untuk air kencing serta air mani keluar.",
+                normal: "Saiz dan bentuk berbeza. Zakar boleh lurus atau sedikit melengkung.",
+                issue: "Disfungsi erektil ialah kesukaran mendapat atau mengekalkan ereksi.",
+                alert: "Jumpa doktor jika bentuk berubah atau ereksi mula menyakitkan.",
+                refs: ["penis", "system"],
+            },
+            {
+                n: 2,
+                bm: "Kepala zakar",
+                en: "Glans penis",
+                marker: [320, 212, 211, 201],
+                role: "Bahagian yang peka terhadap sentuhan ini biasanya mempunyai bukaan uretra di hujungnya.",
+                normal: "Kepala boleh lebih lebar atau lebih kecil daripada batang zakar.",
+                issue: "Radang kepala zakar (balanitis) boleh menyebabkan gatal, sakit atau bengkak.",
+                alert: "Dapatkan pemeriksaan jika kepala zakar bengkak, sakit atau mengeluarkan lelehan luar biasa.",
+                refs: ["penis", "glans"],
+            },
+            {
+                n: 3,
+                bm: "Kulup",
+                en: "Foreskin / prepuce",
+                marker: [320, 100, 239, 129],
+                role: "Lipatan kulit yang boleh bergerak ini menutupi dan melindungi kepala zakar.",
+                normal: "Tahap litupan berbeza. Selepas berkhatan, kepala zakar biasanya lebih terdedah.",
+                issue: "Kulup yang terlalu ketat (fimosis) boleh menyebabkan sakit ketika ereksi.",
+                alert: "Terus ke jabatan kecemasan jika kulup tersangkut di belakang kepala zakar dan tidak boleh dikembalikan ke hadapan.",
+                refs: ["system", "skin"],
+            },
+            {
+                n: 4,
+                bm: "Lipatan bawah kepala zakar",
+                en: "Penile frenulum",
+                marker: [40, 176, 180, 166],
+                role: "Jalur tisu ini menghubungkan bahagian dalam kulup dengan bahagian bawah kepala zakar.",
+                normal: "Panjang dan ketegangan lipatan boleh berbeza antara individu.",
+                issue: "Frenulum yang terlalu pendek boleh tertarik, sakit atau terkoyak semasa ereksi.",
+                alert: "Jumpa doktor jika kerap terkoyak. Dapatkan rawatan segera jika pendarahan tidak berhenti.",
+                refs: ["fold"],
+            },
+        ],
+    },
+    {
+        id: "batang",
+        title: "Keratan rentas batang zakar",
+        caption:
+            "Bahagian atas zakar di atas rajah. Dua ruang erektil terletak bersebelahan. Di bawahnya, tisu berbentuk cincin mengelilingi uretra.",
+        parts: [
+            {
+                n: 5,
+                bm: "Salur kencing",
+                en: "Urethra",
+                marker: [40, 204, 180, 186],
+                role: "Uretra membawa air kencing dari pundi kencing dan menjadi laluan air mani semasa ejakulasi.",
+                normal: "Lebar salur tidak seragam sepanjang laluannya melalui prostat dan zakar.",
+                issue: "Parut boleh menyempitkan uretra dan melemahkan aliran air kencing.",
+                alert: "Jika tiba-tiba langsung tidak boleh kencing, terus ke jabatan kecemasan.",
+                refs: ["tube", "retention"],
+            },
+            {
+                n: 6,
+                bm: "Sepasang ruang erektil",
+                en: "Corpora cavernosa",
+                marker: [320, 52, 225, 91],
+                role: "Kedua-dua ruang ini terisi dengan darah dan menjadikan batang zakar tegang semasa ereksi.",
+                normal: "Perubahan saiz batang apabila ruang ini terisi berbeza antara individu.",
+                issue: "Priapisme ialah ereksi berpanjangan yang boleh merosakkan tisu zakar.",
+                alert: "Ke jabatan kecemasan jika ereksi berterusan melebihi 3 jam. Jika ada penyakit sel sabit, dapatkan rawatan kecemasan jika ereksi yang sakit melebihi 1 jam.",
+                refs: ["penis", "erection"],
+            },
+            {
+                n: 7,
+                bm: "Tisu span di sekeliling uretra",
+                en: "Corpus spongiosum",
+                marker: [320, 193, 210, 188],
+                role: "Tisu erektil di bawah batang ini menyelubungi uretra zakar dan melebar di hujung untuk membentuk kepala zakar.",
+                normal: "Bahagian yang membentuk kepala zakar boleh berbeza lebarnya berbanding batang.",
+                issue: "Kecederaan pada bahagian bawah batang boleh turut melibatkan uretra di dalamnya.",
+                alert: "Dapatkan rawatan segera jika ada darah di bukaan uretra atau sukar kencing selepas kecederaan.",
+                refs: ["penis", "tube"],
+            },
+        ],
+    },
+    {
+        id: "skrotum",
+        title: "Skrotum dan laluan sperma",
+        caption:
+            "Pandangan sisi satu testis. Sperma bergerak dari testis ke epididimis di belakangnya, kemudian melalui vas deferens menuju ke pelvis.",
+        parts: [
+            {
+                n: 8,
+                bm: "Kantung buah zakar",
+                en: "Scrotum",
+                marker: [40, 91, 107, 108],
+                role: "Skrotum melindungi testis dan membantu mengawal suhunya untuk penghasilan sperma.",
+                normal: "Kantung mengecut apabila sejuk dan mengendur apabila panas.",
+                issue: "Keradangan epididimis boleh menyebabkan skrotum terasa panas dan membengkak.",
+                alert: "Dapatkan pemeriksaan segera jika skrotum membengkak. Jika sakit kuat secara tiba-tiba, terus ke jabatan kecemasan.",
+                refs: ["system", "inflammation", "pain"],
+            },
+            {
+                n: 9,
+                bm: "Buah zakar",
+                en: "Testis / testicle",
+                marker: [40, 198, 166, 166],
+                role: "Testis menghasilkan sperma dan hormon testosteron.",
+                normal: "Sebelah testis boleh tergantung sedikit lebih rendah atau lebih besar daripada sebelah lagi.",
+                issue: "Testis boleh berpintal sehingga bekalan darah terputus.",
+                alert: "Sakit testis yang kuat dan tiba-tiba, atau sakit bersama loya atau muntah, ialah kecemasan. Benjolan baharu perlu diperiksa walaupun tidak sakit.",
+                refs: ["system", "check", "pain"],
+            },
+            {
+                n: 10,
+                bm: "Salur pematangan sperma",
+                en: "Epididymis",
+                marker: [320, 165, 222, 162],
+                role: "Salur berlingkar di belakang testis ini menyimpan sperma sementara sperma matang.",
+                normal: "Salur lembut yang boleh dirasa di belakang setiap testis ialah sebahagian daripada anatomi biasa.",
+                issue: "Jangkitan boleh menyebabkan radang epididimis (epididimitis).",
+                alert: "Jumpa doktor segera jika sakit atau bengkak. Jangan anggap sakit kuat yang mendadak sebagai jangkitan; terus ke jabatan kecemasan.",
+                refs: ["system", "check", "inflammation"],
+            },
+            {
+                n: 11,
+                bm: "Salur pengangkut sperma",
+                en: "Vas deferens",
+                marker: [320, 48, 215, 47],
+                role: "Salur berotot ini membawa sperma matang dari ekor epididimis ke salur ejakulasi.",
+                normal: "Biasanya ada satu salur pada setiap sisi. Laluan sebenar melengkung dan lebih panjang daripada segmen yang ditunjukkan.",
+                issue: "Sumbatan pada kedua-dua salur boleh menyebabkan air mani tidak mengandungi sperma.",
+                alert: "Bincang dengan doktor jika ada kebimbangan kesuburan, terutama selepas pembedahan di pangkal paha atau skrotum.",
+                refs: ["duct", "system"],
+            },
+        ],
+    },
+    {
+        id: "pelvis",
+        title: "Organ di dalam pelvis",
+        caption:
+            "Pandangan sisi, bahagian hadapan di kiri. Uretra turun dari pundi kencing melalui prostat dan lantai pelvis. Hanya satu vesikel seminal dan sebahagian salur ditunjukkan.",
+        parts: [
+            {
+                n: 12,
+                bm: "Kelenjar prostat",
+                en: "Prostate gland",
+                marker: [40, 156, 136, 157],
+                role: "Prostat terletak di bawah pundi kencing, mengelilingi sebahagian uretra dan menambah cecair kepada air mani.",
+                normal: "Saiz prostat lazimnya bertambah dengan usia. Tidak semua orang mengalami gejala.",
+                issue: "Prostat yang membesar boleh menekan uretra sehingga sukar mula kencing.",
+                alert: "Jumpa doktor jika aliran makin lemah. Terus ke jabatan kecemasan jika langsung tidak boleh kencing.",
+                refs: ["system", "prostate", "retention"],
+            },
+            {
+                n: 13,
+                bm: "Vesikel seminal",
+                en: "Seminal vesicle",
+                marker: [320, 90, 235, 108],
+                role: "Sepasang kelenjar di belakang pundi kencing ini menghasilkan cecair yang mengandungi fruktosa, sumber tenaga untuk sperma.",
+                normal: "Kelenjar ini berlipat-lipat dan membesar semasa akil baligh.",
+                issue: "Vesikel seminal boleh mengalami keradangan atau membentuk sista.",
+                alert: "Jumpa doktor jika ada darah dalam air mani. Gejala ini juga boleh berpunca daripada organ lain.",
+                refs: ["gland", "blood"],
+            },
+            {
+                n: 14,
+                bm: "Pundi kencing",
+                en: "Urinary bladder",
+                marker: [40, 55, 143, 73],
+                role: "Organ berotot ini menyimpan air kencing dan mengecut untuk mengeluarkannya melalui uretra.",
+                normal: "Bentuk dan saiz berubah apabila pundi terisi dan dikosongkan.",
+                issue: "Retensi urin berlaku apabila pundi tidak dapat dikosongkan sepenuhnya.",
+                alert: "Terus ke jabatan kecemasan jika tidak boleh kencing atau sakit teruk di bawah perut.",
+                refs: ["urine", "retention"],
+            },
+            {
+                n: 15,
+                bm: "Otot lantai pelvis",
+                en: "Pelvic floor muscles",
+                marker: [320, 215, 238, 199],
+                role: "Lapisan otot ini menyokong pundi kencing dan rektum serta membantu mengawal kencing dan buang air besar.",
+                normal: "Ketegangan otot berubah mengikut tugasnya. Otot mengendur untuk membolehkan air kencing keluar.",
+                issue: "Otot lemah boleh menyumbang kepada kebocoran air kencing. Otot terlalu tegang boleh menyukarkan kencing.",
+                alert: "Dapatkan pemeriksaan jika kerap bocor atau sukar kencing. Jika langsung tidak boleh kencing, terus ke jabatan kecemasan.",
+                refs: ["muscle", "urine", "retention"],
+            },
+        ],
+    },
+] as const;
+---
+
+<SiteLayout
+    title="Atlas anatomi lelaki — SuamiSihat"
+    description="Terokai 15 struktur sistem pembiakan dan kencing lelaki melalui rajah berlabel, variasi normal dan tanda amaran."
+    noindex
+>
+    <article class="atlas">
+        <nav aria-label="Pautan SuamiSihat">
+            <a href="/suami/">← SuamiSihat</a>
+            <a href="/bantuan/">Dapatkan bantuan</a>
+        </nav>
+        <header>
+            <strong>
+                Draf Fasa 2 · Memerlukan semakan anatomi dan klinikal
+            </strong>
+            <h1>Atlas anatomi lelaki</h1>
+            <p>
+                Empat rajah ini membantu anda mengenali tubuh dan menerangkan
+                perubahan kepada doktor. Rajah tidak mengikut skala dan bukan
+                alat diagnosis.
+            </p>
+        </header>
+        <aside>
+            <strong>Terus ke jabatan kecemasan</strong> jika testis tiba-tiba
+            sakit teruk, kulup tersangkut di belakang kepala zakar, anda
+            langsung tidak boleh kencing atau ereksi berterusan melebihi 3 jam.
+        </aside>
+        <p>
+            Pilih nombor pada rajah untuk ke petunjuknya. Buka nama bahagian
+            dengan klik atau gunakan <kbd>Tab</kbd> dan <kbd>Enter</kbd>.
+        </p>
+        <nav aria-label="Indeks rajah">
+            {plates.map(({ id, title }) => (
+                <a href={`#${id}`}>{title}</a>
+            ))}
+        </nav>
+
+        {plates.map(({ id, title, caption, parts }, index) => (
+            <section id={id} aria-labelledby={`tajuk-${id}`}>
+                <h2 id={`tajuk-${id}`}>
+                    <small>Rajah 0{index + 1}</small>
+                    {title}
+                </h2>
+                <div class="spread">
+                    <figure data-sensitif>
+                        <svg
+                            viewBox="0 0 360 260"
+                            role="group"
+                            aria-labelledby={`tajuk-${id}`}
+                            aria-describedby={`nota-${id}`}
+                        >
+                            <g aria-hidden="true" class="tissue">
+                                {id === "luaran" && (
+                                    <>
+                                        <path d="M120 23 Q130 76 116 126 Q180 155 244 126 Q230 76 240 23" />
+                                        <path
+                                            class="warm"
+                                            d="M122 133 Q108 154 122 185 Q139 225 180 232 Q221 225 238 185 Q252 154 238 133 Q180 117 122 133Z"
+                                        />
+                                        <path d="M119 108 Q144 122 175 119 L180 145 Q136 148 111 135 Q108 120 119 108Z M241 108 Q216 122 185 119 L180 145 Q224 148 249 135 Q252 120 241 108Z" />
+                                        <path
+                                            class="fold"
+                                            d="M169 122 Q180 135 191 122 L180 197Z"
+                                        />
+                                        <path fill="none" d="M180 207v16" />
+                                    </>
+                                )}
+                                {id === "batang" && (
+                                    <>
+                                        <ellipse
+                                            cx="180"
+                                            cy="130"
+                                            rx="108"
+                                            ry="111"
+                                        />
+                                        {[136, 224].map((x) => (
+                                            <g>
+                                                <ellipse
+                                                    class="warm"
+                                                    cx={x}
+                                                    cy="103"
+                                                    rx="43"
+                                                    ry="53"
+                                                />
+                                                <ellipse
+                                                    class="vessel"
+                                                    cx={x}
+                                                    cy="103"
+                                                    rx="6"
+                                                    ry="7"
+                                                />
+                                            </g>
+                                        ))}
+                                        <ellipse
+                                            class="fold"
+                                            cx="180"
+                                            cy="186"
+                                            rx="43"
+                                            ry="32"
+                                        />
+                                        <path
+                                            class="lumen"
+                                            d="M164 186 Q180 174 196 186 Q180 198 164 186Z"
+                                        />
+                                    </>
+                                )}
+                                {id === "skrotum" && (
+                                    <>
+                                        <path d="M129 25 C144 88 83 113 103 186 C126 269 241 257 258 180 C269 125 223 72 235 25" />
+                                        <path
+                                            class="duct"
+                                            d="M203 205 C258 198 236 126 222 88 Q211 56 218 19"
+                                        />
+                                        <ellipse
+                                            class="warm"
+                                            cx="172"
+                                            cy="158"
+                                            rx="47"
+                                            ry="61"
+                                            transform="rotate(14 172 158)"
+                                        />
+                                        <path
+                                            class="fold"
+                                            d="M160 101 C165 75 211 81 223 111 Q237 151 208 198 Q215 218 188 215 C171 209 203 190 211 157 Q226 95 160 101Z"
+                                        />
+                                    </>
+                                )}
+                                {id === "pelvis" && (
+                                    <>
+                                        <path
+                                            class="fold"
+                                            d="M75 173 Q102 184 145 191 L145 209 Q98 198 75 173Z M164 191 Q235 196 282 166 Q249 214 164 210Z"
+                                        />
+                                        <path d="M145 131 C139 111 88 111 90 67 C92 10 216 11 219 67 Q221 101 181 115 L165 131Z" />
+                                        <path
+                                            class="warm"
+                                            d="M111 146 C111 119 197 119 200 145 Q200 174 157 183 Q111 177 111 146Z"
+                                        />
+                                        <path
+                                            class="warm"
+                                            d="M221 132 C211 123 217 115 222 113 Q213 103 225 96 Q220 81 235 82 Q242 67 253 81 Q268 92 254 102 Q263 115 246 119 Q243 139 221 132Z"
+                                        />
+                                        <path
+                                            class="duct"
+                                            d="M204 43 Q270 18 270 82 T221 137 L155 162 M230 124 L221 137"
+                                        />
+                                        <path
+                                            class="canal"
+                                            d="M155 121 V199 Q155 233 85 233"
+                                        />
+                                    </>
+                                )}
+                            </g>
+                            {parts.map(({ n, bm, marker: [x, y, tx, ty] }) => (
+                                <a
+                                    href={`#bahagian-${n}`}
+                                    aria-label={`${n}. ${bm}`}
+                                >
+                                    <path
+                                        class="leader"
+                                        d={`M${x} ${y} L${tx} ${ty}`}
+                                    />
+                                    <circle cx={tx} cy={ty} r="3" />
+                                    <circle class="pin" cx={x} cy={y} r="21" />
+                                    <text x={x} y={y + 6} text-anchor="middle">
+                                        {n}
+                                    </text>
+                                </a>
+                            ))}
+                        </svg>
+                        <figcaption id={`nota-${id}`}>{caption}</figcaption>
+                    </figure>
+                    <div>
+                        {parts.map(
+                            ({
+                                n,
+                                bm,
+                                en,
+                                role,
+                                normal,
+                                issue,
+                                alert,
+                                refs,
+                            }) => (
+                                <details>
+                                    <summary id={`bahagian-${n}`}>
+                                        <b>{n}</b> {bm}{" "}
+                                        <span lang="en">{en}</span>
+                                    </summary>
+                                    <dl>
+                                        <dt>Fungsi</dt>
+                                        <dd>{role}</dd>
+                                        <dt>Variasi normal</dt>
+                                        <dd>{normal}</dd>
+                                        <dt>Masalah kesihatan</dt>
+                                        <dd>{issue}</dd>
+                                        <dt class="warning">Tanda amaran</dt>
+                                        <dd>{alert}</dd>
+                                    </dl>
+                                    <small>Rujukan</small>
+                                    <ul>
+                                        {refs.map((key) => (
+                                            <li>
+                                                <a
+                                                    lang="en"
+                                                    rel="noreferrer"
+                                                    href={sources[key][1]}
+                                                >
+                                                    {sources[key][0]}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </details>
+                            ),
+                        )}
+                    </div>
+                </div>
+            </section>
+        ))}
+        <nav aria-label="Bacaan dan bantuan">
+            <a href="/suami/kisah/kenali-zakar-sendiri/">
+                Kenali zakar sendiri →
+            </a>
+            <a href="/bantuan/">Dapatkan bantuan</a>
+        </nav>
+    </article>
+</SiteLayout>
+
+<script>
+    function openPart(hash: string) {
+        if (!hash.startsWith("#bahagian-")) return;
+        const summary = document.getElementById(hash.slice(1));
+        if (summary?.parentElement instanceof HTMLDetailsElement) {
+            summary.parentElement.open = true;
+            summary.focus({ preventScroll: true });
+        }
+    }
+    openPart(location.hash);
+    window.addEventListener("hashchange", () => openPart(location.hash));
+    // Clicking the current marker again does not fire hashchange.
+    document.querySelectorAll<SVGAElement>(".atlas svg a").forEach((link) => {
+        link.addEventListener("click", () => openPart(link.href.baseVal));
+    });
+</script>
+
+<style>
+    .atlas {
+        width: min(92%, 66rem);
+        margin: auto;
+        padding: var(--header-h) 0 4rem;
+        color: var(--navy);
+        overflow-wrap: anywhere;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        padding: 1.25rem 0;
+    }
+    a {
+        color: var(--teal);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+    header,
+    section {
+        border-top: 1px solid var(--teal);
+        padding: 2rem 0;
+    }
+    h1,
+    h2 {
+        color: inherit;
+        font: 400 clamp(2.4rem, 6vw, 4.5rem)/1.1 var(--editorial);
+        margin: 0.75rem 0 1rem;
+    }
+    h2 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        margin-top: 0;
+    }
+    p,
+    aside {
+        max-width: 65ch;
+        color: inherit;
+    }
+    aside {
+        padding: 1rem;
+        background: var(--ivory);
+        border-left: 0.25rem solid var(--copper);
+        margin-bottom: 1.5rem;
+    }
+    strong,
+    .warning {
+        color: var(--copper);
+    }
+    small {
+        display: block;
+        font: 600 0.8125rem/1.6 var(--font-body);
+        color: var(--teal);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+    .spread {
+        display: grid;
+        gap: 1.5rem;
+        align-items: start;
+    }
+    figure {
+        margin: 0;
+        background: var(--ivory);
+    }
+    svg {
+        width: 100%;
+        display: block;
+        fill: var(--navy);
+    }
+    .tissue {
+        fill: var(--sage-mist);
+        stroke: var(--navy);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .warm {
+        fill: color-mix(in srgb, var(--copper) 30%, var(--ivory));
+    }
+    .fold {
+        fill: color-mix(in srgb, var(--teal) 50%, var(--ivory));
+    }
+    .vessel {
+        fill: var(--copper);
+    }
+    .lumen {
+        fill: var(--ivory);
+    }
+    .duct,
+    .canal,
+    .leader {
+        stroke: var(--teal);
+        stroke-width: 7;
+        fill: none;
+    }
+    .canal {
+        stroke: var(--navy);
+        stroke-width: 9;
+    }
+    .leader {
+        stroke: var(--navy);
+        stroke-width: 1.6;
+    }
+    svg a {
+        text-decoration: none;
+    }
+    text {
+        fill: var(--ivory);
+        font: bold 18px var(--font-body);
+    }
+    svg a:is(:hover, :focus) .pin {
+        fill: var(--teal);
+        stroke: var(--navy);
+        stroke-width: 3;
+    }
+    figcaption {
+        padding: 1rem 1.25rem;
+        background: var(--sage-mist);
+        font-size: 0.9375rem;
+    }
+    details {
+        border-bottom: 1px solid var(--sage-mist);
+    }
+    summary {
+        padding: 0.875rem 0.5rem;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    summary:is(:hover, :target),
+    details[open] summary {
+        background: var(--sage-mist);
+    }
+    summary::marker,
+    summary b {
+        color: var(--teal);
+    }
+    summary b {
+        display: inline-block;
+        min-width: 1.6rem;
+    }
+    summary span {
+        display: block;
+        margin-left: 2.75rem;
+        font-size: 0.9375rem;
+        font-weight: 400;
+    }
+    dl {
+        margin: 1rem 0.5rem;
+    }
+    dt {
+        font-weight: 700;
+        margin-top: 0.75rem;
+    }
+    dd {
+        margin: 0;
+    }
+    ul {
+        padding: 0 0 1.25rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    @media (min-width: 50rem) {
+        .spread {
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+    }
+    @media (min-width: 50rem) and (min-height: 40rem) {
+        figure {
+            position: sticky;
+            top: calc(var(--header-h) + 1rem);
+        }
+    }
+</style>

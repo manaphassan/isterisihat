@@ -16,6 +16,16 @@ const rujukan = defineCollection({
   }),
 });
 
+const semakan = z
+  .object({
+    status: z.enum(['draf', 'disemak']),
+    oleh: z.string().optional(),
+    tarikh: z.coerce.date().optional(),
+  })
+  .refine((s) => s.status === 'draf' || (s.oleh && s.tarikh), {
+    message: 'Kandungan berstatus "disemak" mesti mempunyai "oleh" dan "tarikh".',
+  });
+
 const topik = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/topik' }),
   schema: z.object({
@@ -27,16 +37,21 @@ const topik = defineCollection({
     susunan: z.number(),
     amaranKandungan: z.string().optional(),
     rujukan: z.array(reference('rujukan')).default([]),
-    semakan: z
-      .object({
-        status: z.enum(['draf', 'disemak']),
-        oleh: z.string().optional(),
-        tarikh: z.coerce.date().optional(),
-      })
-      .refine((s) => s.status === 'draf' || (s.oleh && s.tarikh), {
-        message: 'Topik berstatus "disemak" mesti mempunyai "oleh" dan "tarikh".',
-      }),
+    semakan,
   }),
 });
 
-export const collections = { rujukan, topik };
+const kisah = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/kisah' }),
+  schema: z.object({
+    nombor: z.number().int().min(1).max(60),
+    bahagian: z.number().int().min(1).max(12),
+    tajuk: z.string().trim().min(1),
+    ringkasan: z.string().trim().min(1),
+    amaranKandungan: z.string().optional(),
+    rujukan: z.array(reference('rujukan')).min(1),
+    semakan,
+  }),
+});
+
+export const collections = { rujukan, topik, kisah };

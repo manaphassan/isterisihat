@@ -1,18 +1,62 @@
-# Senarai semak produksi · Kisah Aisyah
+# KitaSihat · Senarai semak pembangunan
 
 [Pelan](plan.md) · [Arahan bingkai](../src/assets/photography/BABAK.md)
 
-## Persediaan
+## KitaSihat · 22 Disember 2026 · tempatan
+- [x] Fasa 1: dua pilihan, ilustrasi asal, menu tanpa skrip, Mod Diskret, Keluar dan Bantuan. 31 halaman dibina.
+- [x] Fasa 2a: prolog, indeks 12 bahagian / 60 tajuk, draf lengkap 01 dan 17 dengan rujukan, atlas draf 15 struktur. 35 halaman dibina.
+- [x] Uji Chromium dan Firefox 320–1440px, fokus dialog, pautan dalaman dan axe pada halaman utama, bantuan, indeks, dua bab dan atlas.
+- [ ] Semak dengan pembaca skrin, zum 200% sebenar dan WebKit; semak OSCC dengan KKM, undang-undang dan rujukan klinikal sebelum terbit.
+- [ ] Semakan anatomi oleh penyemak klinikal sebenar. Kekalkan semua bahan baharu sebagai draf.
+- [x] Fasa 2b: Bab 02–05 ditulis sebagai draf. Bahagian I lengkap, 6/60 bab tersedia termasuk Bab 17. Binaan 39 halaman dan 4 ujian regresi lulus.
+- [x] Fasa 2c: Bab 06–10 lengkap sebagai draf, 11/60 bab tersedia. Binaan 44 halaman dan 4 ujian regresi lulus. Bab baharu diuji pada 320–1440px dalam Chromium dan Firefox dengan dan tanpa JavaScript; semakan axe dalam Chromium lulus. Semakan doktor masih diperlukan.
+- [x] Fasa 2d: Bab 11–15, Amir dan Sara. 16/60 draf tersedia. Binaan 49 halaman dan 4 ujian regresi lulus. Semakan klinikal masih diperlukan.
+- [ ] Bahagian IV: Bab 16 dan 18–20 tentang kepuasan, keselesaan dan keintiman. Kekalkan Bab 17 dan pautan prolog.
+- [ ] Selepas Bahagian IV, baki 40 bab mengikut [indeks](../spec/kandungan.md). Jangan pautkan tajuk kosong.
+- [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
+
+## 1. Asas dan Git
+- [x] 17 Dis 2026: `npm run build` menghasilkan 29 halaman. Laman diterbitkan di `/volume1/web/isterisihat` pada SSNAS.
+- [x] Pembetulan Teknik dihantar ke `origin/main` (`bab6c20`). `npm ci` dan binaan melalui `npm run deploy` lulus (29 halaman).
+- [x] `README.md` dikemas kini: Node, laluan, MDX, pratonton dan penerbitan.
+- [ ] Uji `npm run preview` secara berasingan sebelum keluaran berikutnya.
+
+## 2. Antara muka
+- [x] Audit Chromium tempatan (17 Dis 2026): 29 halaman × 9 lebar skrin, 260/261 tanpa limpahan. 145 destinasi dalaman dan 326 fail imej tempatan lulus. Fon luaran tidak dimuatkan.
+- [x] Betulkan `/dewasa/topik/posisi/`: pada 375px, lebar dokumen 547px. Uji sebelum dan selepas pengesahan umur.
+- [ ] Kekalkan fokus dalam dialog umur: dua tekanan Tab dari butang pengesahan kini mencapai kandungan belakang. Uji Tab dan Shift+Tab.
+- [x] Menu mudah alih: selepas Enter, Tab mesti mencapai pautan menu; Escape mesti menutup menu dan mengembalikan fokus.
+- [ ] Semak dasar umur `/posisi/` berbanding `/dewasa/topik/posisi/`. Uji navigasi anak panah pada tab Teknik.
+- [x] Teknik: kedua-dua kepala dan tangan berada dalam bingkai pada 861, 1024 dan 1440px. Ilustrasi tersembunyi pada 375 dan 860px. HTML dan CSS langsung sepadan dengan binaan.
+- [ ] Uji menu, tab Teknik, Mod Diskret, Keluar dan pautan bantuan pada 375 dan 1440px. Pastikan semua kawalan boleh dicapai tanpa limpahan mendatar.
+- [ ] Uji sesi baharu, kembali ke topik umum dan pengesahan umur. Pastikan kandungan terlindung tidak boleh difokus sebelum pengesahan.
+
+## 3. Kandungan dan semakan klinikal
+- [x] 17 Dis 2026: nombor sepadan dengan sumber [999](https://www.malaysia.gov.my/en/topics/mers-999-emergency-line), [Talian Kasih](https://www.malaysia.gov.my/en/personas/women/housewife/talian-kasih-15999), [WAO dan TINA](https://wao.org.my/getting-help-for-domestic-violence/) dan [Befrienders KL](https://www.befrienders.org.my/centre-in-malaysia). Tiada panggilan dibuat.
+- [ ] Bezakan WAO (9 pagi–5 petang) dan TINA (SMS/WhatsApp 24 jam, bukan panggilan yang disahkan). Sahkan waktu 999 sebelum menukar `TALIAN_DISAHKAN`.
+- [ ] `orgasme.mdx`: [kajian asal](https://pubmed.ncbi.nlm.nih.gov/19707929/) melaporkan 50% daripada semua peserta wanita; 67% hanya bagi subkumpulan yang pernah melakukan hubungan seks faraj.
+- [ ] `kehamilan.mdx`: cari sumber tepat bagi kadar kegagalan 20% kaedah tarik keluar. [CDC semasa](https://www.cdc.gov/contraception/about/) tidak menyenaraikannya; [jadual lama](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6304a5.htm) menyatakan 22%.
+- [ ] Perincikan batas sampel [17 wanita](https://pubmed.ncbi.nlm.nih.gov/38739475/), dakwaan kepuasan [kedua-dua pasangan](https://pubmed.ncbi.nlm.nih.gov/28213723/), [tiga haid berturut-turut](https://www.nhs.uk/conditions/periods/) dan [hampir 3/4](https://www.acog.org/womens-health/faqs/when-sex-is-painful).
+- [ ] Semak inisial [Fu](https://pubmed.ncbi.nlm.nih.gov/28678639/), tambah sumber langsung OSCC dan [PEP](https://www.cdc.gov/hiv/prevention/pep.html), sahkan teks undang-undang, rekod penguatkuasaan dan fatwa asal.
+- [ ] Sahkan nombor dan waktu operasi dalam `src/data/bantuan.ts` dengan sumber rasmi. Catat sumber dan tarikh semakan.
+- [ ] Semak 14 artikel `src/content/topik/` satu demi satu: padankan tuntutan dengan `src/data/rujukan.json`, uji pautan dan seragamkan istilah BM.
+- [ ] Dapatkan semakan doktor bagi setiap artikel. Pastikan `ReviewBadge.astro` memaparkan status, nama dan tarikh yang tepat; kekalkan label draf sementara menunggu.
+
+## 4. Kisah Aisyah (dijeda) · 12/48 disimpan, 8/48 diluluskan dan dipasang secara tempatan
+
+Nombor 1–12 di bawah khusus untuk kerja foto.
+
+### Persediaan
 - [ ] 1. Sahkan kebenaran pengguna, akses Flow, syarat automasi dan mod imej pegun. Catat kos dan batasan tanpa maklumat akaun.
-- [ ] 2. Selepas 1, uji pemetaan tempatan tanpa menekan Jana. Pastikan 6 babak × 8 ID unik, semua sepadan dengan slot Astro dan MDX.
+- [x] 2. Semakan tempatan tanpa Flow (17 Dis 2026): 48 ID unik sepadan dengan 6 kulit Astro dan 42 slot MDX mengikut turutan. Tidak bergantung pada langkah 1.
 - [ ] Semakan: pengguna meluluskan had kredit ujian, termasuk potret dan variasi.
 
-## Ujian kecil
-- [ ] 3. Selepas kelulusan, hasilkan rujukan Aisyah 48 tahun dan dua foto ujian Babak 5. Semak potongan 375px dan 1440px serta rekod penggunaan kredit.
+### Ujian kecil
+- [x] 3. Potret usia 48 tahun dan dua foto ujian Babak 5 diluluskan. Potongan 375px dan 1440px diuji. Flow Nano Banana 3 memaparkan 0 kredit untuk setiap penjanaan langsung; baki akaun tidak diaudit.
 - [ ] Semakan: luluskan gaya, wajah, dua hasil ujian dan bajet produksi sebelum meneruskan.
 - [ ] 4. Lengkapkan helaian rujukan enam usia. Bandingkan ciri wajah, pakaian dan motif kain sebelum memulakan babak.
 
-## Produksi selepas 4
+### Produksi selepas langkah foto 4
 Setiap baris memerlukan lapan fail unik yang disemak pengguna. Pasang satu babak dahulu, kemas kini alt BM dan sumber, kemudian uji halaman sebelum meneruskan.
 
 - [ ] 5. Anak · 0/8. Simpan rujukan komposisi poket untuk Babak 6.
@@ -21,9 +65,27 @@ Setiap baris memerlukan lapan fail unik yang disemak pengguna. Pasang satu babak
 - [ ] 7. Dewasa muda · 0/8. Semak perubahan usia Aisyah, Mei Ling dan Amir.
 - [ ] 8. Ibu · 0/8. Semak buku pink, dapur dan kesinambungan keluarga.
 - [ ] Semakan: sahkan kos terkumpul dan baki yang dibenarkan.
-- [ ] 9. Matang · 0/8. Gunakan semula dua hasil ujian jika lulus.
-- [ ] 10. Opah · 0/8. Bandingkan penutup dengan adegan poket pertama.
+- [x] 9. Matang · 8/8 diluluskan dan dipasang secara tempatan. Flow Nano Banana 3, x1, 0 kredit dipaparkan setiap kali. Binaan lulus; Chromium 375px dan 1440px: 8 imej dimuatkan, label AI dipaparkan, tiada limpahan.
+- [ ] 10. Opah · 4/8 disimpan dalam `.shots/opah/` (01-cover, 03-notes, 04-clinic, 05-kitchen) bersama potret rujukan 68 tahun. Nano Banana 3, x1, 0 kredit dipaparkan. Belum dipasang.
+  - 02-sea: percubaan Nano Banana 2.1 gagal. 06-scissors: dihantar kepada 2.1, tiada pengesahan selepas 300 saat. Kedua-duanya memaparkan 0 kredit. Semak hasil dalam Flow sebelum sebarang percubaan semula.
+  - 07-cloth dan 08-bag belum dicuba dengan 2.1. Bandingkan penutup dengan adegan poket pertama.
 
-## Sebelum penerbitan
+### Sebelum penerbitan foto
 - [ ] 11. Selepas 5–10: sahkan 48/48 hasil lulus, `SOURCES.md`, pendedahan AI dan tiada stok dalam enam babak. Prolog dan rajah klinikal kekal.
 - [ ] 12. `npm run build` dan Playwright lulus: semua imej dimuatkan, tiada limpahan pada 375px dan 1440px, semua pautan babak berfungsi. Semak tangkap layar bersama pengguna.
+
+## 5. Animasi
+- [ ] Inventori komponen aktif untuk Teknik, Posisi, kategori dan cerita. Bezakan animasi sedia ada, ruang sementara dan cadangan lama dalam `README.md` sebelum menetapkan jumlah.
+- [ ] Selepas skop diluluskan, uji satu contoh dengan gerakan biasa dan `prefers-reduced-motion`. Semak kebolehbacaan dan saiz aset sebelum meneruskan secara berperingkat.
+
+## 6. Jaminan kualiti setiap keluaran
+- [ ] Jalankan `npm run build`. Uji pautan dalaman dan imej pada binaan `dist/` dengan Playwright pada 375 dan 1440px. Sertakan 860 dan 861px untuk perubahan Teknik.
+- [ ] Uji halaman terjejas dalam Chromium, Firefox dan WebKit. Semak papan kekunci, fokus, kontras dan gerakan dikurangkan mengikut WCAG 2.2 AA.
+- [ ] Bandingkan LCP, CLS dan saiz muat turun sebelum dan selepas perubahan dalam keadaan sama. Rekod dan siasat kemerosotan sebelum kelulusan.
+
+## 7. SEO, penerbitan dan pemantauan
+- [ ] Semak tajuk, penerangan, URL kanonik dan peta laman pada HTML binaan. Kekalkan `noindex` pada halaman yang ditetapkan dan kecualikannya daripada peta laman.
+- [x] `npm run deploy` menguji `rsync --dry-run` ke `/volume1/web/isterisihat`. Ujian simulasi mengesahkan urutan aset sebelum HTML dan penolakan argumen tidak sah.
+- [ ] Selepas fasa 6, semak senarai fail, simpan salinan versi lama dan uji pemulihan di lokasi berasingan sebelum `npm run deploy -- --apply`.
+- [ ] Selepas kelulusan penerbitan, pindahkan aset dahulu, kemudian HTML. Bandingkan halaman dan aset terjejas di `https://isteri.suamisihat.myds.me/` dengan binaan; pulihkan versi lama jika gagal.
+- [ ] Tetapkan pemantauan HTTPS dan tamat tempoh sijil tanpa merekod aktiviti pembaca. Uji penghantaran amaran kepada penerima yang diluluskan.

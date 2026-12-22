@@ -1,60 +1,118 @@
 ---
-import { TALIAN, TALIAN_DISAHKAN } from '../../data/bantuan';
+import { TALIAN, TALIAN_DISAHKAN } from "../../data/bantuan";
 
 interface Props {
-  ringkas?: boolean;
+    ringkas?: boolean;
 }
 const { ringkas = false } = Astro.props;
 const list = ringkas ? TALIAN.slice(0, 3) : TALIAN;
 ---
 
 <div class="help">
-  <ul>
-    {list.map((t) => (
-      <li>
-        <div>
-          <strong>{t.nama}</strong>
-          <span>{t.nota}</span>
-        </div>
-        <div class="help-actions">
-          <a class="call" href={`tel:${t.tel}`}>Hubungi {t.nombor}</a>
-          {'whatsapp' in t && <a class="wa" href={`https://wa.me/${t.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-        </div>
-      </li>
-    ))}
-  </ul>
-  {!TALIAN_DISAHKAN && <p class="help-note">Draf: nombor ini perlu disahkan semula dengan laman rasmi setiap organisasi sebelum diterbitkan.</p>}
+    <ul>
+        {list.map((t) => (
+            <li>
+                <div>
+                    <strong>{t.nama}</strong>
+                    <span>{t.nota}</span>
+                </div>
+                <div class="help-actions">
+                    {"tel" in t && (
+                        <a href={`tel:${t.tel}`}>Telefon {t.nombor}</a>
+                    )}
+                    {"sms" in t && <a href={`sms:${t.sms}`}>SMS {t.nombor}</a>}
+                    {"whatsapp" in t && (
+                        <a
+                            class="wa"
+                            href={`https://wa.me/${t.whatsapp}`}
+                            rel="noreferrer"
+                        >
+                            WhatsApp {t.nomborWhatsApp}
+                        </a>
+                    )}
+                </div>
+                {!ringkas && (
+                    <a class="source" href={t.sumber} rel="noreferrer">
+                        Sumber: {t.nama}
+                    </a>
+                )}
+            </li>
+        ))}
+    </ul>
+    {!TALIAN_DISAHKAN && (
+        <p class="help-note">
+            Draf: semak semula nombor dan waktu operasi dengan penyedia sebelum
+            penerbitan.
+        </p>
+    )}
 </div>
 
 <style>
-  .help { margin: 1.5rem 0; }
-  ul { list-style: none; padding: 0 !important; display: grid; gap: 0.6rem; }
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.9rem 1.1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    margin: 0 !important;
-  }
-  strong { display: block; font-family: var(--font-display); color: var(--plum); }
-  span { font-size: 0.85rem; color: var(--text-muted); }
-  .help-actions { display: flex; gap: 0.5rem; }
-  .help-actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1rem;
-    border-radius: var(--radius-full);
-    font-weight: 700;
-    font-size: 0.85rem;
-    text-decoration: none !important;
-  }
-  .call { background: var(--orchid); color: #fff !important; }
-  .wa { background: var(--sage-light); color: var(--sage) !important; }
-  .help-note { font-size: 0.78rem; color: var(--amber); margin-top: 0.6rem !important; }
+    .help {
+        margin: 1.5rem 0;
+        overflow-wrap: anywhere;
+    }
+    a:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+    }
+    .source {
+        flex-basis: 100%;
+        color: var(--orchid-text);
+        text-decoration: underline;
+        font-size: 0.9rem;
+    }
+    ul {
+        list-style: none;
+        padding: 0 !important;
+        display: grid;
+        gap: 0.6rem;
+    }
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 1.1rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin: 0 !important;
+    }
+    strong {
+        display: block;
+        font-family: var(--font-display);
+        color: var(--plum);
+    }
+    span {
+        font-size: 0.95rem;
+        color: var(--text-sec);
+    }
+    .help-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .help-actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 0.8rem;
+        background: var(--plum);
+        color: var(--surface) !important;
+        border-radius: var(--radius-full);
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none !important;
+    }
+    .help-actions .wa {
+        background: var(--sage-light);
+        color: var(--text) !important;
+    }
+    .help-note {
+        font-size: 0.9rem;
+        color: var(--text-sec);
+        margin-top: 0.6rem !important;
+    }
 </style>
