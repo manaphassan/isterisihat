@@ -27,6 +27,33 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
+test('Kisah Aisyah: enam babak, urutan bacaan dan laluan bantuan', () => {
+  const stages = ['anak', 'remaja', 'dewasa-muda', 'ibu', 'matang', 'opah'];
+  const paths = stages.map(stage => `/kisah/${stage}/`);
+  for (const [i, path] of paths.entries()) {
+    assert.ok(pages.has(path) && main('/kisah/').includes(path) && main('/isteri/').includes(path), path);
+    const story = main(path);
+    assert.match(story, /Draf\s+belum disemak doktor/, path);
+    const rail = pages.get(path).match(/<nav\b[^>]*id="stage-rail"[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...rail.matchAll(/href="([^"]+)"/g)].map(m => m[1]), paths, path);
+    assert.deepEqual([...rail.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*aria-current="page"/g)].map(m => m[1]), [path]);
+    const next = story.match(/<nav\b[^>]*aria-label="Bacaan seterusnya"[\s\S]*?<\/nav>/)[0];
+    assert.ok(next.includes(`href="${paths[(i + 1) % paths.length]}"`), path);
+    if (i < 2) assert.doesNotMatch(story, /href="\/dewasa\//, path);
+  }
+  assert.match(main('/kisah/dewasa-muda/'), /href="#dua-hentian-lagi"/);
+  assert.match(main('/kisah/ibu/'), /href="#bila-perlu-bantuan-segera"/);
+});
+
+test('Ilustrasi dewasa: panduan keselamatan tanpa skor yang belum disahkan', () => {
+  for (const [path, card, count] of [['/teknik/', 'data-technique', 36], ['/posisi/', 'data-position', 24]]) {
+    const content = main(path);
+    assert.equal(content.split(`${card}="`).length - 1, count, path);
+    assert.match(content, /href="\/dewasa\/topik\/posisi\/"/, path);
+    assert.doesNotMatch(content, /class="(?:tc-stat|pos-meter)"/, path);
+  }
+});
+
 test('IsteriSihat: 14 artikel, petikan dan pengesahan umur', () => {
   const adult = new Set(['mainan', 'masturbasi', 'orgasme', 'posisi', 'seks-oral']);
   const topics = readdirSync('src/content/topik').filter(file => file.endsWith('.mdx'));

@@ -6,16 +6,14 @@ interface Props {
   nameMy: string;
   nameEn: string;
   desc: string;
-  stat: number;
+
 }
 
-const { id, nameMy, nameEn, desc, stat } = Astro.props;
+const { id, nameMy, nameEn, desc } = Astro.props;
 
 /* Resolve technique-specific icon, fall back to generic placeholder */
 const iconSvg = techniqueIcons[id] ?? null;
-const circleR = 30 + (stat / 100) * 30;
-const circumference = 2 * Math.PI * circleR;
-const dashVisible = (stat / 100) * circumference;
+
 ---
 
 <div class="technique-card anim-on-scroll" data-technique={id}>
@@ -45,14 +43,7 @@ const dashVisible = (stat / 100) * circumference;
     <div class="tc-name">{nameMy}</div>
     <div class="tc-name-en">{nameEn}</div>
     <div class="tc-desc">{desc}</div>
-    <div class="tc-stat">
-      <span class="tc-stat-label">Disukai</span>
-      <span class="tc-stat-number">{stat}%</span>
-      <span class="tc-stat-label">wanita</span>
-    </div>
-    <div class="tc-bar">
-      <div class="tc-bar-fill" style={`width:${stat}%`}></div>
-    </div>
+
   </div>
 </div>
 
@@ -150,33 +141,4 @@ const dashVisible = (stat / 100) * circumference;
     flex-grow: 1;
   }
 
-  .tc-stat {
-    margin-top: var(--space-3);
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-  }
-
-  .tc-stat-number {
-    font-weight: var(--font-weight-bold);
-    color: var(--orchid-text);
-    font-size: 1rem;
-  }
-
-  .tc-bar {
-    height: 4px;
-    background: var(--orchid-light);
-    border-radius: 2px;
-    margin-top: var(--space-2);
-    overflow: hidden;
-  }
-
-  .tc-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--orchid), var(--orchid-text));
-    transition: width 0.8s ease;
-  }
 </style>

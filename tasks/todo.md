@@ -66,7 +66,9 @@ NODE_PATH=.shots/qa-tools/node_modules node --test tests/navigation.cjs
 - [x] D. Pencegahan: `seks-oral`, `mainan`, `posisi`. Padankan nasihat dengan Bab 19 dan 21–23 SuamiSihat.
 - [x] E. Pendidikan asas: `apa-itu-seks`, `seks-dan-wanita`, `masturbasi`. Semak istilah, nada dan pengulangan.
 - [x] `npm run build` dan `node --test tests/kitasihat.test.mjs` lulus selepas A dan selepas gabungan A–E. Semakan 14 artikel meliputi petikan, label draf, Bantuan, paparan telefon dan papan kekunci dalam tiga pelayar dengan dan tanpa JavaScript.
-- [ ] Selepas A–E: semak teks `anak`, `remaja`, `dewasa-muda`, kemudian `ibu`, `matang`, `opah`. Semak pautan dan kesinambungan setiap kumpulan tiga babak tanpa menjana foto.
+- [x] [Semakan enam babak Aisyah](audit-aisyah.md): `anak`, `remaja`, `dewasa-muda`, kemudian `ibu`, `matang`, `opah`. Semak kesinambungan, pautan dan 48 paparan imej sedia ada tanpa menjana foto.
+- [x] Semakan silang IsteriSihat dan SuamiSihat: panduan keselamatan, bantuan, kesihatan reproduktif dan dakwaan pada kad ilustrasi. Binaan 93 halaman dan tujuh ujian regresi lulus.
+- [ ] Sahkan enam pautan WHO yang disekat semasa ujian automatik. Sahkan sumber setiap skor Teknik dan Posisi sebelum mempertimbangkan paparan semula.
 - [ ] Uji artikel dengan pembaca skrin dan zum sebenar 200%. Serahkan senarai isu klinikal dan undang-undang yang belum selesai kepada penyemak.
 
 ## 4. Kisah Aisyah (dijeda) · 12/48 disimpan, 8/48 diluluskan dan dipasang secara tempatan

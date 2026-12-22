@@ -9,19 +9,19 @@ import positions from '../../data/positions.json';
 const sections = [
   { id: 'asas', label: 'Kategori 1', title: 'Posisi Asas', sub: 'Titik permulaan yang selesa dan mudah untuk dikuasai' },
   { id: 'wanita-atas', label: 'Kategori 2', title: 'Wanita Di Atas', sub: 'Anda menentukan kedalaman, sudut dan irama' },
-  { id: 'belakang', label: 'Kategori 3', title: 'Dari Belakang', sub: 'Sudut berbeza untuk rangsangan titik-G yang lebih tepat' },
+  { id: 'belakang', label: 'Kategori 3', title: 'Dari Belakang', sub: 'Perubahan sudut boleh terasa berbeza bagi setiap pasangan' },
   { id: 'sisi', label: 'Kategori 4', title: 'Berbaring Sisi', sub: 'Santai, rapat dan penuh keintiman' },
   { id: 'duduk', label: 'Kategori 5', title: 'Duduk & Berdiri', sub: 'Berdepan, rapat dan bertenaga' },
   { id: 'kreatif', label: 'Kategori 6', title: 'Kreatif', sub: 'Untuk pasangan yang mahu mencuba sesuatu yang baharu' },
 ];
 
 const tips = [
-  ['Komunikasi terbuka', 'Beritahu pasangan apa yang terasa nikmat. Panduan tanpa rasa malu ialah kunci utama kepuasan.'],
-  ['Pemanasan yang cukup', 'Luangkan 15-20 minit. Rangsangan klitoral sebelum penembusan meningkatkan kepekaan.'],
-  ['Gunakan pelincir', 'Pelincir berasaskan air mengurangkan geseran tidak selesa. Ia alat keseronokan, bukan tanda masalah.'],
-  ['Bantal ubah sudut', 'Bantal di bawah pinggul mengubah sudut penembusan dengan ketara.'],
-  ['Kekalkan irama', 'Apabila sesuatu terasa nikmat, kekalkan. Ramai wanita perlukan rangsangan konsisten untuk mencapai puncak.'],
-  ['Rangsangan berganda', 'Gabungkan penembusan dengan sentuhan klitoral. Majoriti wanita memerlukannya untuk orgasme.'],
+  ['Minta persetujuan', 'Tanya apa yang pasangan selesa lakukan. Jika dia ragu-ragu atau mahu berhenti, berhenti dahulu.'],
+  ['Ikut keselesaan', 'Tiada tempoh yang wajib diikuti. Anda berdua boleh berehat pada bila-bila masa.'],
+  ['Jika terasa kering', 'Pelincir berasaskan air boleh membantu mengurangkan geseran. Hentikan aktiviti jika terasa sakit.'],
+  ['Sokongan badan', 'Gunakan bantal jika ia membantu anda berehat tanpa membebankan sendi.'],
+  ['Jika sakit berulang', 'Dapatkan pemeriksaan di klinik. Beritahu doktor di mana dan bila anda terasa sakit.'],
+  ['Pengalaman berbeza', 'Sesetengah wanita memerlukan rangsangan klitoris untuk mencapai orgasme. Tanya pasangan apa yang dia selesa lakukan.'],
 ];
 
 const sources = [
@@ -36,7 +36,7 @@ const sources = [
 ---
 
 <BaseLayout
-  title="24 Posisi Terbaik Untuk Kepuasan Wanita — IsteriSihat"
+  title="24 Posisi dan Keselesaan Pasangan — IsteriSihat"
   description="24 posisi intim yang memberi tumpuan kepada kepuasan wanita, lengkap dengan ilustrasi siluet beranimasi."
 >
   <SiteHeader />
@@ -45,10 +45,10 @@ const sources = [
 
   <section class="pos-hero">
     <div class="section-container">
-      <h1>24 Posisi Terbaik Untuk<br />Kepuasan Wanita</h1>
+      <h1>24 Posisi dan<br />Keselesaan Pasangan</h1>
       <p class="subtitle">
-        Dipilih berdasarkan rangsangan titik-G, klitoris, kedalaman dan kawalan wanita.
-        Setiap posisi disertai ilustrasi siluet beranimasi.
+        Ilustrasi ini menunjukkan variasi posisi, bukan kedudukan mengikut tahap kepuasan.
+        <a href="/dewasa/topik/posisi/">Baca panduan keselesaan dan keselamatan</a>.
       </p>
     </div>
   </section>
@@ -78,7 +78,7 @@ const sources = [
     <div class="section-container">
       <div class="section-header">
         <span class="section-label">Petua</span>
-        <h2 class="on-dark">Petua Untuk Kepuasan Maksimum</h2>
+        <h2 class="on-dark">Keselesaan dan persetujuan</h2>
       </div>
       <div class="tips-grid">
         {tips.map(([t, d]) => (
@@ -93,7 +93,7 @@ const sources = [
 
   <section class="sources">
     <div class="section-container">
-      <h3>Sumber Rujukan</h3>
+      <h3>Bacaan lanjut tentang ilustrasi posisi</h3>
       <ul>
         {sources.map(([label, href]) => (
           <li><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
@@ -126,6 +126,7 @@ const sources = [
     color: var(--plum);
     margin-bottom: 1.25rem;
   }
+  .subtitle a { color: var(--orchid-text); text-decoration: underline; }
   .subtitle {
     max-width: 600px;
     margin: 0 auto;

@@ -32,7 +32,7 @@ const TABS = [
 
 <SiteLayout
   title="Teknik — IsteriSihat"
-  description="36 teknik keseronokan wanita berasaskan kajian saintifik, dengan ilustrasi garisan animasi."
+  description="36 ilustrasi untuk pembaca dewasa tentang keselesaan dan komunikasi antara pasangan."
   noindex={true}
 >
   <section class="tk-hero">
@@ -42,7 +42,7 @@ const TABS = [
         <span class="section-label">Teknik</span>
         <h1>36 Teknik Keseronokan Wanita</h1>
         <p class="tk-lede">
-          Dikumpulkan daripada kajian kebangsaan terhadap ribuan wanita. Setiap teknik disertai statistik dan ilustrasi.
+          Keselesaan setiap orang berbeza. Bincangkan batas masing-masing dan berhenti jika salah seorang tidak selesa. <a href="/dewasa/topik/posisi/">Baca panduan keselesaan dan keselamatan</a>.
         </p>
 
         <!-- Animated tab switcher -->
@@ -83,7 +83,7 @@ const TABS = [
             </h2>
             <div class="technique-grid">
               {techniques.map((t: any) => (
-                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} stat={t.stat} />
+                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} />
               ))}
             </div>
           </>
@@ -102,7 +102,7 @@ const TABS = [
             </h2>
             <div class="technique-grid">
               {techniques.map((t: any) => (
-                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} stat={t.stat} />
+                <TechniqueCard id={t.id} nameMy={t.nameMy} nameEn={t.nameEn} desc={t.desc} />
               ))}
             </div>
           </>
@@ -153,6 +153,7 @@ const TABS = [
   .tk-lede { font-size: 1.05rem; color: rgba(252,250,246,.65); max-width: 56ch; margin-bottom: 2rem; }
 
   /* Tab switcher */
+  .tk-lede a { color: var(--porcelain); text-decoration: underline; }
   .tk-tabs {
     position: relative;
     display: flex;
@@ -290,20 +291,4 @@ const TABS = [
       });
     });
   });
-
-  /* ── Animate stat bars on scroll into view ── */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const bar = e.target.querySelector<HTMLElement>('.tc-bar-fill');
-      if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const target = bar.style.width;
-        bar.style.width = '0';
-        animate(bar, { width: target, duration: 900, ease: 'out(3)', delay: 150 });
-      }
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.2 });
-
-  document.querySelectorAll('.technique-card').forEach((c) => io.observe(c));
 </script>

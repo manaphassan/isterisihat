@@ -13,9 +13,9 @@ Versi terdahulu IsteriSihat sudah diterbitkan di [SSNAS](https://isteri.suamisih
 
 Setiap peringkat: `npm run build`, ujian pautan, telefon, papan kekunci, gerakan minimum dan tanpa skrip. Jangan terbitkan draf; semak sumber, anatomi dan pandangan klinikal dengan penyemak sebenar. Kerja foto Aisyah dijeda.
 
-## Fasa seterusnya: semakan editorial IsteriSihat
+## Semakan editorial IsteriSihat dan Kisah Aisyah
 
-Simpan [hasil semakan SuamiSihat](audit-suami.md) sebagai titik semak Git berasingan selepas kelulusan. Asingkan perubahan peribadi pada `README.md`. Semakan klinikal dan undang-undang SuamiSihat boleh berjalan serentak dengan kerja editorial IsteriSihat.
+Semakan editorial selesai untuk [SuamiSihat](audit-suami.md), [IsteriSihat](audit-isteri.md) dan [Kisah Aisyah serta keselarasan dua panduan](audit-aisyah.md). Langkah seterusnya ialah semakan manusia dalam langkah 4. Kekalkan jeda foto dan asingkan kelulusan penerbitan daripada semakan editorial.
 
 1. **Uji kaedah semakan pada dua artikel.** Mulakan dengan `orgasme.mdx` dan `kehamilan.mdx`. Catat dakwaan, populasi kajian, tempoh pengukuran jika berkaitan, sumber asal dan keputusan suntingan. Jika bukti tidak mencukupi, gugurkan angka atau tandakan untuk semakan. Jangan gantikan angka secara automatik dengan anggaran daripada populasi lain.
 2. **Semak baki 12 artikel** mengikut kumpulan dalam [senarai semak](todo.md). Dahulukan keselamatan dan tanda amaran. Semak kesan perubahan rujukan bersama pada kedua-dua panduan. Ulang ujian selepas setiap kumpulan.

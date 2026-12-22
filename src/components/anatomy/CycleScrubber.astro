@@ -8,7 +8,7 @@ const uid = 'cs-' + Math.random().toString(36).slice(2, 6);
 const PHASES = [
   { id: 'haid',      days: [1,7],   label: 'Haid',       color: '#C0392B', desc: 'Lapisan rahim luruh. Pendarahan berlaku. Estrogen dan progesteron pada tahap terendah.' },
   { id: 'folikular', days: [8,13],  label: 'Folikular',  color: '#E67E22', desc: 'Estrogen meningkat. Folikel membesar dalam ovari. Lapisan rahim menebal semula.' },
-  { id: 'ovulasi',   days: [14,14], label: 'Ovulasi',    color: '#27AE60', desc: 'Telur dilepaskan. Tempoh paling subur. Lendir serviks menjadi licin seperti putih telur.' },
+  { id: 'ovulasi',   days: [14,14], label: 'Ovulasi',    color: '#27AE60', desc: 'Telur dilepaskan. Lendir serviks biasanya lebih licin dan jernih.' },
   { id: 'luteal',    days: [15,28], label: 'Luteal',     color: '#8E44AD', desc: 'Progesteron meningkat. Jika tiada kehamilan, hormon menurun dan haid seterusnya menandakan hari pertama kitaran baharu.' },
 ];
 
@@ -122,13 +122,13 @@ const PHASES = [
   <div class="cs-discharge">
     <span class="cs-dis-label">Lendir serviks:</span>
     <span class="cs-dis-val" data-dis="haid">Darah / tiada lendir</span>
-    <span class="cs-dis-val" data-dis="folikular" hidden>Pekat, putih atau kuning</span>
-    <span class="cs-dis-val" data-dis="ovulasi" hidden>Licin, jernih, anjal seperti putih telur — subur</span>
+    <span class="cs-dis-val" data-dis="folikular" hidden>Boleh berubah daripada pekat dan putih kepada lebih jernih</span>
+    <span class="cs-dis-val" data-dis="ovulasi" hidden>Licin, jernih dan anjal seperti putih telur</span>
     <span class="cs-dis-val" data-dis="luteal" hidden>Pekat semula, putih atau kering</span>
   </div>
 
   <figcaption>
-    Ini contoh kitaran 28 hari. Haid berlaku pada awal fasa folikular. Tempoh haid dan hari ovulasi boleh berbeza, terutama pada tahun-tahun awal selepas haid pertama.
+    Dalam contoh kitaran 28 hari ini, haid berlaku pada awal fasa folikular. Jika ovulasi berlaku pada hari ke-14, anggaran tempoh subur ialah hari ke-9 hingga ke-14. Tarikh sebenar boleh berubah. Jangan gunakan rajah ini untuk menentukan hari yang selamat bagi mengelakkan kehamilan.
   </figcaption>
 </figure>
 

@@ -16,7 +16,7 @@
     "nameEn": "Legs Up",
     "category": "asas",
     "categoryLabel": "Posisi Asas",
-    "desc": "Kaki diangkat ke atas untuk sudut penembusan yang lebih dalam, meningkatkan rangsangan titik-G.",
+    "desc": "Kedudukan kaki boleh mengubah sudut dan kedalaman. Berhenti jika terasa sakit.",
     "benefits": ["deep", "gspot"],
     "difficulty": 1,
     "satisfaction": 78
@@ -27,7 +27,7 @@
     "nameEn": "Pillow Lift",
     "category": "asas",
     "categoryLabel": "Posisi Asas",
-    "desc": "Bantal diletakkan di bawah pinggul untuk mengubah sudut dan memudahkan rangsangan titik-G secara semula jadi.",
+    "desc": "Bantal di bawah pinggul mengubah sudut dan boleh memberi sokongan.",
     "benefits": ["gspot", "deep"],
     "difficulty": 1,
     "satisfaction": 85
@@ -60,7 +60,7 @@
     "nameEn": "Reverse Cowgirl",
     "category": "wanita-atas",
     "categoryLabel": "Wanita di Atas",
-    "desc": "Wanita di atas menghadap ke arah kaki pasangan, menghasilkan sudut unik yang merangsang titik-G dengan berkesan.",
+    "desc": "Wanita duduk membelakangi pasangan. Pastikan kedua-duanya boleh beralih dengan mudah.",
     "benefits": ["gspot", "deep"],
     "difficulty": 3,
     "satisfaction": 75
@@ -82,7 +82,7 @@
     "nameEn": "Lean Back",
     "category": "wanita-atas",
     "categoryLabel": "Wanita di Atas",
-    "desc": "Wanita di atas bersandar ke belakang, membuka sudut yang menggalakkan rangsangan titik-G dan klitoral serentak.",
+    "desc": "Bersandar ke belakang mengubah sudut dan beban pada pergelangan tangan.",
     "benefits": ["gspot", "clitoral"],
     "difficulty": 2,
     "satisfaction": 84
@@ -93,7 +93,7 @@
     "nameEn": "Doggy Style",
     "category": "belakang",
     "categoryLabel": "Dari Belakang",
-    "desc": "Posisi merangkak klasik yang membolehkan penembusan dalam dan rangsangan titik-G dari sudut belakang.",
+    "desc": "Posisi ini memberi beban pada tangan dan lutut. Elakkan jika sendi terasa sakit.",
     "benefits": ["deep", "gspot"],
     "difficulty": 2,
     "satisfaction": 80
@@ -115,7 +115,7 @@
     "nameEn": "Arch",
     "category": "belakang",
     "categoryLabel": "Dari Belakang",
-    "desc": "Variasi belakang dengan belakang badan dilengkungkan, mengubah sudut untuk rangsangan titik-G yang lebih tepat.",
+    "desc": "Lengkungan belakang mengubah sudut. Jangan paksa badan melentur jika pinggang terasa sakit.",
     "benefits": ["deep", "gspot"],
     "difficulty": 3,
     "satisfaction": 83
@@ -159,7 +159,7 @@
     "nameEn": "Scissors",
     "category": "sisi",
     "categoryLabel": "Sisi ke Sisi",
-    "desc": "Kaki saling bersilang seperti gunting, menghasilkan geseran yang merangsang kawasan klitoral dengan berkesan.",
+    "desc": "Posisi mengiring dengan kaki bersilang. Tahap keselesaan bergantung pada pergerakan pinggul.",
     "benefits": ["clitoral", "control"],
     "difficulty": 2,
     "satisfaction": 74
@@ -170,7 +170,7 @@
     "nameEn": "Lazy Side",
     "category": "sisi",
     "categoryLabel": "Sisi ke Sisi",
-    "desc": "Posisi sisi yang paling santai dan selesa, sesuai untuk pasangan yang mengutamakan ketenangan dan keintiman.",
+    "desc": "Posisi mengiring yang membolehkan kedua-dua pasangan berehat.",
     "benefits": ["intimate", "control"],
     "difficulty": 1,
     "satisfaction": 81
@@ -203,7 +203,7 @@
     "nameEn": "Edge of Bed",
     "category": "duduk",
     "categoryLabel": "Duduk & Berdiri",
-    "desc": "Wanita berbaring di tepi katil atau kerusi, membolehkan pasangan berdiri untuk sudut penembusan yang optimum.",
+    "desc": "Seorang pasangan berbaring di tepi katil atau kerusi sementara seorang lagi berdiri.",
     "benefits": ["deep", "gspot"],
     "difficulty": 3,
     "satisfaction": 82
@@ -225,7 +225,7 @@
     "nameEn": "Bridge",
     "category": "kreatif",
     "categoryLabel": "Kreatif & Lanjutan",
-    "desc": "Posisi melengkung seperti jambatan yang memerlukan kelenturan, menghasilkan sudut unik untuk rangsangan titik-G.",
+    "desc": "Posisi seperti jambatan memerlukan kelenturan dan boleh membebankan belakang.",
     "benefits": ["gspot", "deep"],
     "difficulty": 4,
     "satisfaction": 71
@@ -236,7 +236,7 @@
     "nameEn": "Pretzel",
     "category": "kreatif",
     "categoryLabel": "Kreatif & Lanjutan",
-    "desc": "Kaki dipintal dalam kedudukan kreatif, menggabungkan rangsangan titik-G dan klitoral dalam satu posisi.",
+    "desc": "Kedudukan kaki bersilang boleh mengehadkan pergerakan. Pastikan kedua-duanya boleh beralih sendiri.",
     "benefits": ["gspot", "clitoral"],
     "difficulty": 3,
     "satisfaction": 77
