@@ -19,7 +19,7 @@ const rujukan = defineCollection({
 const semakan = z
   .object({
     status: z.enum(['draf', 'disemak']),
-    oleh: z.string().optional(),
+    oleh: z.string().trim().min(1).optional(),
     tarikh: z.coerce.date().optional(),
   })
   .refine((s) => s.status === 'draf' || (s.oleh && s.tarikh), {

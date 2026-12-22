@@ -39,7 +39,8 @@ const components = { Cite, MythFact, Callout, StatRow, StatFigure, HelpLines, Fg
 const Wrap = data.dewasa ? AgeGate : Passthrough;
 ---
 
-<SiteLayout title={`${data.tajuk} — IsteriSihat`} description={data.ringkasan} noindex={data.dewasa}>
+<SiteLayout title={`${data.tajuk} — IsteriSihat`} description={data.ringkasan} noindex={data.dewasa}
+  reviewed={data.semakan.status === 'disemak' && refs.length > 0 && refs.every(r => r.data.disahkan)}>
   <article class="topik">
     <header class="topik-hero">
       <div class="topik-wrap">

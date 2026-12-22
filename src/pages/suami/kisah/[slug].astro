@@ -19,7 +19,8 @@ Astro.locals.citeOrder = data.rujukan.map(r => r.id);
 const refs = await getEntries(data.rujukan);
 const toc = headings.filter(h => h.depth === 2);
 ---
-<SiteLayout title={`${data.tajuk} — SuamiSihat`} description={data.ringkasan} noindex>
+<SiteLayout title={`${data.tajuk} — SuamiSihat`} description={data.ringkasan} noindex
+  reviewed={data.semakan.status === 'disemak' && refs.length > 0 && refs.every(r => r.data.disahkan)}>
   <article>
     <header>
       <a href="/suami/topik/">← Indeks bab</a>

@@ -4,12 +4,15 @@ interface Props {
     description?: string;
     /** Adult (/dewasa/) pages must not be indexed. */
     noindex?: boolean;
+    /** Pages without an explicit editorial review block the whole release. */
+    reviewed?: boolean;
 }
 
 const {
     title,
     description = "Panduan kesihatan seksual wanita dalam Bahasa Malaysia, berasaskan kajian.",
     noindex = false,
+    reviewed = false,
 } = Astro.props;
 
 import "../styles/global.css";
@@ -18,7 +21,7 @@ const brand = siteBrand(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="ms" data-brand={brand}>
+<html lang="ms" data-brand={brand} data-publication={reviewed ? 'reviewed' : 'draft'}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

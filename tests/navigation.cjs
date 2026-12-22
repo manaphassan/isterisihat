@@ -28,6 +28,48 @@ for (const engine of [chromium, firefox, webkit]) {
     const press = key => page.keyboard.press(key);
     const focused = async selector => assert(await page.locator(selector).evaluate(el => el === document.activeElement), selector);
 
+    await go('/carian/');
+    const query = page.locator('#query');
+    const results = page.locator('#readings li:visible a');
+    const requests = [];
+    const track = request => requests.push(request.url());
+    page.on('request', track);
+    for (const [text, expected] of [
+      ['Kenapa haid saya lewat?', '/topik/haid/'],
+      ['PERIOD lambat', '/topik/haid/'],
+
+      ['Suami kurang berminat', '/suami/kisah/isteri-lebih-menginginkan-seks/'],
+      ['Bab 60', '/suami/kisah/aku-bukan-sekadar-zakar-prestasi-atau-kemampuan-mendapatkan-anak/'],
+      ['Tanda menopaus', '/suami/kisah/pasangan-wanita-lebih-berusia-menopaus-dan-perubahan-tubuh/'],
+    ]) {
+      await query.fill(text);
+      assert.equal(await results.first().getAttribute('href'), expected, text);
+    }
+    await query.fill('Sakit selepas bersalin');
+    assert.equal(await results.first().getAttribute('href'), '/kisah/ibu/');
+    assert(await results.evaluateAll(links => links.some(link => link.pathname === '/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/')));
+    await query.fill('Bagaimana mendapatkan bantuan?');
+    assert(await page.locator('#help.suggested a[href="/bantuan/"]').isVisible());
+    await query.fill('ujianperibadi123');
+    await press('Enter');
+    assert.equal(await results.count(), 0);
+    assert.equal(page.url(), origin + '/carian/');
+    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+    await page.locator('#clear').click();
+    await focused('#query');
+    for (const [label, total] of [['SuamiSihat', 60], ['IsteriSihat', 14], ['Kisah Aisyah', 6]]) {
+      await page.selectOption('#guide', { label });
+      assert.equal(await results.count(), total);
+    }
+    await query.fill('menopause');
+    assert.equal(await results.first().getAttribute('href'), '/kisah/matang/');
+    page.off('request', track);
+    assert.deepEqual(requests, []);
+    await results.first().press('Enter');
+    await page.waitForURL(origin + '/kisah/matang/');
+    await page.goBack();
+    assert.equal(await query.inputValue(), '');
+
     await go('/dewasa/topik/posisi/');
     const dialog = page.locator('dialog:modal');
     await dialog.waitFor();
@@ -101,6 +143,9 @@ for (const engine of [chromium, firefox, webkit]) {
     await plain.waitForURL(origin + '/bantuan/', { timeout: 5000 });
     assert(await plain.locator('main a[href="tel:999"]').first().isVisible());
 
+    await plain.goto(origin + '/carian/');
+    assert(await plain.locator('#tools').isHidden());
+    assert.equal(await plain.locator('#readings a:visible').count(), 80);
     await plain.goto(origin + '/suami/topik/');
     await plain.locator('a[href="#pilih-bahagian"]').press('Enter');
     await plain.waitForURL(origin + '/suami/topik/#pilih-bahagian', { timeout: 5000 });

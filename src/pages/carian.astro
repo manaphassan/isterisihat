@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { KISAH, kisahUrl } from '../data/kisah';
+import { bacaan, babUrl, noBab } from '../lib/suami';
+import { topikUrl } from '../lib/topik';
+
+const [chapters, topics] = await Promise.all([bacaan(), getCollection('topik')]);
+const readings = [
+  ...topics.sort((a, b) => a.data.susunan - b.data.susunan).map(entry => ({
+    guide: 'IsteriSihat', url: topikUrl(entry), title: entry.data.tajuk,
+    summary: entry.data.ringkasan, label: entry.data.dewasa ? '18+' : '',
+    draft: entry.data.semakan.status === 'draf',
+  })),
+  ...KISAH.filter(stage => stage.siap).map(stage => ({
+    guide: 'Kisah Aisyah', url: kisahUrl(stage), title: stage.tajuk,
+    summary: stage.ringkasan, label: `Babak ${stage.no} · ${stage.label}`, draft: true,
+  })),
+  ...chapters.map(entry => ({
+    guide: 'SuamiSihat', url: babUrl(entry), title: entry.data.tajuk,
+    summary: entry.data.ringkasan, label: `Bab ${noBab(entry.data.nombor)} · Dewasa`,
+    draft: entry.data.semakan.status === 'draf',
+  })),
+];
+
+// Common questions whose wording is absent from the title and summary.
+const keywords: Record<string, string> = {
+  '/topik/haid/': 'haid lewat terlepas senggugut kitaran',
+  '/topik/kehamilan/': 'haid lewat subur ovulasi pil perancang kondom',
+  '/topik/persetujuan/': 'bantuan kecemasan rogol keganasan 999 15999 oscc',
+  '/kisah/ibu/': 'sakit selepas bersalin pendarahan susu',
+  '/kisah/matang/': 'tanda menopaus panas haid',
+  '/suami/kisah/isteri-lebih-menginginkan-seks/': 'suami kurang berminat',
+  '/suami/kisah/suami-lebih-menginginkan-seks/': 'isteri kurang berminat',
+  '/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/': 'sakit',
+};
+---
+<SiteLayout title="Carian — KitaSihat" description="Cari topik, bab dan kisah dalam kedua-dua panduan KitaSihat." noindex>
+  <section class="search" aria-labelledby="heading">
+    <h1 id="heading">Cari dalam KitaSihat</h1>
+
+    <div role="search" hidden id="tools">
+      <label>Cari topik atau soalan
+        <input id="query" type="search" placeholder="Contoh: Kenapa haid saya lewat?" maxlength="160" autocomplete="off" spellcheck="false" aria-controls="readings" />
+      </label>
+      <label>Panduan
+        <select id="guide" aria-controls="readings">
+          <option value="">Semua panduan</option>
+          <option>SuamiSihat</option>
+          <option>IsteriSihat</option>
+          <option>Kisah Aisyah</option>
+        </select>
+      </label>
+      <button type="button" id="clear">Kosongkan</button>
+      <p>Carian diproses pada peranti ini. KitaSihat tidak menghantar atau menyimpan kata carian anda.</p>
+    </div>
+    <noscript><p>Gunakan fungsi cari dalam halaman pada pelayar anda untuk mencari tajuk dalam senarai ini.</p></noscript>
+    <p id="help">Perlukan sokongan segera? <a href="/bantuan/" tabindex="0">Dapatkan bantuan di Malaysia</a></p>
+    <h2><span id="count" role="status" aria-atomic="true">{readings.length} bacaan</span></h2>
+    <ol id="readings">
+      {readings.map(item => (
+        <li data-guide={item.guide} data-keywords={keywords[item.url]}>
+          <small>{[item.guide, item.label, item.draft && 'Draf'].filter(Boolean).join(' · ')}</small>
+          <a href={item.url} tabindex="0">{item.title}</a>
+          <p>{item.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</SiteLayout>
+
+<style>
+  .search { width: min(90%, 46rem); margin: auto; padding: calc(var(--header-h) + 2rem) 0 5rem; overflow-wrap: anywhere; }
+  h1, h2 { font-family: var(--editorial); line-height: 1.15; }
+  h1 { font-size: clamp(2.1rem, 6vw, 4rem); margin-bottom: .75rem; }
+  h2 { margin: 2rem 0 1rem; font-size: 1.45rem; }
+  a { color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+  #tools:not([hidden]) { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; margin-top: 1.5rem; }
+  label { display: grid; gap: .35rem; font-weight: 650; flex: 1 1 11rem; min-width: 0; }
+  label:first-child { flex-basis: 20rem; }
+  input, select, button { min-width: 0; width: 100%; border-radius: var(--radius-md); border: 1px solid var(--text-sec); background: var(--surface); color: var(--text); font: inherit; padding: .65rem; min-height: 48px; }
+  button { width: auto; background: var(--teal); color: var(--surface); cursor: pointer; font-weight: 650; }
+  #help { margin-top: 1rem; }
+  #help.suggested { padding: 1rem; background: var(--sage-mist); border-left: 4px solid var(--teal); }
+  #tools p, small { color: var(--text-sec); font-size: .9rem; }
+  ol { list-style: none; }
+  li { padding: 1.2rem 0; border-top: 1px solid var(--border); }
+  li a { display: block; font-size: 1.15rem; margin: .3rem 0; }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#query')!;
+  const guide = document.querySelector<HTMLSelectElement>('#guide')!;
+  const list = document.querySelector<HTMLOListElement>('#readings')!;
+  const count = document.querySelector('#count')!;
+  const aliases: Record<string, string> = {
+    period: 'haid', menstruasi: 'haid', datangbulan: 'haid', lambat: 'lewat',
+    mengandung: 'hamil', kehamilan: 'hamil',
+    melahirkan: 'bersalin', beranak: 'bersalin', menopause: 'menopaus',
+    libido: 'keinginan', nafsu: 'keinginan', berminat: 'keinginan',
+    onani: 'masturbasi', persetubuhan: 'seks', consent: 'persetujuan',
+    tolong: 'bantuan', pertolongan: 'bantuan', sokongan: 'bantuan', help: 'bantuan',
+  };
+  const words = (value: string) => (value.toLowerCase().replace(/\bdatang bulan\b/g, 'haid').match(/[a-z0-9]+/g) ?? [])
+    .map(word => Object.hasOwn(aliases, word) ? aliases[word] : word);
+  const help = document.querySelector('#help')!;
+  const ignore = new Set(['apa', 'apakah', 'kenapa', 'mengapa', 'bagaimana', 'adakah', 'saya', 'yang', 'dan', 'untuk', 'mendapatkan', 'tanda']);
+  const rows = Array.from(list.querySelectorAll('li'), row => {
+    const title = words(row.querySelector('a')!.textContent ?? '');
+    const label = words(row.querySelector('small')!.textContent ?? '');
+    const keywords = words(row.dataset.keywords ?? '');
+    const summary = words(row.querySelector('p')!.textContent ?? '');
+    const terms = [...title, ...label, ...keywords, ...summary];
+    return { row, title, keywords, terms, phrases: [title, label, keywords, summary].map(field => field.join(' ')) };
+  });
+
+  function update() {
+    const tokens = words(input.value);
+    const meaningful = tokens.filter(word => !ignore.has(word));
+    const query = [...new Set(meaningful.length ? meaningful : tokens)];
+    const phrase = query.join(' ');
+    const support = ['bantuan', 'kecemasan', '999', '15999', 'oscc'].includes(phrase);
+    help.classList.toggle('suggested', support);
+    const results = [];
+    for (const item of rows) {
+      const matchesGuide = !guide.value || item.row.dataset.guide === guide.value;
+      const matchesTerms = query.every(word => item.terms.some(term => term.startsWith(word)));
+      item.row.hidden = !matchesGuide || !matchesTerms || (support && !item.keywords.includes(phrase));
+      if (item.row.hidden) continue;
+      const exact = phrase && item.phrases.some(field => field.includes(phrase));
+      const titleHits = query.filter(word => item.title.some(term => term.startsWith(word))).length;
+      results.push({ row: item.row, score: (exact ? query.length + 1 : 0) + titleHits });
+    }
+    results.sort((a, b) => b.score - a.score);
+    list.append(...results.map(item => item.row));
+    count.textContent = support ? `Bantuan di Malaysia · ${results.length} bacaan berkaitan`
+      : results.length ? `${results.length} bacaan` : 'Tiada hasil. Cuba kata lain atau pilih Semua panduan.';
+  }
+  function reset() {
+    input.value = '';
+    guide.value = '';
+    update();
+  }
+  document.querySelector('#clear')!.addEventListener('click', () => { reset(); input.focus(); });
+  input.addEventListener('input', update);
+  guide.addEventListener('change', update);
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', reset);
+  document.querySelector<HTMLElement>('#tools')!.hidden = false;
+</script>

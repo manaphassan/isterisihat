@@ -27,6 +27,18 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
+test('Carian menyenaraikan 80 bacaan tanpa pautan pendua', () => {
+  const search = main('/carian/');
+  const links = [...search.matchAll(/href="(\/(?:suami\/kisah|kisah|(?:dewasa\/)?topik)\/[^/"#]+\/)"/g)].map(m => m[1]);
+  const expected = [...pages.keys()].filter(path => /^\/(?:suami\/kisah|kisah|(?:dewasa\/)?topik)\/[^/]+\/$/.test(path));
+  assert.equal(links.length, 80);
+  assert.deepEqual(links.sort(), expected.sort());
+  assert.equal(search.match(/18\+/g)?.length, 5);
+  assert.match(pages.get('/carian/'), /noindex/);
+  assert.doesNotMatch(search, /<form\b/);
+  for (const [path, html] of pages) assert.ok(html.includes('href="/carian/"'), path);
+});
+
 test('Kisah Aisyah: enam babak, urutan bacaan dan laluan bantuan', () => {
   const stages = ['anak', 'remaja', 'dewasa-muda', 'ibu', 'matang', 'opah'];
   const paths = stages.map(stage => `/kisah/${stage}/`);

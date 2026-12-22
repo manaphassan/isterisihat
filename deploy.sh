@@ -9,6 +9,8 @@ esac
 
 npm run build
 test -s dist/index.html && test -d dist/_astro || exit 1
+# A partial upload can expose draft titles through navigation and search.
+node check-release.mjs
 
 sync_site() {
   rsync -rci --timeout=60 -e 'ssh -p 2222 -o BatchMode=yes -o ConnectTimeout=10' \

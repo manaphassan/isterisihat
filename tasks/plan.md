@@ -13,6 +13,13 @@ Versi terdahulu IsteriSihat sudah diterbitkan di [SSNAS](https://isteri.suamisih
 
 Setiap peringkat: `npm run build`, ujian pautan, telefon, papan kekunci, gerakan minimum dan tanpa skrip. Jangan terbitkan draf; semak sumber, anatomi dan pandangan klinikal dengan penyemak sebenar. Kerja foto Aisyah dijeda.
 
+## Carian dan perlindungan penerbitan
+
+- `/carian/` menggunakan tajuk, ringkasan, label bab dan kata kunci pilihan. Senarai dijana semasa binaan dan ditapis dalam pelayar. Carian ini bukan carian teks penuh atau alat diagnosis. Tanpa JavaScript, gunakan fungsi cari pelayar. Tiada kata carian dihantar dalam URL atau disimpan oleh laman.
+- `npm run build` dan `npm run preview` kekal untuk semakan tempatan. Jalankan `node check-release.mjs` untuk menyemak `dist/` tanpa menghubungi pelayan. `npm run deploy` dan `npm run deploy -- --apply` menjalankan semakan yang sama sebelum `rsync`. Kedua-duanya berhenti jika ada HTML tanpa penanda `data-publication="reviewed"` atau halaman utama tiada. Jangan salin `dist/` secara manual.
+- Bab dan artikel memerlukan `semakan.status: disemak`, nama penyemak, tarikh dan sekurang-kurangnya satu rujukan, semuanya disahkan. Halaman lain, termasuk kisah, indeks dan hasil carian, tidak diluluskan secara lalai. Hanya tetapkan `reviewed` pada susun atur selepas kandungan dan semua pautan berkaitan diluluskan. Semakan ini tidak menggantikan kelulusan klinikal, undang-undang atau semakan fail pada pelayan lama.
+- Uji dengan `node --test tests/kitasihat.test.mjs tests/release.test.mjs` selepas binaan. Ujian pelayar dan langkah pemasangan Playwright terdapat dalam [senarai semak](todo.md).
+
 ## Semakan editorial IsteriSihat dan Kisah Aisyah
 
 Semakan editorial selesai untuk [SuamiSihat](audit-suami.md), [IsteriSihat](audit-isteri.md) dan [Kisah Aisyah serta keselarasan dua panduan](audit-aisyah.md). Langkah seterusnya ialah semakan manusia dalam langkah 4. Kekalkan jeda foto dan asingkan kelulusan penerbitan daripada semakan editorial.

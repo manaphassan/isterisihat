@@ -18,7 +18,9 @@
 - [x] [Semakan editorial 60 bab](audit-suami.md): bahasa, kesinambungan cerita, semakan sumber terpilih dan ujian pembaca. Semua bab masih draf.
 - [ ] Semak Bab 26–35 dan 59 bersama pakar perlindungan dan penasihat undang-undang Malaysia, khususnya Akta 792, pelaporan, OSCC dan bantuan kecemasan. Dapatkan pautan rasmi teks Akta 792 yang terkini untuk Bab 29.
 - [ ] Sahkan sumber setiap bab dan dapatkan semakan klinikal sebenar, termasuk ubat, kesuburan, kehamilan, gejala kecemasan dan saringan. Kekalkan label draf dan `noindex` sehingga diluluskan.
-- [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
+- [x] Carian tempatan `/carian/` merentas 60 bab, 14 artikel dan enam babak. Tapis mengikut panduan, papar pautan Bantuan dan sediakan senarai tanpa skrip. Uji tanpa penghantaran atau simpanan kata carian.
+- [x] Semak kelulusan semua halaman binaan sebelum kedua-dua mod `deploy.sh` mencapai `rsync`. Kekalkan pratonton draf tempatan.
+- [ ] Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
 
 ## 1. Asas dan Git
 - [x] 17 Dis 2026: `npm run build` menghasilkan 29 halaman. Laman diterbitkan di `/volume1/web/isterisihat` pada SSNAS.
