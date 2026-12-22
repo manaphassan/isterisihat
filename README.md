@@ -1,10 +1,37 @@
 # KitaSihat
 
-[Live site](https://isteri.suamisihat.myds.me/) · [Development plan](tasks/plan.md) · [Checklist](tasks/todo.md)
+KitaSihat ialah panduan kesihatan intim dalam bahasa Melayu untuk pembaca di Malaysia. Melalui kisah pasangan, ilustrasi dan penerangan ringkas, anda boleh belajar tentang perubahan tubuh dan mencari cara untuk membincangkan hal peribadi dengan pasangan.
 
-Satu projek Astro 7, dua panduan kesihatan intim dalam Bahasa Melayu Malaysia dan satu binaan statik. `/` ialah halaman pilihan KitaSihat. `/isteri/` mengekalkan prolog Aisyah serta laluan lama. `/suami/` bermula dengan Farid dan Nadia. `/bantuan/` boleh dicapai tanpa log masuk, borang atau JavaScript. Pengesahan umur dalam pelayar bukan kawalan akses.
+[Layari IsteriSihat](https://isteri.suamisihat.myds.me/) · [Dapatkan bantuan di Malaysia](https://isteri.suamisihat.myds.me/bantuan/)
 
-## SuamiSihat · draf tempatan
+## Apa yang ingin anda tahu?
+
+**IsteriSihat** mengikuti perjalanan Aisyah dari zaman kanak-kanak hingga usia lanjut. Anda boleh membaca kisahnya mengikut peringkat umur atau terus memilih topik seperti haid, kehamilan dan kesakitan ketika hubungan intim.
+
+**SuamiSihat** bermula dengan kisah Farid dan Nadia. Mengapa keinginan untuk bersama kadangkala berbeza antara pasangan? Bagaimana hendak memulakan perbualan tentangnya? Panduan ini turut menerangkan anatomi dan kesihatan seksual lelaki. Bab dan rajah SuamiSihat masih dalam bentuk draf dan belum disemak oleh doktor.
+
+## Menggunakan panduan ini
+
+Anda boleh membaca sendiri atau memilih satu topik untuk dibincangkan bersama pasangan. Jika ada perkara yang membimbangkan anda, catat soalan untuk dibawa semasa berjumpa doktor. Maklumat di KitaSihat bertujuan untuk pendidikan umum dan tidak menggantikan pemeriksaan atau nasihat perubatan.
+
+Jika anda berkongsi peranti, **Mod Diskret** menukar tajuk tab kepada “Nota” dan mengaburkan ilustrasi sensitif. Alamat halaman masih kelihatan. Butang **Keluar** membuka laman cuaca tanpa memadam sejarah pelayar.
+
+## Jika anda perlukan bantuan
+
+**Jika anda dalam bahaya atau cedera parah di Malaysia, hubungi 999** untuk mendapatkan bantuan polis atau ambulans.
+
+[Halaman Bantuan](https://isteri.suamisihat.myds.me/bantuan/) menyenaraikan talian sokongan emosi, perkhidmatan perlindungan dan tempat mendapatkan rawatan selepas serangan seksual. Anda boleh membacanya tanpa log masuk atau mengisi borang.
+
+## Untuk penyumbang
+
+<details>
+<summary>Panduan editorial, pembangunan dan penerbitan</summary>
+
+[Pelan pembangunan](tasks/plan.md) · [Senarai semak](tasks/todo.md)
+
+KitaSihat menggunakan Astro 7 untuk menjana satu laman statik bagi kedua-dua panduan. Halaman `/` menawarkan pilihan panduan. `/isteri/` mengekalkan prolog Aisyah dan laluan lama. `/suami/` bermula dengan Farid dan Nadia. Pastikan `/bantuan/` boleh dibaca tanpa JavaScript. Pengesahan umur dalam pelayar bukan kawalan akses.
+
+### Draf SuamiSihat
 
 - [Indeks editorial](spec/kandungan.md) ialah sumber nombor dan tajuk 12 bahagian × 5 bab. `/suami/topik/` hanya memautkan bab yang tersedia. 16 draf tersedia: Bahagian I (Bab 01–05, Aiman dan Hani), Bahagian II (Bab 06–10, Farid dan Nadia serta Hakim dan Mira), Bahagian III (Bab 11–15, Amir dan Sara) dan Bab 17 (Farid dan Nadia).
 - Tambah satu fail MDX berasingan dalam `src/content/kisah/` dengan nama kebab-case yang kekal. Ikut struktur Bab 01 termasuk `semakan`, `rujukan` dan `Cite`. `src/lib/suami.ts` menyemak padanan indeks dan menyusun navigasi mengikut nombor.
@@ -12,9 +39,9 @@ Satu projek Astro 7, dua panduan kesihatan intim dalam Bahasa Melayu Malaysia da
 - `noindex` tidak menyekat akses. Jangan terbitkan draf atau atlas sehingga semakan klinikal, anatomi, sumber dan sebarang dakwaan undang-undang selesai. Pengesahan sumber bukan kelulusan doktor. Tiada penjanaan foto atau penerbitan automatik.
 - [Peta modul](spec/capability-map.md) · [Panduan](spec/SPEC-guide.md) · [Bantuan](spec/SPEC-support.md)
 
-## Local development
+### Pembangunan tempatan
 
-Use Node.js `>=22.23.4` and npm. From the repository root:
+Gunakan Node.js `>=22.23.4` dan npm. Jalankan arahan berikut dari direktori utama projek:
 
 ```sh
 npm ci
@@ -24,34 +51,38 @@ node --test tests/kitasihat.test.mjs  # check the built routes
 npm run preview  # serve the last build locally
 ```
 
-## Where to edit
+### Lokasi fail
 
-| Routes | Source |
+| Laluan | Fail sumber |
 | --- | --- |
 | `/`, `/anatomi/`, `/bantuan/`, `/privasi/`, `/terma/` | `src/pages/`, `src/components/anatomy/`, `src/data/bantuan.ts` |
 | `/topik/`, `/topik/<slug>/`, `/dewasa/topik/<slug>/` | `src/content/topik/*.mdx`, `src/pages/topik/`, `src/pages/dewasa/topik/`, `src/lib/topik.ts` |
 | `/kisah/`, `/kisah/<babak>/` | `src/pages/kisah/`, `src/content/*.mdx`, `src/components/story/`, `src/assets/photography/` |
 | `/teknik/`, `/posisi/` | `src/pages/teknik/`, `src/pages/posisi/`, `src/data/` |
 
-Shared layouts live in `src/layouts/`, navigation in `src/components/site/` and design tokens in `src/styles/tokens.css`. Keep MDX citation IDs in sync with `src/data/rujukan.json`. Source checks do not replace clinical review. Keep draft labels until a reviewer and date are confirmed.
+Susun atur bersama berada di `src/layouts/`, komponen navigasi di `src/components/site/` dan tetapan reka bentuk di `src/styles/tokens.css`. Pastikan ID petikan dalam MDX sepadan dengan `src/data/rujukan.json`. Kekalkan label draf sehingga nama penyemak klinikal dan tarikh semakan disahkan.
 
-## Deploy to SSNAS
+### Penerbitan ke SSNAS
 
-Requires a POSIX shell, rsync and non-interactive SSH access to SSNAS on port 2222 with a verified host key. Web Station serves `/volume1/web/isterisihat/` at the hostname root, not a subpath. Never upload the repository or credentials.
+Gunakan shell POSIX, rsync dan akses SSH tanpa interaksi ke SSNAS melalui port 2222. Sahkan kunci hos terlebih dahulu. Web Station memaparkan kandungan `/volume1/web/isterisihat/` terus pada alamat utama laman. Jangan muat naik repositori atau maklumat log masuk.
 
 ```sh
 npm run deploy            # build and preview the rsync changes; no upload
 npm run deploy -- --apply # rebuild and publish the full site after approval
 ```
 
-Review the file list and back up the current release before applying. Both commands build the current working tree, including uncommitted edits. Stop if unexpected pages appear. `deploy.sh` sends assets before HTML and never deletes remote files. Removed routes therefore require separate cleanup. This is not an atomic release or automatic backup.
+Semak senarai fail dan buat salinan sandaran versi semasa sebelum menerbitkan laman. Kedua-dua arahan menggunakan semua perubahan tempatan, termasuk yang belum direkodkan dalam Git. Hentikan proses jika terdapat halaman yang tidak dijangka.
 
-After publishing, verify the affected HTTPS pages and their assets against `dist/`. If a release fails, restore the previous assets first and then the previous HTML from the backup. Check for newly introduced routes separately.
+`deploy.sh` menghantar aset sebelum HTML. Proses ini berlaku secara berperingkat, tanpa sandaran automatik. Skrip tidak memadam fail pada pelayan. Bersihkan laluan lama secara berasingan.
 
-## Earlier animation backlog
+Selepas penerbitan, bandingkan halaman HTTPS dan aset yang terjejas dengan `dist/`. Jika penerbitan gagal, pulihkan aset dahulu, kemudian HTML daripada salinan sandaran. Semak laluan baharu secara berasingan.
 
-These are historical proposals, not verified counts of features still needed. Check the active components before scheduling work.
+### Cadangan animasi terdahulu
 
-- 36 technique demos and 36 mood loops
-- 24 position illustrations and 24 detail views
-- 11 category introductions and 3 scroll-driven sequences
+Angka ini merujuk kepada cadangan lama. Semak komponen yang masih digunakan sebelum menjadualkan kerja.
+
+- 36 demonstrasi teknik dan 36 animasi suasana berulang
+- 24 ilustrasi posisi dan 24 paparan terperinci
+- 11 pengenalan kategori dan 3 urutan animasi mengikut tatalan
+
+</details>
