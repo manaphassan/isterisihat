@@ -14,7 +14,9 @@
 - [x] Fasa 2e: Bahagian IV lengkap sebagai draf. Bab 16 dan 18–20 tentang kepuasan, keselesaan dan keintiman. Bab 17 dan pautan prolog dikekalkan. 20/60 draf tersedia, belum disemak doktor.
 - [x] Fasa 2f: Bahagian V (Bab 21–25) lengkap sebagai draf. 25/60 draf tersedia. Semakan klinikal masih diperlukan.
 - [ ] Sahkan panduan PEP, PrEP, ujian STI dan laluan rawatan kecemasan dengan sumber KKM sebelum penerbitan Bahagian V.
-- [ ] Bahagian VI (Bab 26–30), kemudian baki 30 bab mengikut [indeks](../spec/kandungan.md). Dahulukan keselamatan, amaran dan pilihan melangkau kisah. Jangan pautkan tajuk kosong.
+- [x] Fasa 2g: Bahagian VI–XII (Bab 26–60) lengkap sebagai draf mengikut [indeks](../spec/kandungan.md). Semua 60 bab tersedia untuk semakan, bukan untuk penerbitan.
+- [ ] Semak Bab 26–35 dan 59 bersama pakar perlindungan dan penasihat undang-undang Malaysia, khususnya Akta 792, pelaporan, OSCC dan bantuan kecemasan. Dapatkan pautan rasmi teks Akta 792 yang terkini untuk Bab 29.
+- [ ] Sahkan sumber setiap bab dan dapatkan semakan klinikal sebenar, termasuk ubat, kesuburan, kehamilan, gejala kecemasan dan saringan. Kekalkan label draf dan `noindex` sehingga diluluskan.
 - [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
 
 ## 1. Asas dan Git

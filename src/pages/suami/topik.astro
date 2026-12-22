@@ -8,7 +8,7 @@ const tersedia = new Map(entries.map(entry => [entry.data.nombor, entry]));
   <section class="index">
     <a href="/suami/">← Prolog Farid dan Nadia</a>
     <h1>Cari mengikut topik</h1>
-    <p>{entries.length} daripada 60 bab tersedia sebagai draf untuk pembaca dewasa. Tajuk tanpa pautan masih dalam penulisan.</p>
+    <p>{entries.length} daripada 60 bab tersedia sebagai draf untuk pembaca dewasa. Semua bab masih menunggu semakan doktor.</p>
     <nav aria-label="Bab tersedia">
       {entries.map(e => <a href={babUrl(e)}>Bab {noBab(e.data.nombor)} · {e.data.tajuk}</a>)}
     </nav>

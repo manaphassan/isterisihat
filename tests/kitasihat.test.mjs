@@ -27,7 +27,7 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
-test('Bahagian I–V: draf lengkap, rujukan dan navigasi dua hala', () => {
+test('Bahagian I–XII: 60 draf lengkap, rujukan dan navigasi dua hala', () => {
   const index = main('/suami/topik/');
   const chapters = ['kenali-zakar-sendiri', 'buah-zakar-sebelah-lebih-rendah', 'saiz-zakar',
     'ereksi-waktu-pagi', 'apa-berlaku-ketika-ejakulasi', 'seks-keperluan-lelaki',
@@ -41,26 +41,50 @@ test('Bahagian I–V: draf lengkap, rujukan dan navigasi dua hala', () => {
     'seks-oral-dan-risiko-jangkitan', 'seks-anal-anatomi-dan-risiko-kecederaan',
     'alat-bantuan-seksual-dewasa', 'fantasi-fetish-dan-batas-persetujuan',
     'hubungan-sesama-lelaki-dan-kesihatan-seksual',
+    'apa-beza-hubungan-seks-dengan-rogol', 'perkahwinan-bukan-persetujuan-sepanjang-hayat',
+    'apabila-pasangan-diam-takut-atau-mengalah', 'bawah-umur-grooming-dan-eksploitasi-seksual',
+    'apabila-aku-sedar-aku-pernah-melanggar-batas-pasangan',
+    'ya-lelaki-juga-boleh-menjadi-mangsa-rogol', 'apabila-pelakunya-seorang-wanita',
+    'kalau-tubuh-aku-memberikan-reaksi-adakah-aku-bersetuju',
+    'trauma-zaman-kanak-kanak-yang-dibawa-hingga-dewasa', 'bagaimana-hendak-mendapatkan-semula-rasa-selamat',
+    'mati-pucuk-bukan-bermakna-mati-kejantanan', 'ejakulasi-pramatang', 'sukar-mencapai-orgasme',
+    'zakar-bengkok-sakit-dan-perubahan-bentuk', 'ubat-kuat-jamu-minyak-dan-janji-palsu',
+    'air-mani-air-mazi-dan-sperma', 'banyak-air-mani-bermakna-lebih-subur',
+    'kenapa-kami-masih-belum-mempunyai-anak', 'kondom-perancangan-keluarga-dan-vasektomi',
+    'menjadi-ayah-bermula-sebelum-anak-dilahirkan', 'cara-menjaga-kebersihan-zakar-dan-buah-zakar',
+    'berkhatan-atau-tidak', 'gatal-bau-ruam-luka-dan-benjolan', 'hiv-dan-penyakit-jangkitan-seksual',
+    'kanser-testis-zakar-dan-prostat', 'lelaki-bujang-dan-pengurusan-keinginan-seksual',
+    'malam-pertama-yang-tidak-menjadi-seperti-dijangka', 'hubungan-intim-semasa-kehamilan-dan-selepas-bersalin',
+    'pasangan-wanita-lebih-berusia-menopaus-dan-perubahan-tubuh', 'seks-selepas-usia-50-60-dan-70-tahun',
+    'apa-sebenarnya-maksud-menjadi-seorang-lelaki', 'malu-dengan-tubuh-sendiri',
+    'cemburu-curang-dan-mencari-pengesahan-melalui-seks',
+    'bagaimana-seorang-ayah-bercakap-tentang-pendidikan-seksual-dengan-anak',
+    'aku-bukan-sekadar-zakar-prestasi-atau-kemampuan-mendapatkan-anak',
   ].map(slug => `/suami/kisah/${slug}/`);
+  const listed = [...index.matchAll(/<li\b[^>]*>\s*<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(chapters.length, 60);
+  assert.deepEqual(listed, chapters);
   for (const [i, path] of chapters.entries()) {
-    assert.ok(pages.has(path) && index.includes(path), path);
+    assert.ok(pages.has(path), path);
     const article = main(path);
     assert.equal(article.match(/<h1\b[^>]*><small\b[^>]*>Bab (\d+)<\/small>/)?.[1], String(i + 1).padStart(2, '0'), path);
     assert.match(article, /Draf · belum disemak doktor/);
     assert.match(pages.get(path), /noindex/);
     assert.ok(article.match(/<h2\b/g)?.length >= 10, path);
-    if ([22, 23, 25].includes(i + 1)) {
+    const chapter = i + 1;
+    if ((chapter >= 26 && chapter <= 35) || [22, 23, 25, 49, 57, 58, 59, 60].includes(chapter) || article.includes('Langkau kisah')) {
       const skip = article.match(/href="#([^"]+)"[^>]*>Langkau kisah<\/a>/)?.[1];
       const headings = [...article.matchAll(/<h2\b[^>]*\bid="([^"]+)"/g)];
       assert.ok(skip && skip === headings[1]?.[1], path);
+      assert.match(article.split('</header>')[0], /href="\/bantuan\/"/, path);
     }
     const citations = [...article.matchAll(/href="#(ruj-[^"]+)"/g)].map(m => m[1]);
     const references = [...article.matchAll(/\sid="(ruj-[^"]+)"/g)].map(m => m[1]);
     assert.ok(citations.length > 0, path);
     assert.deepEqual(new Set(citations), new Set(references), path);
     const nav = article.match(/<nav\b[^>]*aria-label="Bab yang tersedia"[\s\S]*?<\/nav>/)[0];
-    if (i > 0) assert.ok(nav.includes(chapters[i-1]), path);
-    if (i < chapters.length-1) assert.ok(nav.includes(chapters[i+1]), path);
+    const neighbours = [...nav.matchAll(/href="(\/suami\/kisah\/[^"/]+\/)"/g)].map(m => m[1]);
+    assert.deepEqual(neighbours, [chapters[i - 1], chapters[i + 1]].filter(Boolean), path);
   }
 });
 
