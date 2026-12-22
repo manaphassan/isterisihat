@@ -27,6 +27,27 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
+test('IsteriSihat: 14 artikel, petikan dan pengesahan umur', () => {
+  const adult = new Set(['mainan', 'masturbasi', 'orgasme', 'posisi', 'seks-oral']);
+  const topics = readdirSync('src/content/topik').filter(file => file.endsWith('.mdx'));
+  assert.equal(topics.length, 14);
+  for (const file of topics) {
+    const slug = file.slice(0, -4);
+    const gated = adult.has(slug);
+    const path = `${gated ? '/dewasa' : ''}/topik/${slug}/`;
+    assert.ok(pages.has(path) && main('/topik/').includes(path), path);
+    const article = main(path);
+    assert.match(article, /Draf · belum disemak doktor/, path);
+    assert.equal(article.includes('data-age-gate'), gated, path);
+    if (gated) assert.match(pages.get(path), /noindex/, path);
+    const refs = [...article.matchAll(/<li\b[^>]*\bid="ruj-([^"]+)"/g)].map(m => m[1]);
+    const citations = [...article.matchAll(/href="#ruj-([^"]+)"[^>]*aria-label="Rujukan (\d+)"/g)];
+    assert.ok(citations.length > 0, path);
+    assert.deepEqual(new Set(citations.map(m => m[1])), new Set(refs), path);
+    for (const [, id, number] of citations) assert.equal(refs[Number(number) - 1], id, path);
+  }
+});
+
 test('Bahagian I–XII: 60 draf lengkap, rujukan dan navigasi dua hala', () => {
   const index = main('/suami/topik/');
   const chapters = ['kenali-zakar-sendiri', 'buah-zakar-sebelah-lebih-rendah', 'saiz-zakar',

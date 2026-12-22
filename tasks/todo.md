@@ -48,25 +48,26 @@ NODE_PATH=.shots/qa-tools/node_modules node --test tests/navigation.cjs
 ## 3. Kandungan dan semakan klinikal
 - [x] 17 Dis 2026: nombor sepadan dengan sumber [999](https://www.malaysia.gov.my/en/topics/mers-999-emergency-line), [Talian Kasih](https://www.malaysia.gov.my/en/personas/women/housewife/talian-kasih-15999), [WAO dan TINA](https://wao.org.my/getting-help-for-domestic-violence/) dan [Befrienders KL](https://www.befrienders.org.my/centre-in-malaysia). Tiada panggilan dibuat.
 - [ ] Bezakan WAO (9 pagi–5 petang) dan TINA (SMS/WhatsApp 24 jam, bukan panggilan yang disahkan). Sahkan waktu 999 sebelum menukar `TALIAN_DISAHKAN`.
-- [ ] `orgasme.mdx`: [kajian asal](https://pubmed.ncbi.nlm.nih.gov/19707929/) melaporkan 50% daripada semua peserta wanita; 67% hanya bagi subkumpulan yang pernah melakukan hubungan seks faraj.
-- [ ] `kehamilan.mdx`: cari sumber tepat bagi kadar kegagalan 20% kaedah tarik keluar. [CDC semasa](https://www.cdc.gov/contraception/about/) tidak menyenaraikannya; [jadual lama](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6304a5.htm) menyatakan 22%.
-- [ ] Perincikan batas sampel [17 wanita](https://pubmed.ncbi.nlm.nih.gov/38739475/), dakwaan kepuasan [kedua-dua pasangan](https://pubmed.ncbi.nlm.nih.gov/28213723/), [tiga haid berturut-turut](https://www.nhs.uk/conditions/periods/) dan [hampir 3/4](https://www.acog.org/womens-health/faqs/when-sex-is-painful).
+- [x] `orgasme.mdx`: [kajian asal](https://pubmed.ncbi.nlm.nih.gov/19707929/) melaporkan 50% daripada semua peserta wanita; 67% hanya bagi subkumpulan yang pernah melakukan hubungan seks faraj.
+- [x] `kehamilan.mdx`: gugurkan kadar 20% kaedah tarik keluar yang tidak disokong sumber jadual. [CDC semasa](https://www.cdc.gov/contraception/about/) tidak menyenaraikannya; [jadual lama](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6304a5.htm) menyatakan 22%.
+- [x] Perincikan batas sampel [17 wanita](https://pubmed.ncbi.nlm.nih.gov/38739475/), dakwaan kepuasan [kedua-dua pasangan](https://pubmed.ncbi.nlm.nih.gov/28213723/), [tiga haid berturut-turut](https://www.nhs.uk/conditions/periods/) dan [hampir 3/4](https://www.acog.org/womens-health/faqs/when-sex-is-painful).
 - [x] Betulkan inisial [Fu TJ](https://pubmed.ncbi.nlm.nih.gov/28678639/) dan tambah DOI pada rekod `herbenick2018`.
 - [ ] Semak sumber tempatan OSCC dan [PEP](https://www.cdc.gov/hiv/prevention/pep.html), sahkan teks undang-undang, rekod penguatkuasaan dan fatwa asal.
 - [ ] Sahkan nombor dan waktu operasi dalam `src/data/bantuan.ts` dengan sumber rasmi. Catat sumber dan tarikh semakan.
-- [ ] Semak 14 artikel `src/content/topik/` satu demi satu: padankan tuntutan dengan `src/data/rujukan.json`, uji pautan dan seragamkan istilah BM.
+- [x] [Semakan editorial 14 artikel IsteriSihat](audit-isteri.md): semak dakwaan terpilih, petikan, pautan dan istilah BM. Semua artikel kekal draf.
+- [ ] Semak sumber asal yang tidak dapat disahkan melalui ujian URL automatik dan rekod keputusan bagi setiap dakwaan.
 - [ ] Dapatkan semakan doktor bagi setiap artikel. Pastikan `ReviewBadge.astro` memaparkan status, nama dan tarikh yang tepat; kekalkan label draf sementara menunggu.
 
 ### Urutan semakan IsteriSihat
 
-- [ ] A. Semak `orgasme` dan `kehamilan` dahulu. Rekod sumber, batas sampel, tempoh dan sebab setiap pembetulan. Semak hasil dua artikel ini sebelum meneruskan.
-- [ ] B. Perlindungan: `persetujuan`, `sunat-perempuan`, `dara`. Semak laluan bantuan di Malaysia dan asingkan kenyataan perubatan, undang-undang serta agama.
-- [ ] C. Gejala: `sakit-semasa-seks`, `haid`, `keputihan`. Bezakan bila perlu ke klinik dan bila perlu rawatan segera.
-- [ ] D. Pencegahan: `seks-oral`, `mainan`, `posisi`. Padankan nasihat dengan Bab 19 dan 21–23 SuamiSihat.
-- [ ] E. Pendidikan asas: `apa-itu-seks`, `seks-dan-wanita`, `masturbasi`. Semak istilah, nada dan pengulangan.
-- [ ] Selepas setiap kumpulan A–E: `npm run build` dan `node --test tests/kitasihat.test.mjs` lulus. Semak pautan petikan, label semakan, Bantuan dan paparan telefon pada artikel yang berubah.
+- [x] A. Semak `orgasme` dan `kehamilan` dahulu. Rekod sumber, batas sampel, tempoh dan sebab setiap pembetulan. Semak hasil dua artikel ini sebelum meneruskan.
+- [x] B. Perlindungan: `persetujuan`, `sunat-perempuan`, `dara`. Semak laluan bantuan di Malaysia dan asingkan kenyataan perubatan, undang-undang serta agama.
+- [x] C. Gejala: `sakit-semasa-seks`, `haid`, `keputihan`. Bezakan bila perlu ke klinik dan bila perlu rawatan segera.
+- [x] D. Pencegahan: `seks-oral`, `mainan`, `posisi`. Padankan nasihat dengan Bab 19 dan 21–23 SuamiSihat.
+- [x] E. Pendidikan asas: `apa-itu-seks`, `seks-dan-wanita`, `masturbasi`. Semak istilah, nada dan pengulangan.
+- [x] `npm run build` dan `node --test tests/kitasihat.test.mjs` lulus selepas A dan selepas gabungan A–E. Semakan 14 artikel meliputi petikan, label draf, Bantuan, paparan telefon dan papan kekunci dalam tiga pelayar dengan dan tanpa JavaScript.
 - [ ] Selepas A–E: semak teks `anak`, `remaja`, `dewasa-muda`, kemudian `ibu`, `matang`, `opah`. Semak pautan dan kesinambungan setiap kumpulan tiga babak tanpa menjana foto.
-- [ ] Semak halaman terjejas dalam tiga pelayar, tanpa skrip, dengan papan kekunci, pembaca skrin dan zum 200%. Serahkan senarai isu klinikal dan undang-undang yang belum selesai kepada penyemak.
+- [ ] Uji artikel dengan pembaca skrin dan zum sebenar 200%. Serahkan senarai isu klinikal dan undang-undang yang belum selesai kepada penyemak.
 
 ## 4. Kisah Aisyah (dijeda) · 12/48 disimpan, 8/48 diluluskan dan dipasang secara tempatan
 
