@@ -55,8 +55,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 0.92rem;
-  display: block;
-  overflow-x: auto;
+  overflow-wrap: anywhere;
 }
 .prose th, .prose td {
   text-align: left;
@@ -69,6 +68,8 @@
   font-weight: var(--font-weight-semibold);
   color: var(--plum);
   background: var(--orchid-light);
-  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .prose th, .prose td { padding-inline: 0.35rem; }
 }
 .prose td { color: var(--text-sec); }

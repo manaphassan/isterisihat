@@ -33,6 +33,7 @@
   /* --------------------------------------------------------
      Derived / Semantic Colours
      -------------------------------------------------------- */
+  --orchid-on-dark:  #F2B6DA;
   --orchid-light:    #F9EEF5;   /* card bg, badge bg          */
   --orchid-glow:     rgba(208, 101, 165, 0.3); /* SVG glows   */
   --plum-light:      #6B1A3A;   /* subtle dark section bg      */
@@ -42,12 +43,12 @@
 
   --text:            #1C1C1C;
   --text-sec:        #4A3F47;
-  --text-muted:      #8E7E88;
+  --text-muted:      #75636E;
 
   /* Semantic signals (guide) */
-  --sage:            #3F7D6B;   /* Fakta / sains          */
+  --sage:            #366F60;   /* Fakta / sains          */
   --sage-light:      #E8F2EE;
-  --amber:           #B5651D;   /* Jumpa doktor / amaran  */
+  --amber:           #995316;   /* Jumpa doktor / amaran  */
   --amber-light:     #FBF0E4;
   --danger:          #A3302A;   /* Mitos                  */
   --danger-light:    #FBEAE8;

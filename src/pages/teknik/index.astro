@@ -52,6 +52,7 @@ const TABS = [
               role="tab"
               class:list={['tk-tab', { active: t.id === 'asas' }]}
               data-tab={t.id}
+              tabindex={t.id === 'asas' ? 0 : -1}
               aria-selected={t.id === 'asas' ? 'true' : 'false'}
               aria-controls={`panel-${t.id}`}
               id={`tab-${t.id}`}
@@ -186,6 +187,10 @@ const TABS = [
     z-index: 2;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .tk-ink, .tk-tab { transition: none; }
+  }
+
   /* Panels */
   .tk-panel { display: none; }
   .tk-panel-active { display: block; }
@@ -234,12 +239,26 @@ const TABS = [
   const firstActive = document.querySelector<HTMLButtonElement>('.tk-tab.active');
   if (firstActive) moveInk(firstActive);
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('keydown', event => {
+      let next = index;
+      switch (event.key) {
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabs[next].focus();
+      if (next !== index) tabs[next].click();
+    });
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab!;
 
       // Update tab states
       tabs.forEach((t) => {
+        t.tabIndex = t === tab ? 0 : -1;
         t.classList.toggle('active', t === tab);
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
@@ -277,12 +296,10 @@ const TABS = [
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const bar = e.target.querySelector<HTMLElement>('.tc-bar-fill');
-      if (bar) {
+      if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const target = bar.style.width;
         bar.style.width = '0';
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          animate(bar, { width: target, duration: 900, ease: 'out(3)', delay: 150 });
-        }
+        animate(bar, { width: target, duration: 900, ease: 'out(3)', delay: 150 });
       }
       io.unobserve(e.target);
     });

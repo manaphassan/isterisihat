@@ -6,7 +6,7 @@
 - [x] Fasa 1: dua pilihan, ilustrasi asal, menu tanpa skrip, Mod Diskret, Keluar dan Bantuan. 31 halaman dibina.
 - [x] Fasa 2a: prolog, indeks 12 bahagian / 60 tajuk, draf lengkap 01 dan 17 dengan rujukan, atlas draf 15 struktur. 35 halaman dibina.
 - [x] Uji Chromium dan Firefox 320–1440px, fokus dialog, pautan dalaman dan axe pada halaman utama, bantuan, indeks, dua bab dan atlas.
-- [ ] Semak dengan pembaca skrin, zum 200% sebenar dan WebKit; semak OSCC dengan KKM, undang-undang dan rujukan klinikal sebelum terbit.
+- [ ] Semak dengan pembaca skrin dan zum 200% sebenar; semak OSCC dengan KKM, undang-undang dan rujukan klinikal sebelum terbit.
 - [ ] Semakan anatomi oleh penyemak klinikal sebenar. Kekalkan semua bahan baharu sebagai draf.
 - [x] Fasa 2b: Bab 02–05 ditulis sebagai draf. Bahagian I lengkap, 6/60 bab tersedia termasuk Bab 17. Binaan 39 halaman dan 4 ujian regresi lulus.
 - [x] Fasa 2c: Bab 06–10 lengkap sebagai draf, 11/60 bab tersedia. Binaan 44 halaman dan 4 ujian regresi lulus. Bab baharu diuji pada 320–1440px dalam Chromium dan Firefox dengan dan tanpa JavaScript; semakan axe dalam Chromium lulus. Semakan doktor masih diperlukan.
@@ -24,12 +24,21 @@
 ## 2. Antara muka
 - [x] Audit Chromium tempatan (17 Dis 2026): 29 halaman × 9 lebar skrin, 260/261 tanpa limpahan. 145 destinasi dalaman dan 326 fail imej tempatan lulus. Fon luaran tidak dimuatkan.
 - [x] Betulkan `/dewasa/topik/posisi/`: pada 375px, lebar dokumen 547px. Uji sebelum dan selepas pengesahan umur.
-- [ ] Kekalkan fokus dalam dialog umur: dua tekanan Tab dari butang pengesahan kini mencapai kandungan belakang. Uji Tab dan Shift+Tab.
+- [x] Tab dan Shift+Tab kekal dalam dialog umur. Pautan di belakang dialog tidak menerima fokus sebelum pengesahan.
 - [x] Menu mudah alih: selepas Enter, Tab mesti mencapai pautan menu; Escape mesti menutup menu dan mengembalikan fokus.
-- [ ] Semak dasar umur `/posisi/` berbanding `/dewasa/topik/posisi/`. Uji navigasi anak panah pada tab Teknik.
+- [x] `/posisi/` dan `/dewasa/topik/posisi/` menggunakan dialog umur yang sama. Tab Teknik menyokong anak panah kiri dan kanan, Home dan End.
 - [x] Teknik: kedua-dua kepala dan tangan berada dalam bingkai pada 861, 1024 dan 1440px. Ilustrasi tersembunyi pada 375 dan 860px. HTML dan CSS langsung sepadan dengan binaan.
-- [ ] Uji menu, tab Teknik, Mod Diskret, Keluar dan pautan bantuan pada 375 dan 1440px. Pastikan semua kawalan boleh dicapai tanpa limpahan mendatar.
-- [ ] Uji sesi baharu, kembali ke topik umum dan pengesahan umur. Pastikan kandungan terlindung tidak boleh difokus sebelum pengesahan.
+- [x] Uji menu, tab Teknik, Mod Diskret, Keluar dan Bantuan pada telefon dan desktop. Semak juga akses ke Bantuan tanpa JavaScript.
+- [x] Uji sesi baharu, kembali ke topik umum, pengesahan umur dan pengosongan pengesahan selepas Keluar.
+- [x] 22 Dis 2026: 49 halaman diuji dalam Chromium, Firefox dan WebKit pada 320, 375, 860, 861 dan 1440px tanpa limpahan halaman selepas paparan stabil. Fon luaran disekat. Tiada pelanggaran automatik dikesan oleh axe-core 4.12.1 dalam Chromium pada 375 dan 1440px (WCAG A/AA hingga 2.2). Semakan manual masih diperlukan.
+
+Untuk mengulang ujian navigasi selepas `npm run build` (Git Bash, dari direktori projek):
+
+```sh
+npm install --prefix .shots/qa-tools --no-save playwright@1.65.2
+node .shots/qa-tools/node_modules/playwright/cli.js install chromium firefox webkit
+NODE_PATH=.shots/qa-tools/node_modules node --test tests/navigation.cjs
+```
 
 ## 3. Kandungan dan semakan klinikal
 - [x] 17 Dis 2026: nombor sepadan dengan sumber [999](https://www.malaysia.gov.my/en/topics/mers-999-emergency-line), [Talian Kasih](https://www.malaysia.gov.my/en/personas/women/housewife/talian-kasih-15999), [WAO dan TINA](https://wao.org.my/getting-help-for-domestic-violence/) dan [Befrienders KL](https://www.befrienders.org.my/centre-in-malaysia). Tiada panggilan dibuat.

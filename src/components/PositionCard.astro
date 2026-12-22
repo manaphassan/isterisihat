@@ -28,7 +28,7 @@ const dots = Array.from({ length: 5 }, (_, i) => i < difficulty);
 ---
 
 <div class="pos-card anim-on-scroll" data-position={id}>
-  <div class="pos-visual">
+  <div class="pos-visual" data-sensitif tabindex="0" role="group" aria-label={nameMy}>
     <div class="pos-dots">
       {dots.map(active => <span class:list={['dot', { active }]} />)}
     </div>

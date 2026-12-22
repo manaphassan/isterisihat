@@ -154,7 +154,7 @@ const { semasa } = Astro.props;
 
   /* Active stage */
   .rail-node.aktif .rail-dot {
-    background: var(--orchid);
+    background: var(--orchid-text);
     border-color: var(--orchid);
     transform: scale(1.15);
   }
@@ -189,6 +189,7 @@ const { semasa } = Astro.props;
     }
     .rail-label { display: none; }
     .rail-dot { width: 2rem; height: 2rem; }
+    .rail-node.lepas .rail-no { color: var(--orchid-on-dark); }
     body { padding-bottom: 3.5rem; }
   }
 

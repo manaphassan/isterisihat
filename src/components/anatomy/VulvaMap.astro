@@ -21,7 +21,7 @@ const PARTS = [
 <figure class="vmap" id={uid} data-sensitif tabindex="0" aria-label="Rajah anatomi vulva interaktif">
   <div class="vmap-stage">
     <!-- SVG diagram -->
-    <svg class="vmap-svg" viewBox="0 0 320 400" fill="none" role="img"
+    <svg class="vmap-svg" viewBox="0 0 320 400" fill="none" role="group"
          aria-label="Rajah skematik vulva. Klik atau ketik bahagian untuk maklumat lanjut.">
 
       <!-- Mons pubis -->
@@ -148,9 +148,9 @@ const PARTS = [
 
   /* Info panel */
   .vmap-panel { display: flex; flex-direction: column; justify-content: center; }
-  .vmap-hint { font-size: 0.85rem; color: rgba(252,250,246,0.4); font-style: italic; }
+  .vmap-hint { font-size: 0.85rem; color: var(--orchid-light); font-style: italic; }
   .vmap-info { animation: vmFadeIn 0.3s ease; }
-  .vmap-info h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--orchid); margin-bottom: 0.6rem; }
+  .vmap-info h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--orchid-on-dark); margin-bottom: 0.6rem; }
   .vmap-info p { font-size: 0.92rem; color: rgba(252,250,246,0.85); line-height: 1.65; }
   @keyframes vmFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
@@ -176,9 +176,9 @@ const PARTS = [
     transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
   .vmap-chip:hover { border-color: var(--orchid); color: var(--orchid); }
-  .vmap-chip.active { background: var(--orchid); border-color: var(--orchid); color: #fff; }
+  .vmap-chip.active { background: var(--orchid-text); border-color: var(--orchid); color: #fff; }
 
-  figcaption { font-size: 0.75rem; color: rgba(252,250,246,0.4); margin-top: 1rem; }
+  figcaption { font-size: 0.75rem; color: var(--orchid-light); margin-top: 1rem; }
 
   @media (max-width: 640px) {
     .vmap-stage { grid-template-columns: 1fr; }

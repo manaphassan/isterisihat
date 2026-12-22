@@ -18,9 +18,9 @@ const circumference = 2 * Math.PI * circleR;
 const dashVisible = (stat / 100) * circumference;
 ---
 
-<div class="technique-card anim-on-scroll" data-technique={id} tabindex="0">
+<div class="technique-card anim-on-scroll" data-technique={id}>
   <!-- Animation canvas: 200×160 area for future Lottie/SVG animation -->
-  <div class="tc-canvas">
+  <div class="tc-canvas" data-sensitif tabindex="0" role="group" aria-label={nameMy}>
     {iconSvg ? (
       <div class="tc-canvas-icon" set:html={iconSvg} />
     ) : (
@@ -161,7 +161,7 @@ const dashVisible = (stat / 100) * circumference;
 
   .tc-stat-number {
     font-weight: var(--font-weight-bold);
-    color: var(--orchid);
+    color: var(--orchid-text);
     font-size: 1rem;
   }
 

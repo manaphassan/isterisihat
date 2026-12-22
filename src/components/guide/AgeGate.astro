@@ -79,6 +79,15 @@
   if (confirmed) reveal();
   else gate.showModal();
   gate.addEventListener('cancel', event => event.preventDefault());
+  // Some browsers skip links when tabbing, including the help and exit actions.
+  const actions = Array.from(gate.querySelectorAll<HTMLElement>('button, a[href]'));
+  gate.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    const current = actions.indexOf(document.activeElement as HTMLElement);
+    const next = current + (event.shiftKey ? -1 : 1);
+    actions[(next + actions.length) % actions.length].focus();
+  });
   gate.querySelector('[data-age-confirm]')?.addEventListener('click', () => {
     try { sessionStorage.setItem(KEY, '1'); } catch { /* Confirm only for this page. */ }
     reveal();

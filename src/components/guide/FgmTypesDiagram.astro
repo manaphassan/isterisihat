@@ -108,7 +108,7 @@ const JENIS = [
     font-weight: 600;
     transition: background 0.2s, border-color 0.2s;
   }
-  .chip input:checked + span { background: var(--orchid); border-color: var(--orchid); color: #fff; }
+  .chip input:checked + span { background: var(--orchid-text); border-color: var(--orchid); color: #fff; }
   .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
 
   .fgm-stage { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
@@ -141,7 +141,7 @@ const JENIS = [
   .fgm:has(.r-j2:checked) .d-j2,
   .fgm:has(.r-j3:checked) .d-j3,
   .fgm:has(.r-j4:checked) .d-j4 { display: block; }
-  .fgm-desc strong { color: var(--orchid); }
+  .fgm-desc strong { color: var(--orchid-on-dark); }
   .legend { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: rgba(252, 250, 246, 0.6); margin: 0 !important; }
   .sw { width: 14px; height: 14px; border-radius: 3px; background: rgba(255, 82, 70, 0.75); }
 

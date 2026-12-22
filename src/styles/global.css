@@ -203,7 +203,7 @@ html {
 
 .btn-primary {
   display: inline-block;
-  background: var(--orchid);
+  background: var(--orchid-text);
   color: #fff;
   padding: 1rem 3rem;
   border-radius: var(--radius-full);
@@ -238,9 +238,12 @@ html {
    Discreet mode — blur sensitive illustrations until hovered/tapped
    ========================================================== */
 
+
 .diskret [data-sensitif]:not(:hover):not(:focus-within) {
   filter: blur(18px) grayscale(1);
 }
+
+[data-sensitif]:focus-visible { outline-offset: -3px; }
 
 [data-sensitif] {
   transition: filter 0.3s;

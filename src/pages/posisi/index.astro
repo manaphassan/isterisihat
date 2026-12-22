@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/site/SiteHeader.astro';
 import SiteFooter from '../../components/site/SiteFooter.astro';
+import AgeGate from '../../components/guide/AgeGate.astro';
 import PositionCard from '../../components/PositionCard.astro';
 import positions from '../../data/positions.json';
 
@@ -40,6 +41,7 @@ const sources = [
 >
   <SiteHeader />
   <main id="kandungan">
+  <AgeGate>
 
   <section class="pos-hero">
     <div class="section-container">
@@ -104,6 +106,7 @@ const sources = [
     </div>
   </section>
 
+  </AgeGate>
   </main>
   <SiteFooter />
 </BaseLayout>
@@ -185,7 +188,7 @@ const sources = [
     font-family: var(--font-display);
     font-size: 1.05rem;
     margin-bottom: 0.5rem;
-    color: var(--orchid);
+    color: var(--orchid-on-dark);
   }
   .tip p {
     font-size: 0.9rem;

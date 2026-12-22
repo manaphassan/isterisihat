@@ -55,7 +55,7 @@ import { KISAH, kisahUrl } from '../../data/kisah';
         {KISAH.map((b, i) => (
           <div class:list={['bf-row', { 'bf-flip': i % 2 !== 0, 'bf-tbd': !b.siap }]}>
             <div class="bf-visual" aria-hidden="true">
-              <div class="bf-swatch" style={`background:var(--palet-${b.palet})`}>
+              <div class:list={['bf-swatch', { 'bf-dark': ['senja', 'malam'].includes(b.palet) }]} style={`background:var(--palet-${b.palet})`}>
                 <span class="bf-no">{`0${b.no}`}</span>
                 <span class="bf-masa">{b.masa}</span>
               </div>
@@ -132,6 +132,7 @@ import { KISAH, kisahUrl } from '../../data/kisah';
   .bf-tbd { opacity: 0.6; }
 
   .bf-swatch {
+    color: var(--palet-malam);
     width: 100%;
     aspect-ratio: 4/3;
     border-radius: var(--radius-md);
@@ -140,8 +141,10 @@ import { KISAH, kisahUrl } from '../../data/kisah';
     justify-content: space-between;
     padding: 1rem 1.25rem;
   }
-  .bf-no { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: rgba(255,255,255,0.3); line-height: 1; }
-  .bf-masa { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-style: italic; }
+
+  .bf-dark { color: var(--porcelain); }
+  .bf-no { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; }
+  .bf-masa { font-size: 0.8rem; font-style: italic; }
 
   .bf-tags { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
   .bf-babak, .bf-usia {

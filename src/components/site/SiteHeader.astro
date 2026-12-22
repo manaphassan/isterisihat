@@ -78,9 +78,11 @@ const links = isteri
                     </svg>
                 </summary>
                 <div class="panel">
+                    <!-- Explicit tab stops keep navigation reachable in WebKit's controls-only mode. -->
                     {links.map(({ href, label }) => (
                         <a
                             href={href}
+                            tabindex="0"
                             aria-current={path === href ? "page" : undefined}
                         >
                             {label}
@@ -108,11 +110,12 @@ const links = isteri
                     </button>
                 </div>
             </details>
-            <a class="help" href="/bantuan/">
+            <a class="help" href="/bantuan/" tabindex="0">
                 Bantuan
             </a>
             <a
                 id="quick-exit"
+                tabindex="0"
                 href="https://www.met.gov.my/"
                 rel="noreferrer"
                 referrerpolicy="no-referrer"
