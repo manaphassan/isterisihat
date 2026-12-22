@@ -33,7 +33,7 @@ KitaSihat menggunakan Astro 7 untuk menjana satu laman statik bagi kedua-dua pan
 
 ### Draf SuamiSihat
 
-- [Indeks editorial](spec/kandungan.md) ialah sumber nombor dan tajuk 12 bahagian × 5 bab. `/suami/topik/` hanya memautkan bab yang tersedia. 16 draf tersedia: Bahagian I (Bab 01–05, Aiman dan Hani), Bahagian II (Bab 06–10, Farid dan Nadia serta Hakim dan Mira), Bahagian III (Bab 11–15, Amir dan Sara) dan Bab 17 (Farid dan Nadia).
+- [Indeks editorial](spec/kandungan.md) ialah sumber nombor dan tajuk 12 bahagian × 5 bab. `/suami/topik/` hanya memautkan bab yang tersedia. 20 draf tersedia: Bahagian I (Bab 01–05, Aiman dan Hani), Bahagian II (Bab 06–10, Farid dan Nadia serta Hakim dan Mira), Bahagian III (Bab 11–15, Amir dan Sara) dan Bahagian IV (Bab 16–20, Farid dan Nadia serta Hakim dan Mira). Prolog Farid masih bersambung terus ke Bab 17.
 - Tambah satu fail MDX berasingan dalam `src/content/kisah/` dengan nama kebab-case yang kekal. Ikut struktur Bab 01 termasuk `semakan`, `rujukan` dan `Cite`. `src/lib/suami.ts` menyemak padanan indeks dan menyusun navigasi mengikut nombor.
 - `/suami/anatomi/` mengandungi empat rajah SVG dengan 15 label. Uji semua pautan nombor dan petunjuk dengan papan kekunci serta tanpa JavaScript.
 - `noindex` tidak menyekat akses. Jangan terbitkan draf atau atlas sehingga semakan klinikal, anatomi, sumber dan sebarang dakwaan undang-undang selesai. Pengesahan sumber bukan kelulusan doktor. Tiada penjanaan foto atau penerbitan automatik.

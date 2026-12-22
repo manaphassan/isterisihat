@@ -27,7 +27,7 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
-test('Bahagian I–III: 15 draf lengkap, rujukan dan navigasi dua hala', () => {
+test('Bahagian I–IV: draf lengkap, rujukan dan navigasi dua hala', () => {
   const index = main('/suami/topik/');
   const chapters = ['kenali-zakar-sendiri', 'buah-zakar-sebelah-lebih-rendah', 'saiz-zakar',
     'ereksi-waktu-pagi', 'apa-berlaku-ketika-ejakulasi', 'seks-keperluan-lelaki',
@@ -35,10 +35,14 @@ test('Bahagian I–III: 15 draf lengkap, rujukan dan navigasi dua hala', () => {
     'isteri-lebih-menginginkan-seks', 'testosteron-dan-kehilangan-nafsu',
     'masturbasi-dan-kawalan-diri', 'onani-selepas-berkahwin', 'pornografi-bukan-pendidikan-seks',
     'fantasi-dan-kehidupan-sebenar', 'mahu-berhenti-tetapi-tidak-tahu-bagaimana',
+    'adakah-seks-sekadar-selak-henjut-dan-pancut', 'abang-dah-habis-saya-pula',
+    'orgasme-lelaki-dan-wanita', 'posisi-hubungan-intim-keselesaan-dan-keselamatan',
+    'keintiman-tanpa-penetrasi-dan-kehidupan-selepas-seks',
   ].map(slug => `/suami/kisah/${slug}/`);
   for (const [i, path] of chapters.entries()) {
     assert.ok(pages.has(path) && index.includes(path), path);
     const article = main(path);
+    assert.equal(article.match(/<h1\b[^>]*><small\b[^>]*>Bab (\d+)<\/small>/)?.[1], String(i + 1).padStart(2, '0'), path);
     assert.match(article, /Draf · belum disemak doktor/);
     assert.match(pages.get(path), /noindex/);
     assert.ok(article.match(/<h2\b/g)?.length >= 10, path);

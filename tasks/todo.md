@@ -11,8 +11,8 @@
 - [x] Fasa 2b: Bab 02–05 ditulis sebagai draf. Bahagian I lengkap, 6/60 bab tersedia termasuk Bab 17. Binaan 39 halaman dan 4 ujian regresi lulus.
 - [x] Fasa 2c: Bab 06–10 lengkap sebagai draf, 11/60 bab tersedia. Binaan 44 halaman dan 4 ujian regresi lulus. Bab baharu diuji pada 320–1440px dalam Chromium dan Firefox dengan dan tanpa JavaScript; semakan axe dalam Chromium lulus. Semakan doktor masih diperlukan.
 - [x] Fasa 2d: Bab 11–15, Amir dan Sara. 16/60 draf tersedia. Binaan 49 halaman dan 4 ujian regresi lulus. Semakan klinikal masih diperlukan.
-- [ ] Bahagian IV: Bab 16 dan 18–20 tentang kepuasan, keselesaan dan keintiman. Kekalkan Bab 17 dan pautan prolog.
-- [ ] Selepas Bahagian IV, baki 40 bab mengikut [indeks](../spec/kandungan.md). Jangan pautkan tajuk kosong.
+- [x] Fasa 2e: Bahagian IV lengkap sebagai draf. Bab 16 dan 18–20 tentang kepuasan, keselesaan dan keintiman. Bab 17 dan pautan prolog dikekalkan. 20/60 draf tersedia, belum disemak doktor.
+- [ ] Bahagian V (Bab 21–25), kemudian baki 35 bab mengikut [indeks](../spec/kandungan.md). Jangan pautkan tajuk kosong.
 - [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
 
 ## 1. Asas dan Git
