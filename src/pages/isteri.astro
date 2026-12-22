@@ -2,9 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteFooter from "../components/site/SiteFooter.astro";
+import IsteriCover from "../components/story/IsteriCover.astro";
 import PrologHero from "../components/story/PrologHero.astro";
 import StoryPhoto from "../components/story/StoryPhoto.astro";
-import pen from "../assets/photography/pena.jpg";
+import motherAndDaughter from "../assets/photography/matang/08-cloth.jpg";
 import PrologDiam from "../components/story/PrologDiam.astro";
 import PrologTimeline from "../components/story/PrologTimeline.astro";
 import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
@@ -17,15 +18,20 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
     <SiteHeader />
 
     <main id="kandungan">
+        <IsteriCover />
+        <PrologTimeline />
         <PrologHero />
         <PrologDiam />
 
         <!-- Hadith quote -->
         <section class="hadith-section">
-            <StoryPhoto
-                src={pen}
-                alt="Mata pena di atas halaman bertulis tangan"
-            />
+            <figure>
+                <StoryPhoto
+                    src={motherAndDaughter}
+                    alt="Seorang ibu membuka kipas hadiah anaknya di taman."
+                />
+                <figcaption>Ilustrasi AI · Watak rekaan Kisah Aisyah</figcaption>
+            </figure>
             <div class="hadith-inner">
                 <blockquote>
                     <p class="hadith-text">
@@ -42,8 +48,6 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
                 </blockquote>
             </div>
         </section>
-
-        <PrologTimeline />
 
         <!-- Topic quick-access -->
         <section class="topik-section section-alt section">
@@ -75,7 +79,8 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
         <!-- Trust strip -->
         <section class="trust-strip">
             <div class="trust-inner">
-                <div class="trust-item">
+                <details class="trust-info">
+                    <summary class="trust-item">
                     <svg
                         class="ti-ico"
                         viewBox="0 0 36 36"
@@ -112,8 +117,11 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
                         />
                     </svg>
                     <span>Kandungan berasaskan kajian bertanda semakan</span>
-                </div>
-                <div class="trust-item">
+                    </summary>
+                    <p>Gunakan panduan ini untuk pembelajaran, bukan sebagai pengganti nasihat perubatan profesional.</p>
+                </details>
+                <details class="trust-info">
+                    <summary class="trust-item">
                     <svg
                         class="ti-ico"
                         viewBox="0 0 36 36"
@@ -150,8 +158,11 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
                         />
                     </svg>
                     <span>Mod Diskret — tab bertukar kepada "Nota"</span>
-                </div>
-                <div class="trust-item">
+                    </summary>
+                    <p>Alamat halaman masih kelihatan walaupun tajuk tab berubah. <a href="/privasi/">Baca dasar privasi</a>.</p>
+                </details>
+                <details class="trust-info">
+                    <summary class="trust-item">
                     <svg
                         class="ti-ico"
                         viewBox="0 0 36 36"
@@ -176,8 +187,11 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
                         />
                     </svg>
                     <span>Keluar pantas — tekan Esc dua kali</span>
-                </div>
-                <div class="trust-item">
+                    </summary>
+                    <p>Keluar membuka laman cuaca tetapi tidak memadam sejarah pelayar.</p>
+                </details>
+                <details class="trust-info">
+                    <summary class="trust-item">
                     <svg
                         class="ti-ico"
                         viewBox="0 0 36 36"
@@ -203,7 +217,9 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
                         </text>
                     </svg>
                     <span>Topik dewasa bertanda 18+. Pengesahan umur menggunakan JavaScript.</span>
-                </div>
+                    </summary>
+                    <p>Pengesahan umur hanya disimpan untuk sesi tab ini.</p>
+                </details>
             </div>
         </section>
     </main>
@@ -220,6 +236,11 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
         gap: 2rem;
         align-items: center;
+    }
+    .hadith-section figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--orchid-light);
     }
     .hadith-inner {
         max-width: 740px;
@@ -304,7 +325,21 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
         gap: 1.5rem;
         justify-content: center;
     }
+    .trust-info {
+        max-width: 100%;
+    }
+    .trust-info p {
+        max-width: 42ch;
+        margin: 0.5rem 0 0 2.6rem;
+        font-size: 0.85rem;
+    }
+    .trust-info a { text-decoration: underline; }
+    .trust-item::after { content: "+"; }
+    .trust-info[open] .trust-item::after { content: "−"; }
+    .trust-item:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .trust-item {
+        cursor: pointer;
+        min-height: 2.75rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -323,6 +358,14 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
         stroke: currentColor;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        .trust-info[open] .ti-ico {
+            animation: trustReveal 0.45s ease-out;
+        }
+        @keyframes trustReveal {
+            45% { transform: scale(1.18) rotate(-8deg); }
+        }
+    }
     @media (max-width: 900px) {
         .topik-grid {
             grid-template-columns: 1fr 1fr;
@@ -339,15 +382,6 @@ import { KATEGORI, KATEGORI_INFO } from "../data/kategori";
     import { animate, onScroll } from "animejs";
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // Trust strip icons — stagger bounce in
-        const icons = document.querySelectorAll(".ti-ico");
-        animate(icons, {
-            scale: [0.4, 1],
-            opacity: [0, 1],
-            duration: 500,
-            delay: (_, i) => 200 + i * 80,
-            ease: "spring(1,80,10,0)",
-        });
 
         // Topik cards — stagger slide in on scroll
         const cards = document.querySelectorAll<HTMLElement>(".topik-card");

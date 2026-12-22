@@ -487,6 +487,12 @@ const plates = [
     window.addEventListener("hashchange", () => openPart(location.hash));
     // Clicking the current marker again does not fire hashchange.
     document.querySelectorAll<SVGAElement>(".atlas svg a").forEach((link) => {
+        const summary = document.getElementById(link.href.baseVal.slice(1));
+        const details = summary?.parentElement;
+        if (!(details instanceof HTMLDetailsElement)) return;
+        const syncPin = () => link.setAttribute("aria-expanded", String(details.open));
+        syncPin();
+        details.addEventListener("toggle", syncPin);
         link.addEventListener("click", () => openPart(link.href.baseVal));
     });
 </script>
@@ -605,7 +611,14 @@ const plates = [
         fill: var(--ivory);
         font: bold 18px var(--font-body);
     }
-    svg a:is(:hover, :focus) .pin {
+    @media (prefers-reduced-motion: no-preference) {
+        :global(html:not(.diskret)) .pin { transition: fill .2s; }
+        :global(html:not(.diskret)) .leader { transition: stroke-width .2s; }
+    }
+    svg a[aria-expanded="true"] .leader {
+        stroke-width: 3;
+    }
+    svg a:is(:hover, :focus, [aria-expanded="true"]) .pin {
         fill: var(--teal);
         stroke: var(--navy);
         stroke-width: 3;

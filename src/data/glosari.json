@@ -1,0 +1,1531 @@
+[
+  {
+    "id": "aids",
+    "istilah": "AIDS",
+    "english": "Acquired immunodeficiency syndrome",
+    "alias": [
+      "sindrom kurang daya tahan penyakit",
+      "sindrom imunodefisiensi diperoleh"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "AIDS ialah peringkat paling lanjut jangkitan HIV, apabila sistem pertahanan badan sudah sangat lemah. Rawatan HIV boleh mencegah jangkitan daripada sampai ke peringkat ini.",
+    "rujukan": "cdc-hiv",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "air-ketuban",
+    "istilah": "Air ketuban",
+    "english": "Amniotic fluid",
+    "alias": [
+      "cecair amnion"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Air ketuban ialah cecair yang mengelilingi janin di dalam kantung ketuban sepanjang kehamilan.",
+    "rujukan": "cc-air-ketuban",
+    "bacaan": "/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "air-mani",
+    "istilah": "Air mani",
+    "english": "Semen",
+    "alias": [
+      "mani"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Air mani ialah cecair yang keluar dari zakar semasa ejakulasi. Cecair ini biasanya mengandungi sperma.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/air-mani-air-mazi-dan-sperma/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "air-mazi",
+    "istilah": "Air mazi",
+    "english": "Pre-ejaculate",
+    "alias": [
+      "mazi",
+      "cecair pra-ejakulasi"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Air mazi ialah cecair yang biasanya jernih dan boleh keluar dari zakar ketika lelaki terangsang, sebelum ejakulasi. Air mazi sesetengah lelaki mengandungi sperma.",
+    "rujukan": "killick2011",
+    "bacaan": "/suami/kisah/air-mani-air-mazi-dan-sperma/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "alat-dalam-rahim",
+    "istilah": "Alat dalam rahim",
+    "english": "Intrauterine device",
+    "alias": [
+      "IUD",
+      "IUCD",
+      "alat kontraseptif dalam rahim"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Alat dalam rahim ialah alat kecil yang berada di dalam rahim untuk mencegah kehamilan dalam jangka panjang. Dua jenis utamanya ialah alat berkuprum dan alat yang melepaskan hormon.",
+    "rujukan": "who-alat-dalam-rahim",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "alat-dalam-rahim-hormon",
+    "istilah": "Alat dalam rahim hormon",
+    "english": "Hormonal intrauterine device",
+    "alias": [
+      "IUD hormon",
+      "IUD berhormon",
+      "IUS"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Alat dalam rahim hormon melepaskan hormon progestin yang memekatkan lendir pada pangkal rahim. Lendir yang lebih pekat menyukarkan sperma memasuki rahim.",
+    "rujukan": "who-alat-dalam-rahim",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "alat-dalam-rahim-kuprum",
+    "istilah": "Alat dalam rahim kuprum",
+    "english": "Copper intrauterine device",
+    "alias": [
+      "IUD kuprum",
+      "IUD tembaga",
+      "IUCD kuprum"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Alat dalam rahim kuprum mencegah kehamilan tanpa hormon. Kuprum mengganggu pergerakan sperma sehingga menyukarkan persenyawaan.",
+    "rujukan": "who-alat-dalam-rahim",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "analisis-air-mani",
+    "istilah": "Analisis air mani",
+    "english": "Semen analysis",
+    "alias": [
+      "ujian air mani",
+      "analisis semen"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Analisis air mani ialah ujian untuk menilai ciri air mani serta bilangan, pergerakan dan bentuk sperma. Hasil ujian ini sahaja tidak dapat menentukan sama ada seseorang lelaki subur atau tidak.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/banyak-air-mani-bermakna-lebih-subur/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "anorgasmia",
+    "istilah": "Anorgasmia",
+    "english": "Anorgasmia",
+    "alias": [
+      "disfungsi orgasme"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Anorgasmia ialah kesukaran yang berterusan untuk mencapai orgasme walaupun seseorang berasa terangsang. Jika keadaan ini mengganggu anda, bincangkannya dengan doktor.",
+    "rujukan": "cc-anorgasmia",
+    "bacaan": "/suami/kisah/sukar-mencapai-orgasme/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "asid-folik",
+    "istilah": "Asid folik",
+    "english": "Folic acid",
+    "alias": [],
+    "kategori": "Kehamilan",
+    "maksud": "Asid folik ialah sejenis vitamin B9. Pengambilan asid folik sebelum hamil dan pada awal kehamilan membantu mengurangkan risiko kecacatan tiub saraf pada bayi.",
+    "rujukan": "who-asid-folik",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "balanitis",
+    "istilah": "Balanitis",
+    "english": "Balanitis",
+    "alias": [
+      "radang kepala zakar",
+      "keradangan kepala zakar"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Balanitis ialah radang pada kepala zakar yang boleh menyebabkan gatal, bengkak atau sakit. Puncanya termasuk jangkitan atau kerengsaan akibat sabun.",
+    "rujukan": "nhs-balanitis",
+    "bacaan": "/suami/kisah/cara-menjaga-kebersihan-zakar-dan-buah-zakar/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "beban-virus",
+    "istilah": "Beban virus",
+    "english": "Viral load",
+    "alias": [
+      "beban virus HIV",
+      "jumlah virus dalam darah",
+      "VL"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "Dalam rawatan HIV, beban virus ialah jumlah HIV dalam darah. Seseorang yang menjalani rawatan dan mengekalkan beban virus pada paras yang tidak dapat dikesan tidak menularkan HIV melalui hubungan seks.",
+    "rujukan": "cdc-rawatan-hiv",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "bilangan-sperma",
+    "istilah": "Bilangan sperma",
+    "english": "Total sperm count",
+    "alias": [
+      "jumlah sperma",
+      "kiraan sperma"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Bilangan sperma ialah jumlah sel sperma dalam semua air mani yang keluar dalam satu ejakulasi. Air mani yang lebih banyak tidak semestinya mengandungi lebih banyak sperma.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/banyak-air-mani-bermakna-lebih-subur/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "buah-zakar",
+    "istilah": "Buah zakar",
+    "english": "Testicle",
+    "alias": [
+      "testis"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Buah zakar ialah organ di dalam skrotum yang menghasilkan sperma dan hormon testosteron.",
+    "rujukan": "cc-sistem-pembiakan-lelaki",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "disfungsi-ereksi",
+    "istilah": "Disfungsi ereksi",
+    "english": "Erectile dysfunction",
+    "alias": [
+      "mati pucuk",
+      "ED"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Disfungsi ereksi ialah kesukaran yang berulang untuk mendapat atau mengekalkan ereksi yang cukup tegang untuk hubungan seks. Jika ini kerap berlaku, berbincanglah dengan doktor.",
+    "rujukan": "nhs-ereksi",
+    "bacaan": "/suami/kisah/mati-pucuk-bukan-bermakna-mati-kejantanan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "dispareunia",
+    "istilah": "Dispareunia",
+    "english": "Dyspareunia",
+    "alias": [
+      "sakit semasa hubungan seks"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Dispareunia ialah rasa sakit semasa hubungan seks. Berhenti jika sakit dan dapatkan pemeriksaan doktor jika sakit itu kuat atau berulang.",
+    "rujukan": "acog-seks-sakit",
+    "bacaan": "/topik/sakit-semasa-seks/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ejakulasi",
+    "istilah": "Ejakulasi",
+    "english": "Ejaculation",
+    "alias": [
+      "pancutan air mani"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Ejakulasi ialah pelepasan air mani, biasanya melalui zakar. Ejakulasi dan orgasme boleh berlaku secara berasingan.",
+    "rujukan": "cc-ejakulasi",
+    "bacaan": "/suami/kisah/apa-berlaku-ketika-ejakulasi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ejakulasi-pramatang",
+    "istilah": "Ejakulasi pramatang",
+    "english": "Premature ejaculation",
+    "alias": [
+      "ejakulasi awal",
+      "cepat pancut"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Ejakulasi pramatang berlaku apabila seseorang kerap mengalami ejakulasi lebih awal daripada yang diingini dan sukar melengahkannya. Jika hal ini merisaukan anda, doktor boleh membantu.",
+    "rujukan": "nhs-masalah-ejakulasi",
+    "bacaan": "/suami/kisah/ejakulasi-pramatang/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ejakulasi-retrograd",
+    "istilah": "Ejakulasi retrograd",
+    "english": "Retrograde ejaculation",
+    "alias": [
+      "ejakulasi songsang"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Semasa ejakulasi retrograd, air mani mengalir ke dalam pundi kencing. Akibatnya, sedikit sahaja atau tiada air mani keluar melalui zakar semasa orgasme.",
+    "rujukan": "nhs-masalah-ejakulasi",
+    "bacaan": "/suami/kisah/apa-berlaku-ketika-ejakulasi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "endometriosis",
+    "istilah": "Endometriosis",
+    "english": "Endometriosis",
+    "alias": [],
+    "kategori": "Kitaran",
+    "maksud": "Endometriosis ialah keadaan apabila tisu yang menyerupai lapisan dalam rahim tumbuh di luar rahim.",
+    "rujukan": "who-endometriosis",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "endometrium",
+    "istilah": "Endometrium",
+    "english": "Endometrium",
+    "alias": [
+      "lapisan dalam rahim"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Endometrium ialah lapisan dalam rahim yang menebal semasa kitaran haid. Jika kehamilan tidak berlaku, sebahagian lapisan ini luruh dan keluar bersama darah haid.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ereksi",
+    "istilah": "Ereksi",
+    "english": "Erection",
+    "alias": [
+      "ketegangan zakar"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Ereksi berlaku apabila lebih banyak darah mengalir masuk ke dalam tisu zakar lalu menjadikan zakar tegang.",
+    "rujukan": "cc-tindak-balas-seksual",
+    "bacaan": "/suami/kisah/ereksi-waktu-pagi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "estrogen",
+    "istilah": "Estrogen",
+    "english": "Estrogen",
+    "alias": [
+      "oestrogen"
+    ],
+    "kategori": "Hormon",
+    "maksud": "Estrogen ialah kumpulan hormon yang membantu mengawal kitaran haid dan menebalkan lapisan dalam rahim sebelum ovulasi.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "faraj",
+    "istilah": "Faraj",
+    "english": "Vagina",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Faraj ialah saluran berotot yang boleh meregang dan menghubungkan serviks dengan bukaan faraj pada vulva.",
+    "rujukan": "cc-faraj",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "gangguan-dismorfik-tubuh",
+    "istilah": "Gangguan dismorfik tubuh",
+    "english": "Body dysmorphic disorder",
+    "alias": [
+      "dismorfia tubuh",
+      "BDD"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Seseorang dengan gangguan dismorfik tubuh menghabiskan banyak masa memikirkan kekurangan pada penampilan diri yang mungkin tidak disedari orang lain. Kebimbangan ini boleh mengganggu rutin harian dan hubungan dengan orang lain.",
+    "rujukan": "nhs-dismorfia-tubuh",
+    "bacaan": "/suami/kisah/malu-dengan-tubuh-sendiri/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "gonorea",
+    "istilah": "Gonorea",
+    "english": "Gonorrhoea",
+    "alias": [
+      "gonorrhea",
+      "kencing nanah"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Gonorea ialah jangkitan kelamin yang berpunca daripada bakteria. Selain alat kelamin, jangkitan ini juga boleh menjejaskan tekak tanpa menyebabkan sakit tekak.",
+    "rujukan": "nhs-gonorea",
+    "bacaan": "/suami/kisah/seks-oral-dan-risiko-jangkitan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "grooming",
+    "istilah": "Grooming",
+    "english": "Child grooming",
+    "alias": [
+      "pengantunan seksual kanak-kanak"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Grooming berlaku apabila seseorang membina kepercayaan kanak-kanak atau remaja untuk mengeksploitasi mereka secara seksual. Jika ini berlaku kepada anda, beritahu orang dewasa yang anda percayai dan hubungi 999 jika anda dalam bahaya segera.",
+    "rujukan": "ceop-grooming",
+    "bacaan": "/suami/kisah/bawah-umur-grooming-dan-eksploitasi-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "haid",
+    "istilah": "Haid",
+    "english": "Menstruation",
+    "alias": [
+      "datang bulan",
+      "menstruasi",
+      "period"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Haid berlaku apabila lapisan dalam rahim luruh dan keluar bersama darah melalui faraj.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "herpes-genital",
+    "istilah": "Herpes genital",
+    "english": "Genital herpes",
+    "alias": [
+      "herpes kelamin",
+      "herpes genitalis",
+      "HSV"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Herpes genital ialah jangkitan virus herpes simpleks di kawasan kemaluan. Ada yang mengalami lepuh atau luka yang menyakitkan, manakala yang lain tidak menyedari sebarang gejala.",
+    "rujukan": "cdc-herpes-genital",
+    "bacaan": "/suami/kisah/seks-oral-dan-risiko-jangkitan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "hiv",
+    "istilah": "HIV",
+    "english": "Human immunodeficiency virus",
+    "alias": [
+      "virus kurang daya tahan manusia",
+      "virus imunodefisiensi manusia"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "HIV ialah virus yang menyerang sistem pertahanan badan. Tanpa rawatan, jangkitan HIV boleh berkembang menjadi AIDS.",
+    "rujukan": "cdc-hiv",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "hpv",
+    "istilah": "HPV",
+    "english": "Human papillomavirus",
+    "alias": [
+      "virus papiloma manusia",
+      "papilomavirus manusia"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "HPV ialah sekumpulan virus yang boleh merebak melalui sentuhan kulit semasa hubungan seks. Sesetengah jenis HPV menyebabkan ketuat kelamin, manakala jenis lain boleh menyebabkan kanser serviks.",
+    "rujukan": "nhs-hpv",
+    "bacaan": "/suami/kisah/seks-oral-dan-risiko-jangkitan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "implan-perancang",
+    "istilah": "Implan perancang",
+    "english": "Contraceptive implant",
+    "alias": [
+      "implan kontraseptif"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Implan perancang ialah rod kecil di bawah kulit lengan atas yang melepaskan hormon progestin untuk mencegah kehamilan selama beberapa tahun.",
+    "rujukan": "cdc-kaedah-kontrasepsi",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "jangkitan-kelamin-sti",
+    "istilah": "Jangkitan kelamin (STI)",
+    "english": "Sexually transmitted infection",
+    "alias": [
+      "STI",
+      "jangkitan seksual",
+      "penyakit kelamin",
+      "STD"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Jangkitan kelamin ialah jangkitan yang boleh merebak melalui hubungan seks. Seseorang boleh dijangkiti tanpa mengalami sebarang gejala.",
+    "rujukan": "cdc-sti",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kandidiasis-faraj",
+    "istilah": "Kandidiasis faraj",
+    "english": "Vaginal candidiasis",
+    "alias": [
+      "jangkitan yis faraj",
+      "jangkitan kulat faraj",
+      "vaginal thrush"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Kandidiasis faraj ialah jangkitan yang berlaku apabila kulat Candida membiak secara berlebihan dalam faraj. Gejalanya boleh termasuk rasa gatal atau pedih serta keputihan berwarna putih dan berketul.",
+    "rujukan": "nhs-kandidiasis",
+    "bacaan": "/topik/keputihan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kecacatan-tiub-saraf",
+    "istilah": "Kecacatan tiub saraf",
+    "english": "Neural tube defects",
+    "alias": [
+      "NTD"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Kecacatan tiub saraf berlaku apabila tiub saraf tidak tertutup sepenuhnya pada awal kehamilan. Tiub ini ialah struktur yang akan membentuk otak dan saraf tunjang bayi.",
+    "rujukan": "cdc-kecacatan-tiub-saraf",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kehamilan",
+    "istilah": "Kehamilan",
+    "english": "Pregnancy",
+    "alias": [
+      "hamil",
+      "mengandung"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Kehamilan ialah tempoh apabila embrio dan kemudian janin berkembang dalam tubuh ibu, biasanya di dalam rahim.",
+    "rujukan": "nichd-kehamilan",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kelahiran-pramatang",
+    "istilah": "Kelahiran pramatang",
+    "english": "Preterm birth",
+    "alias": [
+      "kelahiran sebelum cukup bulan"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Kelahiran pramatang bermaksud bayi lahir hidup sebelum usia kandungan genap 37 minggu.",
+    "rujukan": "who-kelahiran-pramatang",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "keputihan",
+    "istilah": "Keputihan",
+    "english": "Vaginal discharge",
+    "alias": [
+      "lelehan faraj"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Keputihan ialah cecair atau lendir yang keluar dari faraj. Biasanya cecair ini jernih atau putih dan tidak berbau kuat.",
+    "rujukan": "nhs-keputihan",
+    "bacaan": "/topik/keputihan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "keresahan",
+    "istilah": "Keresahan",
+    "english": "Anxiety",
+    "alias": [
+      "rasa cemas",
+      "kebimbangan"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Keresahan ialah rasa bimbang atau takut tentang sesuatu yang mungkin berlaku. Jika rasa cemas mengganggu kehidupan harian, anda boleh berbincang dengan doktor atau kaunselor.",
+    "rujukan": "medlineplus-keresahan",
+    "bacaan": "/suami/kisah/bagaimana-hendak-mendapatkan-semula-rasa-selamat/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kesuburan",
+    "istilah": "Kesuburan",
+    "english": "Fertility",
+    "alias": [
+      "fertiliti"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Kesuburan merujuk kepada keupayaan seseorang untuk hamil atau menyebabkan pasangannya hamil.",
+    "rujukan": "who-kesuburan",
+    "bacaan": "/suami/kisah/kenapa-kami-masih-belum-mempunyai-anak/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ketidaksuburan",
+    "istilah": "Ketidaksuburan",
+    "english": "Infertility",
+    "alias": [
+      "infertiliti"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Ketidaksuburan ialah keadaan apabila kehamilan belum berlaku selepas sekurang-kurangnya 12 bulan melakukan hubungan seks secara tetap tanpa menggunakan kaedah pencegah kehamilan. Puncanya boleh melibatkan salah seorang atau kedua-dua pasangan.",
+    "rujukan": "who-kesuburan",
+    "bacaan": "/suami/kisah/kenapa-kami-masih-belum-mempunyai-anak/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kitaran-haid",
+    "istilah": "Kitaran haid",
+    "english": "Menstrual cycle",
+    "alias": [
+      "kitaran menstruasi"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Kitaran haid dikira dari hari pertama haid hingga sehari sebelum haid berikutnya bermula.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "klamidia",
+    "istilah": "Klamidia",
+    "english": "Chlamydia",
+    "alias": [
+      "jangkitan klamidia",
+      "jangkitan Chlamydia trachomatis"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Klamidia ialah jangkitan kelamin yang disebabkan oleh bakteria Chlamydia trachomatis. Kebanyakan orang yang dijangkiti tidak mengalami gejala.",
+    "rujukan": "who-klamidia",
+    "bacaan": "/suami/kisah/seks-oral-dan-risiko-jangkitan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "klitoris",
+    "istilah": "Klitoris",
+    "english": "Clitoris",
+    "alias": [
+      "kelentit"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Klitoris ialah organ yang sangat peka terhadap sentuhan. Hanya sebahagian kecilnya kelihatan di bahagian atas vulva.",
+    "rujukan": "cc-klitoris",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kondom",
+    "istilah": "Kondom",
+    "english": "Condom",
+    "alias": [],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Kondom ialah sarung nipis yang menghalang sperma daripada memasuki faraj. Kondom juga membantu mengurangkan risiko jangkitan kelamin.",
+    "rujukan": "nhs-kondom",
+    "bacaan": "/suami/kisah/kondom-perancangan-keluarga-dan-vasektomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kontrasepsi",
+    "istilah": "Kontrasepsi",
+    "english": "Contraception",
+    "alias": [
+      "pencegahan kehamilan"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Kontrasepsi ialah penggunaan kaedah untuk mencegah kehamilan. Ada kaedah sementara seperti pil perancang dan ada kaedah kekal seperti vasektomi.",
+    "rujukan": "cdc-kaedah-kontrasepsi",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kontrasepsi-kecemasan",
+    "istilah": "Kontrasepsi kecemasan",
+    "english": "Emergency contraception",
+    "alias": [
+      "pencegahan kehamilan kecemasan"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Kontrasepsi kecemasan membantu mencegah kehamilan selepas hubungan seks tanpa perlindungan atau jika kaedah perancang mungkin gagal. Pilihannya termasuk pil kecemasan dan alat dalam rahim kuprum.",
+    "rujukan": "nhs-kontrasepsi-kecemasan",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "kulup",
+    "istilah": "Kulup",
+    "english": "Foreskin",
+    "alias": [
+      "kulit khatan"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Kulup ialah lipatan kulit yang menutupi kepala zakar sebelum berkhatan.",
+    "rujukan": "nhs-kulup",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "lantai-pelvis",
+    "istilah": "Lantai pelvis",
+    "english": "Pelvic floor",
+    "alias": [
+      "dasar pelvis"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Lantai pelvis terdiri daripada otot dan tisu yang menyokong organ seperti pundi kencing dan rektum. Otot ini membantu kita mengawal kencing dan buang air besar.",
+    "rujukan": "cc-lantai-pelvis",
+    "bacaan": "/topik/sakit-semasa-seks/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "libido",
+    "istilah": "Libido",
+    "english": "Sex drive",
+    "alias": [
+      "keinginan seksual",
+      "nafsu seks"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Libido ialah keinginan untuk melakukan aktiviti seksual. Keinginan ini boleh berubah, misalnya apabila anda letih atau tertekan.",
+    "rujukan": "nhs-libido",
+    "bacaan": "/suami/kisah/testosteron-dan-kehilangan-nafsu/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "menopaus",
+    "istilah": "Menopaus",
+    "english": "Menopause",
+    "alias": [
+      "putus haid"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Menopaus ialah keadaan apabila haid berhenti secara kekal. Menopaus semula jadi biasanya dikenal pasti selepas 12 bulan berturut-turut tanpa haid jika tiada sebab lain dan anda tidak menggunakan kontraseptif hormon.",
+    "rujukan": "gejala-menopaus",
+    "bacaan": "/suami/kisah/pasangan-wanita-lebih-berusia-menopaus-dan-perubahan-tubuh/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "morfologi-sperma",
+    "istilah": "Morfologi sperma",
+    "english": "Sperm morphology",
+    "alias": [
+      "bentuk sperma"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Morfologi sperma merujuk kepada bentuk dan struktur sel sperma, termasuk kepala, bahagian tengah dan ekornya.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/banyak-air-mani-bermakna-lebih-subur/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "motiliti-sperma",
+    "istilah": "Motiliti sperma",
+    "english": "Sperm motility",
+    "alias": [
+      "pergerakan sperma"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Motiliti sperma ialah keupayaan sperma untuk bergerak. Pergerakan ke hadapan membantu sperma sampai ke sel telur.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/banyak-air-mani-bermakna-lebih-subur/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "orgasme",
+    "istilah": "Orgasme",
+    "english": "Orgasm",
+    "alias": [
+      "klimaks seksual",
+      "kemuncak syahwat"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Orgasme ialah kemuncak rasa nikmat seksual. Ketika itu, otot di sekitar pelvis boleh mengecut secara spontan.",
+    "rujukan": "cc-tindak-balas-seksual",
+    "bacaan": "/suami/kisah/orgasme-lelaki-dan-wanita/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ovari",
+    "istilah": "Ovari",
+    "english": "Ovary",
+    "alias": [
+      "indung telur"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Ovari ialah organ tempat sel telur disimpan dan matang. Semasa ovulasi, ovari melepaskan sel telur.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ovulasi",
+    "istilah": "Ovulasi",
+    "english": "Ovulation",
+    "alias": [
+      "pelepasan telur"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Ovulasi berlaku apabila salah satu ovari melepaskan sel telur.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "paksaan-seksual",
+    "istilah": "Paksaan seksual",
+    "english": "Sexual coercion",
+    "alias": [
+      "paksaan untuk melakukan aktiviti seksual"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Paksaan seksual berlaku apabila seseorang menggunakan tekanan, ugutan atau manipulasi untuk memaksa orang lain melakukan aktiviti seksual. Mengalah kerana takut bukan tanda persetujuan.",
+    "rujukan": "rcew-persetujuan",
+    "bacaan": "/suami/kisah/apabila-pasangan-diam-takut-atau-mengalah/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "pascamenopaus",
+    "istilah": "Pascamenopaus",
+    "english": "Postmenopause",
+    "alias": [
+      "selepas menopaus"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Pascamenopaus ialah fasa kehidupan selepas menopaus. Sebarang pendarahan faraj dalam fasa ini perlu diperiksa oleh doktor, walaupun hanya sekali.",
+    "rujukan": "darah-menopaus",
+    "bacaan": "/suami/kisah/pasangan-wanita-lebih-berusia-menopaus-dan-perubahan-tubuh/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "penyusuan-susu-ibu",
+    "istilah": "Penyusuan susu ibu",
+    "english": "Breastfeeding",
+    "alias": [
+      "penyusuan ibu"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Penyusuan susu ibu ialah pemberian susu ibu kepada bayi, sama ada bayi menyusu terus pada payudara atau menerima susu ibu yang diperah.",
+    "rujukan": "nichd-penyusuan-susu-ibu",
+    "bacaan": "/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "pep",
+    "istilah": "PEP",
+    "english": "Post-exposure prophylaxis",
+    "alias": [
+      "profilaksis selepas pendedahan",
+      "profilaksis pascapendedahan"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "PEP ialah ubat pencegahan untuk orang yang mungkin baru terdedah kepada HIV. Dapatkan penilaian segera di klinik atau jabatan kecemasan kerana PEP perlu dimulakan secepat mungkin, dalam tempoh 72 jam selepas pendedahan.",
+    "rujukan": "cdc-pep",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "pergerakan-janin",
+    "istilah": "Pergerakan janin",
+    "english": "Fetal movement",
+    "alias": [
+      "gerakan janin",
+      "pergerakan bayi dalam kandungan"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Pergerakan janin ialah gerakan bayi dalam kandungan yang boleh dirasai oleh ibu, misalnya seperti getaran halus atau tendangan. Hubungi unit bersalin segera jika gerakan bayi berkurang, berhenti atau berubah daripada kebiasaan.",
+    "rujukan": "nhs-gerakan",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "perimenopaus",
+    "istilah": "Perimenopaus",
+    "english": "Perimenopause",
+    "alias": [
+      "peralihan menopaus"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Perimenopaus ialah tempoh peralihan menuju menopaus. Dalam tempoh ini, haid boleh menjadi kurang teratur.",
+    "rujukan": "gejala-menopaus",
+    "bacaan": "/suami/kisah/pasangan-wanita-lebih-berusia-menopaus-dan-perubahan-tubuh/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "perineum",
+    "istilah": "Perineum",
+    "english": "Perineum",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Perineum ialah kawasan antara alat kelamin dan dubur. Pada wanita, kawasan ini terletak di antara bukaan faraj dengan dubur.",
+    "rujukan": "pbb-perineum",
+    "bacaan": "/kisah/ibu/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "persenyawaan",
+    "istilah": "Persenyawaan",
+    "english": "Fertilisation",
+    "alias": [
+      "fertilisasi"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Persenyawaan berlaku apabila satu sel sperma bercantum dengan sel telur lalu membentuk sel baharu yang dipanggil zigot.",
+    "rujukan": "medlineplus-perkembangan-janin",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "persetujuan",
+    "istilah": "Persetujuan",
+    "english": "Consent",
+    "alias": [
+      "persetujuan seksual"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Persetujuan bermaksud seseorang secara bebas dan jelas bersetuju untuk melakukan aktiviti tertentu. Anda boleh menarik balik persetujuan pada bila-bila masa.",
+    "rujukan": "rcew-persetujuan",
+    "bacaan": "/topik/persetujuan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "pil-perancang",
+    "istilah": "Pil perancang",
+    "english": "Oral contraceptive pill",
+    "alias": [
+      "pil perancang keluarga",
+      "pil kontraseptif"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Pil perancang ialah pil hormon untuk mencegah kehamilan. Ada pil yang mengandungi progestin sahaja dan ada yang menggabungkan progestin dengan estrogen.",
+    "rujukan": "cdc-kaedah-kontrasepsi",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "plasenta",
+    "istilah": "Plasenta",
+    "english": "Placenta",
+    "alias": [
+      "uri"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Plasenta ialah organ yang terbentuk pada dinding rahim semasa hamil. Organ ini membekalkan oksigen dan zat makanan kepada janin melalui tali pusat.",
+    "rujukan": "cc-plasenta",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "prep",
+    "istilah": "PrEP",
+    "english": "Pre-exposure prophylaxis",
+    "alias": [
+      "profilaksis sebelum pendedahan",
+      "profilaksis prapendedahan"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "PrEP ialah ubat yang diambil sebelum terdedah kepada HIV untuk mengurangkan risiko jangkitan. PrEP tidak melindungi daripada jangkitan kelamin lain.",
+    "rujukan": "cdc-prep",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "priapisme",
+    "istilah": "Priapisme",
+    "english": "Priapism",
+    "alias": [
+      "ereksi berpanjangan"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Priapisme ialah ereksi yang tidak surut. Terus ke Jabatan Kecemasan jika ereksi berlarutan 3 hingga 4 jam, atau jika anda menghidap penyakit sel sabit dan ereksi yang menyakitkan berlarutan lebih sejam.",
+    "rujukan": "nhs-priapisme",
+    "bacaan": "/suami/kisah/ereksi-waktu-pagi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "progesteron",
+    "istilah": "Progesteron",
+    "english": "Progesterone",
+    "alias": [],
+    "kategori": "Hormon",
+    "maksud": "Progesteron ialah hormon yang membantu menyediakan lapisan dalam rahim selepas ovulasi supaya embrio boleh melekat padanya.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "prostat",
+    "istilah": "Prostat",
+    "english": "Prostate",
+    "alias": [
+      "kelenjar prostat"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Prostat ialah kelenjar di bawah pundi kencing lelaki. Kelenjar ini menghasilkan cecair yang menjadi sebahagian daripada air mani.",
+    "rujukan": "cc-sistem-pembiakan-lelaki",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "prostatitis",
+    "istilah": "Prostatitis",
+    "english": "Prostatitis",
+    "alias": [
+      "radang prostat",
+      "radang kelenjar prostat"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Prostatitis ialah radang kelenjar prostat yang boleh menyebabkan sakit ketika kencing atau ejakulasi. Jika anda langsung tidak boleh kencing, dapatkan rawatan segera.",
+    "rujukan": "nhs-prostatitis",
+    "bacaan": "/suami/kisah/apa-berlaku-ketika-ejakulasi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "rahim",
+    "istilah": "Rahim",
+    "english": "Uterus",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Rahim ialah organ berotot di dalam pelvis tempat bayi membesar semasa kehamilan.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "rangsangan-seksual",
+    "istilah": "Rangsangan seksual",
+    "english": "Sexual arousal",
+    "alias": [
+      "keterujaan seksual"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Rangsangan seksual boleh dirasai sebagai keterujaan atau perubahan pada tubuh seperti ereksi. Reaksi tubuh sahaja tidak bermakna seseorang bersetuju.",
+    "rujukan": "rcew-persetujuan",
+    "bacaan": "/suami/kisah/kalau-tubuh-aku-memberikan-reaksi-adakah-aku-bersetuju/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "senggugut",
+    "istilah": "Senggugut",
+    "english": "Dysmenorrhoea",
+    "alias": [
+      "sakit haid",
+      "dismenorea"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Senggugut ialah sakit di bahagian bawah perut yang biasanya terasa seperti kekejangan sejurus sebelum atau pada awal haid.",
+    "rujukan": "nhs-senggugut",
+    "bacaan": "/topik/haid/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "serangan-seksual",
+    "istilah": "Serangan seksual",
+    "english": "Sexual assault",
+    "alias": [],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Serangan seksual ialah perbuatan seksual terhadap seseorang tanpa persetujuannya. Jika anda dalam bahaya sekarang, hubungi 999; jika serangan baru berlaku, dapatkan rawatan segera di Jabatan Kecemasan.",
+    "rujukan": "nhs-selepas-serangan",
+    "bacaan": "/bantuan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "serviks",
+    "istilah": "Serviks",
+    "english": "Cervix",
+    "alias": [
+      "pangkal rahim",
+      "leher rahim"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Serviks ialah bahagian bawah rahim yang bersambung dengan faraj.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "sifilis",
+    "istilah": "Sifilis",
+    "english": "Syphilis",
+    "alias": [
+      "penyakit raja singa",
+      "raja singa"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Sifilis ialah jangkitan kelamin akibat bakteria yang boleh menyebabkan luka kecil yang tidak sakit. Walaupun luka itu sembuh sendiri, jangkitan masih perlu dirawat.",
+    "rujukan": "cdc-sifilis",
+    "bacaan": "/suami/kisah/seks-oral-dan-risiko-jangkitan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "skrotum",
+    "istilah": "Skrotum",
+    "english": "Scrotum",
+    "alias": [
+      "kantung buah zakar"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Skrotum ialah kantung kulit di bawah zakar yang mengandungi buah zakar.",
+    "rujukan": "nhs-periksa-buah-zakar",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "sperma",
+    "istilah": "Sperma",
+    "english": "Sperm cell",
+    "alias": [
+      "sel sperma",
+      "spermatozoa"
+    ],
+    "kategori": "Kesuburan",
+    "maksud": "Sperma ialah sel pembiakan lelaki yang boleh menyenyawakan sel telur.",
+    "rujukan": "medlineplus-analisis-air-mani",
+    "bacaan": "/suami/kisah/air-mani-air-mazi-dan-sperma/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "suntikan-perancang",
+    "istilah": "Suntikan perancang",
+    "english": "Contraceptive injection",
+    "alias": [
+      "suntikan perancang keluarga",
+      "suntikan kontraseptif"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Suntikan perancang ialah suntikan hormon yang mencegah kehamilan terutamanya dengan menghalang ovari daripada melepaskan sel telur.",
+    "rujukan": "cdc-kaedah-kontrasepsi",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "tempoh-selepas-bersalin",
+    "istilah": "Tempoh selepas bersalin",
+    "english": "Postpartum period",
+    "alias": [
+      "tempoh pascabersalin",
+      "tempoh selepas melahirkan anak"
+    ],
+    "kategori": "Kehamilan",
+    "maksud": "Tempoh selepas bersalin bermula sebaik sahaja ibu melahirkan anak. Dalam tempoh ini, tubuh ibu beransur pulih daripada kehamilan dan proses bersalin.",
+    "rujukan": "cc-selepas-bersalin",
+    "bacaan": "/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "tempoh-subur",
+    "istilah": "Tempoh subur",
+    "english": "Fertile window",
+    "alias": [
+      "waktu subur",
+      "masa subur"
+    ],
+    "kategori": "Kitaran",
+    "maksud": "Tempoh subur ialah masa dalam kitaran haid apabila hubungan seks boleh menyebabkan kehamilan. Anggarannya meliputi lima hari sebelum ovulasi dan hari ovulasi itu sendiri.",
+    "rujukan": "wilcox1995",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "tempoh-tetingkap",
+    "istilah": "Tempoh tetingkap",
+    "english": "Window period",
+    "alias": [
+      "tempoh jendela",
+      "tempoh tetingkap HIV"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "Tempoh tetingkap ialah masa antara pendedahan kepada HIV dengan masa ujian dapat mengesan jangkitan. Tempohnya bergantung pada jenis ujian, jadi keputusan negatif yang diperoleh terlalu awal belum dapat menolak kemungkinan jangkitan.",
+    "rujukan": "cdc-ujian-hiv",
+    "bacaan": "/suami/kisah/cemburu-curang-dan-mencari-pengesahan-melalui-seks/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "terapi-antiretroviral",
+    "istilah": "Terapi antiretroviral",
+    "english": "Antiretroviral therapy",
+    "alias": [
+      "ART",
+      "rawatan antiretroviral",
+      "rawatan HIV"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "Terapi antiretroviral ialah rawatan yang menghalang HIV daripada membiak dan mengurangkan jumlah virus dalam badan. Rawatan ini membantu seseorang kekal sihat tetapi tidak menyembuhkan jangkitan HIV.",
+    "rujukan": "cdc-rawatan-hiv",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "testosteron",
+    "istilah": "Testosteron",
+    "english": "Testosterone",
+    "alias": [],
+    "kategori": "Hormon",
+    "maksud": "Testosteron ialah hormon seks yang membantu mengekalkan kekuatan otot dan kesihatan tulang. Pada lelaki, kebanyakannya dihasilkan oleh buah zakar dan membantu penghasilan sperma.",
+    "rujukan": "endo-hipogonadisme",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "tindak-balas-beku",
+    "istilah": "Tindak balas beku",
+    "english": "Freeze response",
+    "alias": [
+      "reaksi beku"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Apabila berasa terancam, seseorang boleh terkaku secara automatik sehingga sukar bergerak atau bersuara. Terkaku bukan tanda persetujuan dan bukan salah anda.",
+    "rujukan": "moller2017",
+    "bacaan": "/suami/kisah/apabila-pasangan-diam-takut-atau-mengalah/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "tiub-fallopio",
+    "istilah": "Tiub fallopio",
+    "english": "Fallopian tube",
+    "alias": [
+      "salur fallopio",
+      "oviduk"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Tiub fallopio ialah saluran yang membawa sel telur dari ovari ke arah rahim. Persenyawaan biasanya berlaku di dalam tiub ini.",
+    "rujukan": "nhs-kitaran-haid",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "trauma",
+    "istilah": "Trauma",
+    "english": "Psychological trauma",
+    "alias": [
+      "trauma psikologi",
+      "trauma emosi"
+    ],
+    "kategori": "Keselamatan dan emosi",
+    "maksud": "Trauma ialah kesan emosi yang boleh berlarutan selepas pengalaman yang menakutkan atau mengancam keselamatan. Seseorang mungkin masih berasa takut walaupun bahaya sudah berlalu.",
+    "rujukan": "mhf-trauma",
+    "bacaan": "/suami/kisah/bagaimana-hendak-mendapatkan-semula-rasa-selamat/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "trikomoniasis",
+    "istilah": "Trikomoniasis",
+    "english": "Trichomoniasis",
+    "alias": [
+      "trich",
+      "jangkitan Trichomonas"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Trikomoniasis ialah jangkitan kelamin yang disebabkan oleh parasit. Keputihan boleh menjadi kuning, hijau atau berbuih, tetapi warna sahaja tidak cukup untuk mengenal pasti puncanya.",
+    "rujukan": "nhs-trikomoniasis",
+    "bacaan": "/topik/keputihan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "trimester",
+    "istilah": "Trimester",
+    "english": "Trimester",
+    "alias": [],
+    "kategori": "Kehamilan",
+    "maksud": "Trimester ialah satu daripada tiga peringkat kehamilan. Setiap peringkat berlangsung kira-kira tiga bulan.",
+    "rujukan": "nichd-kehamilan",
+    "bacaan": "/topik/kehamilan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "ujian-saringan",
+    "istilah": "Ujian saringan",
+    "english": "Screening test",
+    "alias": [
+      "saringan",
+      "saringan STI",
+      "saringan jangkitan kelamin"
+    ],
+    "kategori": "Pencegahan dan rawatan",
+    "maksud": "Ujian saringan bertujuan mengesan jangkitan pada orang yang tidak mengalami gejala. Keputusan ujian HIV sahaja tidak memberitahu sama ada seseorang turut mempunyai jangkitan kelamin lain.",
+    "rujukan": "cdc-ujian-sti",
+    "bacaan": "/suami/kisah/hiv-dan-penyakit-jangkitan-seksual/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "uretra",
+    "istilah": "Uretra",
+    "english": "Urethra",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Uretra ialah saluran yang membawa air kencing dari pundi kencing ke luar tubuh. Pada lelaki, air mani juga keluar melalui saluran ini semasa ejakulasi.",
+    "rujukan": "acs-anatomi-zakar",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vaginismus",
+    "istilah": "Vaginismus",
+    "english": "Vaginismus",
+    "alias": [
+      "vaginisme"
+    ],
+    "kategori": "Kesihatan seksual",
+    "maksud": "Vaginismus berlaku apabila otot di sekitar bukaan faraj mengetat di luar kawalan, misalnya semasa cuba memasukkan tampon. Jika terasa sakit, jangan paksa diri meneruskan percubaan.",
+    "rujukan": "nhs-vaginismus",
+    "bacaan": "/topik/sakit-semasa-seks/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vaginitis",
+    "istilah": "Vaginitis",
+    "english": "Vaginitis",
+    "alias": [
+      "radang faraj",
+      "keradangan faraj"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Vaginitis ialah radang faraj yang boleh menyebabkan rasa gatal, pedih atau perubahan pada keputihan. Selain jangkitan, kerengsaan akibat sabun atau perubahan hormon juga boleh menjadi puncanya.",
+    "rujukan": "acog-vaginitis",
+    "bacaan": "/topik/keputihan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vaginosis-bakteria",
+    "istilah": "Vaginosis bakteria",
+    "english": "Bacterial vaginosis",
+    "alias": [
+      "BV",
+      "vaginosis bakterial"
+    ],
+    "kategori": "Jangkitan",
+    "maksud": "Vaginosis bakteria berlaku apabila keseimbangan bakteria dalam faraj terganggu. Keputihan mungkin menjadi lebih cair dan berbau hanyir, terutama selepas hubungan seks.",
+    "rujukan": "cdc-vaginosis-bakteria",
+    "bacaan": "/topik/keputihan/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vas-deferens",
+    "istilah": "Vas deferens",
+    "english": "Vas deferens",
+    "alias": [
+      "duktus deferens"
+    ],
+    "kategori": "Anatomi",
+    "maksud": "Vas deferens ialah saluran berotot yang membawa sperma dari epididimis di belakang buah zakar ke saluran ejakulasi.",
+    "rujukan": "cc-sistem-pembiakan-lelaki",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vasektomi",
+    "istilah": "Vasektomi",
+    "english": "Vasectomy",
+    "alias": [
+      "pemandulan lelaki"
+    ],
+    "kategori": "Perancangan keluarga",
+    "maksud": "Vasektomi ialah kaedah perancang kekal untuk lelaki yang menghalang sperma daripada memasuki air mani. Kesannya tidak serta-merta.",
+    "rujukan": "nhs-vasektomi",
+    "bacaan": "/suami/kisah/kondom-perancangan-keluarga-dan-vasektomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "vulva",
+    "istilah": "Vulva",
+    "english": "Vulva",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Vulva ialah bahagian luar alat kelamin wanita. Bahagian ini merangkumi bibir kemaluan, bahagian luar klitoris serta bukaan uretra dan faraj.",
+    "rujukan": "cc-faraj",
+    "bacaan": "/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  },
+  {
+    "id": "zakar",
+    "istilah": "Zakar",
+    "english": "Penis",
+    "alias": [],
+    "kategori": "Anatomi",
+    "maksud": "Zakar ialah organ kelamin luar lelaki. Air kencing dan air mani keluar melalui uretra di dalam zakar pada waktu yang berbeza.",
+    "rujukan": "acs-anatomi-zakar",
+    "bacaan": "/suami/anatomi/",
+    "semakan": {
+      "status": "draf"
+    }
+  }
+]

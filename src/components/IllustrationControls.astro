@@ -1,0 +1,62 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="playback" data-playback hidden role="group" aria-label={`Animasi: ${label}`}>
+  <button type="button" data-toggle>Main</button>
+  <button type="button" data-restart>Ulang</button>
+</div>
+
+<style>
+  .playback:not([hidden]) { display: flex; justify-content: center; gap: .45rem; padding: .45rem; background: var(--surface); }
+  button { background: var(--porcelain); color: var(--plum); font: 600 .85rem var(--font-body); padding: .35rem .75rem; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-full); cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--orchid-light); }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const players = new Map<Element, (visible?: boolean) => void>();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) players.get(entry.target)?.(entry.isIntersecting);
+  });
+  for (const controls of document.querySelectorAll<HTMLElement>('[data-playback]')) {
+    const frame = controls.previousElementSibling;
+    const svg = frame?.querySelector('svg');
+    if (!frame || !svg || !svg.pauseAnimations) continue;
+    svg.pauseAnimations();
+    svg.setCurrentTime(0);
+    for (const animation of svg.querySelectorAll<SVGElement>('[begin="indefinite"]')) {
+      animation.setAttribute('begin', animation.dataset.begin ?? '0s');
+    }
+    const toggle = controls.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const restart = controls.querySelector<HTMLButtonElement>('[data-restart]')!;
+    const label = controls.getAttribute('aria-label')!;
+    let paused = reduce.matches;
+    let visible = false;
+    const sync = (inView = visible) => {
+      visible = inView;
+      const stop = paused || !visible || document.hidden;
+      if (stop) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+      frame.toggleAttribute('data-paused', stop);
+      toggle.textContent = paused ? 'Main' : 'Jeda';
+      toggle.setAttribute('aria-label', `${toggle.textContent} ${label}`);
+    };
+    restart.setAttribute('aria-label', `Ulang ${label}`);
+    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    restart.addEventListener('click', () => {
+      svg.setCurrentTime(0);
+      for (const animation of svg.getAnimations({ subtree: true })) animation.currentTime = 0;
+      paused = false;
+      sync();
+    });
+    reduce.addEventListener('change', () => {
+      if (reduce.matches) { paused = true; sync(); }
+    });
+    controls.hidden = false;
+    players.set(frame, sync);
+    sync();
+    observer.observe(frame);
+  }
+  document.addEventListener('visibilitychange', () => players.forEach(sync => sync()));
+</script>

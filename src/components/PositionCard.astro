@@ -1,4 +1,6 @@
 ---
+import IllustrationControls from './IllustrationControls.astro';
+import { deferMotion } from '../lib/illustration';
 import { poses } from '../data/poses';
 import { renderPose } from '../lib/figure';
 
@@ -32,9 +34,10 @@ const dots = Array.from({ length: 5 }, (_, i) => i < difficulty);
     <div class="pos-dots">
       {dots.map(active => <span class:list={['dot', { active }]} />)}
     </div>
-    <div class="pos-icon-wrap" set:html={art} />
+    <div class="pos-icon-wrap" set:html={deferMotion(art)} />
   </div>
 
+  {art && <IllustrationControls label={nameMy} />}
   <div class="pos-body">
     <h3>{nameMy}</h3>
     <p class="pos-en">{nameEn}</p>
@@ -69,19 +72,3 @@ const dots = Array.from({ length: 5 }, (_, i) => i < difficulty);
 .tag-control{background:#ECFDF5;color:#065F46}
 
 </style>
-
-<script>
-  // SMIL ignores the CSS reduced-motion rule, so pause explicitly; also pause cards that are off-screen.
-  const svgs = document.querySelectorAll<SVGSVGElement>('.pos-icon-wrap svg');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    svgs.forEach((s) => s.pauseAnimations());
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        const s = e.target as SVGSVGElement;
-        e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
-      });
-    });
-    svgs.forEach((s) => io.observe(s));
-  }
-</script>

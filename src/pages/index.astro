@@ -45,6 +45,8 @@ const guides = [
                     <p>Di sini, kita boleh mula bertanya.</p>
                 </div>
             </div>
+            <label class="sky-scene">
+            <input type="checkbox" class="sky-toggle" />
             <svg
                 class="art"
                 viewBox="0 0 500 510"
@@ -77,7 +79,7 @@ const guides = [
                         r="95"
                         fill="#cf9343"
                     />
-                    <g stroke="#fff8df" opacity=".8">
+                    <g class="halo" stroke="#fff8df" opacity=".8">
                         <circle cx="250" cy="189" r="105" />
                         <circle cx="250" cy="189" r="115" />
                     </g>
@@ -120,6 +122,8 @@ const guides = [
                     stroke="#94703d"
                 />
             </svg>
+            <span class="sky-label">Langit senja</span>
+            </label>
         </section>
         <h2 id="pilihan">Apa yang anda ingin fahami hari ini?</h2>
         <nav aria-labelledby="pilihan">
@@ -183,10 +187,33 @@ const guides = [
     .story p:last-child {
         font-style: italic;
     }
-    .art {
+    .sky-scene {
         width: min(100%, 20rem);
         margin: auto;
+        display: grid;
+        grid-template-columns: 1fr auto auto 1fr;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
     }
+    .art {
+        grid-area: 1 / 1 / 2 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+    .sky-toggle {
+        grid-column: 2;
+        accent-color: var(--plum);
+        cursor: pointer;
+    }
+    .sky-toggle:focus-visible ~ .sky-label {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+    .sky-toggle:checked ~ .art stop:first-child { stop-color: var(--plum); }
+    .sky-toggle:checked ~ .art stop:last-child { stop-color: #e8d3a7; }
+    .sky-toggle:checked ~ .art :is(.sun, .halo) { translate: 0 90px; }
+    .sky-toggle:checked ~ .art .sun { fill: #fff6df; }
     h2 {
         margin: clamp(2rem, 5vw, 4rem) auto 1.6rem;
         font: 400 clamp(1.85rem, 3vw, 2.6rem)/1.1 var(--editorial);
@@ -216,7 +243,7 @@ const guides = [
     nav p {
         margin: 0.55rem 0 1.6rem;
     }
-    span {
+    nav span {
         margin-top: auto;
         display: flex;
         align-items: center;
@@ -247,7 +274,7 @@ const guides = [
             grid-template-columns: 1.2fr 1fr;
             gap: 5%;
         }
-        .art {
+        .sky-scene {
             width: 100%;
         }
         nav {
@@ -257,6 +284,9 @@ const guides = [
     @media (prefers-reduced-motion: no-preference) {
         .story {
             animation: fadeInUp 0.65s ease-out;
+        }
+        .art :is(stop, .sun, .halo) {
+            transition: translate 0.85s ease, fill 0.85s, stop-color 0.85s;
         }
         .sun {
             animation: rise 1.8s ease-out;

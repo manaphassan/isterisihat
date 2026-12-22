@@ -1,6 +1,7 @@
 ---
 const path = Astro.url.pathname;
 import { siteBrand } from '../../lib/brand';
+import Wordmark from './Wordmark.astro';
 const brand = siteBrand(path);
 const suami = brand === 'suami';
 const isteri = brand === 'isteri';
@@ -21,7 +22,7 @@ const links = isteri
     : suami
       ? [{ href: '/', label: 'KitaSihat' }, guides[1], { href: '/suami/topik/', label: 'Topik' }, { href: '/suami/anatomi/', label: 'Atlas anatomi' }]
       : guides;
-links.push({ href: '/carian/', label: 'Carian' });
+links.push({ href: '/glosari/', label: 'Glosari' }, { href: '/carian/', label: 'Carian' });
 ---
 
 <header class="site-header" id="site-header">
@@ -29,42 +30,7 @@ links.push({ href: '/carian/', label: 'Carian' });
         Langkau ke kandungan
     </a>
     <div class="hdr-inner">
-        {isteri ? (
-            <a href="/isteri/" class="logo">
-                <img
-                    src="/logo_isterisihat.svg"
-                    alt="IsteriSihat"
-                    width="150"
-                    height="40"
-                />
-            </a>
-        ) : (
-            <a href={suami ? "/suami/" : "/"} class="wordmark">
-                <svg
-                    width="35"
-                    height="35"
-                    viewBox="0 0 40 40"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    aria-hidden="true"
-                >
-                    <circle
-                        cx="20"
-                        cy="10"
-                        r="5"
-                        fill="var(--accent)"
-                        stroke="none"
-                    />
-                    <path d="M20 35Q4 32 4 14Q20 17 20 35ZM20 35Q36 32 36 14Q20 17 20 35Z" />
-                    <path d="M10 22Q20 30 20 36Q20 30 30 22" />
-                </svg>
-                <span>
-                    {suami ? "Suami" : "Kita"}
-                    <em>Sihat</em>
-                </span>
-            </a>
-        )}
+        <Wordmark {brand} />
         <nav aria-label="Navigasi utama">
             <details id="guide-menu">
                 <summary aria-label="Menu panduan">
@@ -138,7 +104,6 @@ links.push({ href: '/carian/', label: 'Carian' });
     }
     .hdr-inner,
     nav,
-    .wordmark,
     summary,
     button:not([hidden]),
     nav a {
@@ -152,24 +117,7 @@ links.push({ href: '/carian/', label: 'Carian' });
         padding-inline: clamp(0.5rem, 3vw, 1.5rem);
         justify-content: space-between;
     }
-    .wordmark {
-        font:
-            bold clamp(1.16rem, 3vw, 1.8rem) Georgia,
-            serif;
-        letter-spacing: -0.055em;
-        gap: 0.14em;
-    }
-    .wordmark svg {
-        width: 1.24em;
-    }
-    .wordmark em {
-        color: var(--accent);
-        font-weight: 400;
-    }
-    .logo img {
-        height: auto;
-        width: clamp(6.25rem, 25vw, 8.25rem);
-    }
+
     nav {
         gap: clamp(0.15rem, 1vw, 1rem);
         font-size: clamp(0.8rem, 1.4vw, 0.9rem);
@@ -246,7 +194,7 @@ links.push({ href: '/carian/', label: 'Carian' });
             display: flex;
             position: static;
             padding: 0;
-            gap: 1rem;
+            gap: clamp(.6rem, .85vw, 1rem);
             align-items: center;
             box-shadow: none;
             overflow: visible;
@@ -267,7 +215,7 @@ links.push({ href: '/carian/', label: 'Carian' });
         }
     }
     @media (max-width: 360px) {
-        .wordmark svg,
+
         #quick-exit span {
             display: none;
         }

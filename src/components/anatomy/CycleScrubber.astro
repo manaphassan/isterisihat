@@ -15,7 +15,7 @@ const PHASES = [
 
 ---
 
-<figure class="cs" id={uid}>
+<figure class="cs" id={uid} data-sensitif>
   <!-- SVG uterus diagram -->
   <div class="cs-vis" aria-hidden="true">
     <svg class="cs-svg" viewBox="0 0 320 260" fill="none">
@@ -27,7 +27,7 @@ const PHASES = [
       </defs>
 
       <!-- Background glow -->
-      <ellipse class="cs-glow" cx="160" cy="150" rx="100" ry="80" fill={`url(#${uid}-glow)`}/>
+      <ellipse class="cs-glow" opacity="0.4" cx="160" cy="150" rx="100" ry="80" fill={`url(#${uid}-glow)`}/>
 
       <!-- Uterus body -->
       <path class="cs-uterus" d="M110 100 Q80 110 75 145 Q72 175 100 190 Q130 205 160 206 Q190 205 220 190 Q248 175 245 145 Q240 110 210 100 Q190 88 160 86 Q130 88 110 100Z"
@@ -35,7 +35,7 @@ const PHASES = [
 
       <!-- Endometrium lining (animatable thickness) -->
       <path class="cs-endo" d="M120 112 Q100 122 97 148 Q95 170 115 182 Q138 194 160 195 Q182 194 205 182 Q225 170 223 148 Q220 122 200 112 Q182 100 160 98 Q138 100 120 112Z"
-        fill="rgba(208,101,165,0.12)" stroke="rgba(208,101,165,0.4)" stroke-width="1.2"/>
+        fill="rgba(208,101,165,0.06)" stroke="rgba(208,101,165,0.4)" stroke-width="1.2"/>
 
       <!-- Fallopian tubes -->
       <path class="cs-tube cs-tube-l" d="M75 145 Q40 130 20 100 Q14 90 20 85"
@@ -82,7 +82,7 @@ const PHASES = [
     <!-- Phase colour bands -->
     <div class="cs-bands" aria-hidden="true">
       {PHASES.map(p => (
-        <div class="cs-band"
+        <div class:list={['cs-band', { active: p.id === 'haid' }]} data-band={p.id}
           style={`flex:${p.days[1]-p.days[0]+1};background:${p.color}22;border-top:2px solid ${p.color}88`}
           title={p.label}></div>
       ))}
@@ -154,15 +154,19 @@ const PHASES = [
     overflow: hidden;
     margin-bottom: 0.5rem;
   }
-  .cs-band { transition: opacity 0.3s; }
+  .cs-band:not(.active) { opacity: .4; }
+  .cs-band.active { border-bottom: 2px solid var(--porcelain); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.diskret)) :is(.cs-band, .cs-glow) { transition: opacity .2s; }
+    :global(html:not(.diskret)) .cs-endo { transition: fill .2s; }
+  }
 
   .cs-range {
     width: 100%;
     -webkit-appearance: none;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(252,250,246,0.15);
-    outline-offset: 10px;
+    height: 44px;
+    background: linear-gradient(rgba(252,250,246,0.15) 0 0) center / 100% 4px no-repeat;
+    outline-offset: 2px;
     cursor: pointer;
   }
   .cs-range::-webkit-slider-thumb {
@@ -174,9 +178,9 @@ const PHASES = [
     border: 3px solid var(--porcelain);
     box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     cursor: grab;
-    transition: transform 0.15s;
+
   }
-  .cs-range::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.2); }
+  .cs-range::-webkit-slider-thumb:active { cursor: grabbing; }
   .cs-range::-moz-range-thumb {
     width: 20px; height: 20px; border-radius: 50%;
     background: var(--orchid); border: 3px solid var(--porcelain); cursor: grab;
@@ -197,9 +201,9 @@ const PHASES = [
     display: flex;
     gap: 0.75rem;
     align-items: flex-start;
-    animation: csFade 0.3s ease;
+
   }
-  @keyframes csFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
   .cs-phase-dot { flex:none; width:12px; height:12px; border-radius:50%; margin-top:0.3rem; }
   .cs-phase-info strong { display:block; font-family:var(--font-display); font-size:1rem; margin-bottom:0.3rem; }
   .cs-phase-info p { font-size:0.88rem; color:rgba(252,250,246,0.75); line-height:1.6; margin:0; }
@@ -244,6 +248,9 @@ const PHASES = [
     rangeEl.setAttribute('aria-valuetext', `Hari ${day}, ${p.label}`);
     if (dayTexts)   dayTexts.textContent = `Hari ${day}`;
 
+    document.querySelectorAll(`#${uid} .cs-band`).forEach(el => {
+      el.classList.toggle('active', el.dataset.band === p.id);
+    });
     // Phase info panels
     document.querySelectorAll(`#${uid} .cs-phase-info`).forEach(el => {
       el.hidden = el.dataset.phase !== p.id;
@@ -270,6 +277,6 @@ const PHASES = [
 
   if (rangeEl) {
     rangeEl.addEventListener('input', () => update(Number(rangeEl.value)));
-    update(1);
+    update(Number(rangeEl.value));
   }
 </script>

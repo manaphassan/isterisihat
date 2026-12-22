@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import TechniqueCard from '../../components/TechniqueCard.astro';
 import AgeGate from '../../components/guide/AgeGate.astro';
 import IllustrationHero from '../../components/story/IllustrationHero.astro';
+import IllustrationControls from '../../components/IllustrationControls.astro';
 import essentials from '../../data/techniques-essentials.json';
 import explore from '../../data/techniques-explore.json';
 import categories from '../../data/categories.json';
@@ -65,8 +66,11 @@ const TABS = [
       </div>
 
       <!-- Right: couple illustration -->
-      <div class="tk-hero-illus" data-sensitif tabindex="0" aria-label="Ilustrasi garisan seorang lelaki dan wanita">
-        <IllustrationHero />
+      <div class="tk-hero-illus">
+        <div data-sensitif tabindex="0" role="group" aria-label="Ilustrasi garisan seorang lelaki dan wanita">
+          <IllustrationHero />
+        </div>
+        <IllustrationControls label="Ilustrasi pasangan" />
       </div>
     </div>
   </section>
@@ -92,7 +96,7 @@ const TABS = [
     </section>
 
     <!-- Panel: Lanjutan -->
-    <section id="panel-lanjutan" role="tabpanel" aria-labelledby="tab-lanjutan" class="tk-panel tk-wrap-outer" hidden>
+    <section id="panel-lanjutan" role="tabpanel" aria-labelledby="tab-lanjutan" class="tk-panel tk-wrap-outer">
       <div class="tk-wrap">
         {Object.entries(exploreGroups).map(([catId, techniques]) => (
           <>
@@ -131,11 +135,9 @@ const TABS = [
     align-items: flex-end;
   }
   .tk-hero-text { padding-bottom: 2rem; }
-  .tk-hero-illus {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-  }
+  .tk-hero-illus { display: grid; justify-items: center; min-width: 0; }
+  .tk-hero-illus > div { max-width: 100%; }
+  .tk-hero-illus :global(.playback:not([hidden])) { background: transparent; }
   .tk-hero-illus :global(.couple-svg) {
     width: auto;
     height: 400px;
@@ -193,8 +195,8 @@ const TABS = [
   }
 
   /* Panels */
-  .tk-panel { display: none; }
-  .tk-panel-active { display: block; }
+  :global(html.js) .tk-panel:not(.tk-panel-active) { display: none; }
+  :global(html:not(.js)) .tk-tabs { display: none; }
 
   /* Category title */
   .tk-cat-title {

@@ -54,4 +54,19 @@ const kisah = defineCollection({
   }),
 });
 
-export const collections = { rujukan, topik, kisah };
+const glosari = defineCollection({
+  loader: file('src/data/glosari.json'),
+  schema: z.object({
+    istilah: z.string().trim().min(1),
+    english: z.string().trim().min(1),
+    alias: z.array(z.string().trim().min(1)),
+    kategori: z.enum(['Anatomi', 'Hormon', 'Kitaran', 'Kehamilan', 'Kesuburan',
+      'Perancangan keluarga', 'Jangkitan', 'Pencegahan dan rawatan', 'Kesihatan seksual', 'Keselamatan dan emosi']),
+    maksud: z.string().trim().min(1),
+    rujukan: reference('rujukan'),
+    bacaan: z.string().regex(/^\/(?:[a-z0-9-]+\/)+$/),
+    semakan,
+  }),
+});
+
+export const collections = { rujukan, topik, kisah, glosari };

@@ -1,67 +1,49 @@
 ---
+import { Image } from 'astro:assets';
 import { KISAH, kisahUrl } from '../../data/kisah';
+import { scenes } from '../../data/kisahArt';
 
-const GRAD: Record<string, string> = {
-  subuh:'linear-gradient(135deg,#F9EEF5,#EDD5E8)',pagi:'linear-gradient(135deg,#F3D9E8,#D9A8C8)',
-  tengahari:'linear-gradient(135deg,#D065A5,#A63A7C)',petang:'linear-gradient(135deg,#E0A46A,#C07840)',
-  senja:'linear-gradient(135deg,#6B1A3A,#4A1530)',malam:'linear-gradient(135deg,#2A0C1C,#1A0510)',
-};
-const CLRS: Record<string, string> = {
-  subuh:'var(--plum)',pagi:'var(--plum)',tengahari:'#fff',petang:'#fff',senja:'var(--porcelain)',malam:'var(--porcelain)'
-};
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+const Item = preview ? 'button' : 'a';
 ---
-
-<nav class="kisah-nav" aria-label="Babak-babak kisah Aisyah">
-  {KISAH.map((b) => (
-    <div
-      class:list={['kn-card', { 'kn-tbd': !b.siap }]}
-      style={`background:${GRAD[b.palet]};--clr:${CLRS[b.palet]}`}
-    >
-      <span class="kn-no">Babak {b.no}</span>
-      <strong class="kn-label" style="color:var(--clr)">{b.label}</strong>
-      <small style="color:var(--clr);opacity:.7">{b.umur}</small>
-      {b.siap
-        ? <a href={kisahUrl(b)} class="kn-link" aria-label={`Baca Babak ${b.no}`}><span>→</span></a>
-        : <span class="kn-soon">Akan datang</span>
-      }
-    </div>
+<div class:list={['stages', { preview }]} role={preview ? 'tablist' : 'navigation'} aria-label="Babak Kisah Aisyah">
+  {KISAH.filter(b => b.siap).map((b, i) => (
+    <Item class="stage" {...(preview ? {
+      type: 'button' as const, role: 'tab', id: `pilih-${b.id}`, 'aria-controls': `babak-${b.id}`,
+      'aria-selected': i === 0, tabindex: i === 0 ? 0 : -1,
+    } : { href: kisahUrl(b) })}>
+      <span class="photo">
+        <Image src={scenes[b.id].image} alt="" widths={[200, 360, 540]} sizes="(max-width: 560px) 46vw, 180px" />
+        <span class="number">{String(b.no).padStart(2, '0')}</span>
+      </span>
+      <strong>{b.label}</strong>
+      <small>{b.umur}</small>
+    </Item>
   ))}
-</nav>
-
+</div>
 <style>
-  .kisah-nav {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 0.75rem;
-    margin: 1.5rem 0;
+  .stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.7rem, 1.3vw, 1.2rem); }
+  .stage { appearance: none; border: 0; border-bottom: 3px solid transparent; text-align: left; background: none; font: inherit; color: var(--plum); cursor: pointer; padding-bottom: .6rem; }
+  .photo { display: block; position: relative; aspect-ratio: 1.28; overflow: hidden; border-radius: var(--radius-md); background: var(--plum); }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .number { position: absolute; left: 0; bottom: 0; padding: 1.6rem .8rem .4rem; width: 100%; font: italic 1.8rem var(--editorial); color: white; background: linear-gradient(transparent, var(--palet-malam)); }
+  strong { display: block; margin: .75rem 0 .1rem; font: bold clamp(1.08rem, 1.48vw, 1.35rem)/1.2 var(--editorial); }
+  small { font-size: .82rem; color: var(--text-sec); }
+  .stage:hover, .stage[aria-selected='true'] { border-color: var(--orchid-text); }
+  .stage[aria-selected='true'] .number { font-weight: bold; }
+  .stage[aria-selected='true'] strong { color: var(--orchid-text); }
+  .preview .photo { aspect-ratio: 1.9; }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform .45s ease; }
+    .stage:is(:hover, :focus-visible, [aria-selected='true']) img { transform: scale(1.07); }
   }
-  .kn-card {
-    border-radius: var(--radius-md);
-    padding: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    transition: transform 0.2s;
-    position: relative;
+  @media (max-width: 900px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stages.preview { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: -.4rem; padding: .4rem; }
+    .preview .stage { flex: 0 0 7.5rem; scroll-snap-align: center; }
+    .preview .number { font-size: 1.35rem; padding: 1rem .5rem .2rem; }
+    .preview small { font-size: .75rem; }
   }
-  .kn-card:not(.kn-tbd):hover { transform: translateY(-3px); }
-  .kn-tbd { opacity: 0.5; }
-  .kn-no { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clr); opacity: 0.65; }
-  .kn-label { font-family: var(--font-display); font-size: 1rem; font-weight: 800; }
-  small { font-size: 0.72rem; }
-  .kn-link {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: end end;
-    padding: 0.75rem;
-    text-decoration: none;
-    color: var(--clr);
-    font-size: 1.1rem;
-    opacity: 0.7;
-  }
-  .kn-link:hover { opacity: 1; }
-  .kn-soon { font-size: 0.7rem; color: var(--clr); opacity: 0.5; margin-top: 0.25rem; }
-  @media (max-width: 1024px) { .kisah-nav { grid-template-columns: repeat(3,1fr); } }
-  @media (max-width: 540px)  { .kisah-nav { grid-template-columns: repeat(2,1fr); } }
 </style>

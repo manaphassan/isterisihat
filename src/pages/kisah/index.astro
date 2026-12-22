@@ -1,163 +1,201 @@
 ---
+import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import KisahNav from '../../components/story/KisahNav.astro';
 import { KISAH, kisahUrl } from '../../data/kisah';
+import { scenes } from '../../data/kisahArt';
+import portrait from '../../assets/photography/matang/08-cloth.jpg';
+
+const stages = KISAH.filter(b => b.siap);
+const people = [
+  ['Mak Rohani & Opah Zainab', 'Ibu dan nenek Aisyah. Di meja jahit Mak, Aisyah mula bertanya soalan yang Mak sendiri malu nak tanya Opah dahulu.'],
+  ['Farah & Kak Ina', 'Farah menemani Aisyah semasa haid pertamanya. Kak Ina, jururawat yang datang ke sekolah, membantu mereka memahami perubahan tubuh.'],
+  ['Mei Ling', 'Daripada bilik kolej hingga ke kedai mamak, Mei Ling dan Aisyah bergilir mendengar cerita satu sama lain.'],
+  ['Amir & Dr. Priya', 'Amir ialah suami Aisyah. Apabila Aisyah sakit ketika bersama, Dr. Priya membantunya memahami apa yang berlaku dan pilihan rawatannya.'],
+  ['Hana & Iman', 'Hana ialah anak Aisyah. Bertahun-tahun kemudian, Iman, cucu Aisyah, menyelitkan sekeping nota ke dalam kotak jahit Opah.'],
+];
 ---
-
-<SiteLayout
-  title="Kisah Aisyah — IsteriSihat"
-  description="Ikuti kisah Aisyah dari kanak-kanak hingga opah — perjalanan kesihatan seksual wanita Malaysia."
->
-  <section class="kisah-hero">
-    <div class="wrap">
-      <span class="section-label">Kisah</span>
-      <h1>Kisah Aisyah</h1>
-      <p class="lede">
-        Ikuti perjalanan seorang wanita Malaysia — dari haid pertama di tandas sekolah
-        hingga malam dia akhirnya bercerita kepada cucunya.
-        Ini bukan kisah seorang sahaja.
-      </p>
-    </div>
-  </section>
-
-  <section class="kisah-list">
-    <div class="wrap">
-      <KisahNav />
-
-      <div class="char-strip">
-        <div class="char-row">
-          <div class="char-node">
-            <div class="char-dot ch-aisyah"></div>
-            <span>Aisyah</span>
-          </div>
-          <div class="char-node">
-            <div class="char-dot ch-mak"></div>
-            <span>Mak Rohani</span>
-          </div>
-          <div class="char-node">
-            <div class="char-dot ch-opah"></div>
-            <span>Opah Zainab</span>
-          </div>
-          <div class="char-node">
-            <div class="char-dot ch-mei"></div>
-            <span>Mei Ling</span>
-          </div>
-          <div class="char-node">
-            <div class="char-dot ch-priya"></div>
-            <span>Dr. Priya</span>
-          </div>
-        </div>
-        <p class="char-note">Watak-watak dalam kisah ini mencerminkan kepelbagaian Malaysia.</p>
+<SiteLayout title="Kisah Aisyah — IsteriSihat" description="Enam babak kehidupan Aisyah, dari haid pertama di Kuantan hingga satu soalan daripada cucunya di Pekan.">
+  <header class="cover wrap">
+    <div>
+      <p class="label">IsteriSihat · Cerita rekaan</p>
+      <h1>Kisah <em>Aisyah</em></h1>
+      <p class="intro">Pada usia sebelas tahun, Aisyah menangis di tandas sekolah kerana tak tahu apa yang berlaku pada tubuhnya. Lima puluh tujuh tahun kemudian, cucunya menulis satu soalan untuk Opah.</p>
+      <div class="actions">
+        <a class="read" href={kisahUrl(stages[0])}>Mula membaca <span aria-hidden="true">→</span></a>
+        <a class="jump" href="#pilih">Pilih babak ↓</a>
       </div>
+    </div>
+    <figure>
+      <div class="portrait">
+        <Image src={portrait} alt="Aisyah membuka kipas hadiah Hana di taman." widths={[440, 720, 1080, 1440]} sizes="(max-width: 740px) 90vw, 43vw" loading="eager" fetchpriority="high" />
+      </div>
+      <figcaption>Aisyah & Hana · Ilustrasi AI</figcaption>
+    </figure>
+  </header>
 
-      <!-- Full babak cards -->
-      <div class="babak-full">
-        {KISAH.map((b, i) => (
-          <div class:list={['bf-row', { 'bf-flip': i % 2 !== 0, 'bf-tbd': !b.siap }]}>
-            <div class="bf-visual" aria-hidden="true">
-              <div class:list={['bf-swatch', { 'bf-dark': ['senja', 'malam'].includes(b.palet) }]} style={`background:var(--palet-${b.palet})`}>
-                <span class="bf-no">{`0${b.no}`}</span>
-                <span class="bf-masa">{b.masa}</span>
-              </div>
+  <section class="album" id="pilih" aria-labelledby="pilihan-babak" tabindex="-1">
+    <div class="wrap">
+      <div class="bar">
+        <h2 id="pilihan-babak">Enam babak kehidupan</h2>
+        <div class="steps" hidden>
+          <button type="button" aria-label="Babak sebelumnya" data-step="-1">←</button>
+          <span role="status" aria-atomic="true" id="progress"></span>
+          <button type="button" aria-label="Babak seterusnya" data-step="1">→</button>
+        </div>
+      </div>
+      <div id="chooser" hidden><KisahNav preview /></div>
+      <div class="pages">
+        {stages.map(b => (
+          <article id={`babak-${b.id}`}>
+            <div class="still">
+              <Image src={scenes[b.id].image} alt="" widths={[420, 680, 960]} sizes="(max-width: 740px) 90vw, 40vw" />
+              <span>{b.masa}{b.id === 'matang' && ' · Ilustrasi AI'}</span>
             </div>
-            <div class="bf-content">
-              <div class="bf-tags">
-                <span class="bf-babak">Babak {b.no}</span>
-                <span class="bf-usia">{b.umur}</span>
-              </div>
-              <h2>{b.tajuk}</h2>
-              <p class="bf-label">{b.label} · {b.tempat}</p>
-              <p class="bf-ring">{b.ringkasan}</p>
-              {b.siap ? (
-                <a href={kisahUrl(b)} class="btn-primary">Baca sekarang →</a>
-              ) : (
-                <p class="bf-coming">Sedang ditulis — akan datang tidak lama lagi.</p>
-              )}
+            <div class="text">
+              <p class="label">Babak {String(b.no).padStart(2, '0')} · {b.label} · {b.umur}</p>
+              <h3>{b.tajuk}</h3>
+              <p class="place">{b.tempat}</p>
+              <blockquote>{scenes[b.id].excerpt}</blockquote>
+              <p>{b.ringkasan}</p>
+              <a class="read" href={kisahUrl(b)}>Baca babak {b.no} <span aria-hidden="true">→</span></a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
+      <p class="note">Draf belum disemak doktor. Gambar dan ilustrasi digunakan untuk penceritaan.</p>
+    </div>
+  </section>
+  <section class="cast wrap" aria-labelledby="watak">
+    <h2 id="watak">Dalam hidup Aisyah</h2>
+    <div>
+      {people.map(([name, description]) => (
+        <details name="watak"><summary>{name}</summary><p>{description}</p></details>
+      ))}
     </div>
   </section>
 </SiteLayout>
 
 <style>
-  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
-
-  .kisah-hero {
-    padding: calc(var(--header-h) + 3.5rem) 0 3rem;
-    background: linear-gradient(180deg, var(--plum) 0%, #3A1028 100%);
-    color: var(--porcelain);
+  .wrap { width: min(88%, 70rem); margin-inline: auto; }
+  .cover, .cast { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+  .cover { padding-block: calc(var(--header-h) + clamp(2.2rem, 4.5vw, 5rem)) clamp(2.2rem, 4vw, 4rem); }
+  .label { color: var(--orchid-text); font-size: .76rem; line-height: 1.5; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  h1, h2, h3 { font: 400 clamp(2rem, 3.6vw, 3.2rem)/1.08 var(--editorial); letter-spacing: -.04em; color: var(--plum); }
+  h1 { margin: 1.2rem 0; font-size: clamp(3.1rem, 6.35vw, 6.25rem); }
+  em { color: var(--orchid-text); }
+  .intro { max-width: 45ch; color: var(--text-sec); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.75; }
+  .actions, .bar, .steps:not([hidden]) { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .actions { margin-top: 1.8rem; column-gap: 1.6rem; }
+  .read, .jump { display: inline-flex; align-items: center; gap: 1rem; min-height: 46px; font-weight: 650; }
+  .read { background: var(--plum); color: var(--porcelain); padding: .8rem 1.3rem; border-radius: var(--radius-full); }
+  .read:hover { background: var(--orchid-text); }
+  .read:focus-visible { outline-color: var(--plum); }
+  .jump { color: var(--orchid-text); text-decoration: underline; text-underline-offset: .3em; }
+  .portrait { position: relative; isolation: isolate; }
+  .portrait::before { content: ''; position: absolute; inset: -.65rem .7rem .7rem -.65rem; border: 1px solid var(--gold); border-radius: 48% 48% 0 0 / 52% 52% 0 0; z-index: -1; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1.38; object-fit: cover; border-radius: 48% 48% 0 0 / 52% 52% 0 0; }
+  figcaption, .place, .note { color: var(--text-sec); font-size: .85rem; }
+  figcaption { margin-top: .45rem; text-align: right; }
+  .album { padding: clamp(2rem, 4vw, 4.5rem) 0; background: var(--orchid-light); }
+  .album:focus { outline: none; }
+  .bar { justify-content: space-between; margin-bottom: 1.6rem; }
+  .steps button { border: 1px solid var(--plum); background: none; color: var(--plum); font-size: 1.4rem; border-radius: 50%; width: 46px; height: 46px; cursor: pointer; }
+  .steps button:hover { color: var(--surface); background: var(--plum); }
+  #progress { font: italic 1.14rem var(--editorial); color: var(--plum); font-variant-numeric: tabular-nums; }
+  article:not([hidden]) { display: grid; grid-template-columns: 42% 1fr; margin-top: 1.4rem; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+  .still { position: relative; min-height: 15rem; overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .still span { position: absolute; left: 1rem; bottom: 1rem; padding: .4rem .8rem; border-radius: var(--radius-full); background: var(--porcelain); color: var(--plum); font-size: .8rem; }
+  .text { padding: clamp(1.4rem, 3.3vw, 3rem); color: var(--text-sec); }
+  h3 { font-size: clamp(1.9rem, 3vw, 2.65rem); margin: .75rem 0 .4rem; }
+  blockquote { color: var(--plum); font: italic 1.25rem/1.45 var(--editorial); margin: 1.25rem 0 1rem; }
+  article .read { margin-top: 1.4rem; }
+  .note { margin-top: 1rem; }
+  .cast { align-items: start; padding-block: clamp(3rem, 6vw, 6rem); }
+  details { border-bottom: 1px solid var(--border); }
+  summary { cursor: pointer; font-weight: 650; color: var(--plum); padding: 1rem 0; }
+  summary::marker { color: var(--orchid-text); }
+  details p { padding-bottom: 1.5rem; color: var(--text-sec); }
+  @media (max-width: 740px) {
+    .cover, .cast, article:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .cover { gap: 1rem; }
+    figure { order: -1; width: min(98%, 26rem); margin: auto; }
+    figure img { aspect-ratio: 1.5; object-position: center 36%; }
+    h1 { margin-block: .6rem; }
+    .actions { margin-top: 1rem; gap: .4rem 1rem; font-size: .9rem; }
+    .still { min-height: 0; aspect-ratio: 2; }
+    .steps:not([hidden]) { justify-content: space-between; width: 100%; }
+    .bar { margin-bottom: 1rem; }
   }
-  .kisah-hero .section-label { background: rgba(208,101,165,.2); color: var(--orchid); }
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    margin: 0.6rem 0 1rem;
-  }
-  .lede { font-size: 1.1rem; color: rgba(252,250,246,.7); max-width: 56ch; line-height: 1.75; }
-
-  .kisah-list { padding: 3rem 0 5rem; }
-
-  /* character strip */
-  .char-strip { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
-  .char-row { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 0.6rem; }
-  .char-node { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-sec); font-weight: 500; }
-  .char-dot { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border); }
-  .ch-aisyah { background: linear-gradient(135deg,#D065A5,#A63A7C); }
-  .ch-mak    { background: linear-gradient(135deg,#9B59B6,#6C3483); }
-  .ch-opah   { background: linear-gradient(135deg,#4A1530,#2A0C1C); }
-  .ch-mei    { background: linear-gradient(135deg,#E74C3C,#C0392B); }
-  .ch-priya  { background: linear-gradient(135deg,#2ECC71,#1A8A4A); }
-  .char-note { font-size: 0.8rem; color: var(--text-muted); }
-
-  /* full babak rows */
-  .babak-full { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 3rem; }
-  .bf-row {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 2.5rem;
-    align-items: center;
-    padding: 2rem;
-    background: var(--porcelain);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    transition: box-shadow 0.3s;
-  }
-  .bf-row:not(.bf-tbd):hover { box-shadow: 0 8px 32px rgba(74,21,48,0.08); }
-  .bf-flip { direction: rtl; }
-  .bf-flip > * { direction: ltr; }
-  .bf-tbd { opacity: 0.6; }
-
-  .bf-swatch {
-    color: var(--palet-malam);
-    width: 100%;
-    aspect-ratio: 4/3;
-    border-radius: var(--radius-md);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-  }
-
-  .bf-dark { color: var(--porcelain); }
-  .bf-no { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; }
-  .bf-masa { font-size: 0.8rem; font-style: italic; }
-
-  .bf-tags { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
-  .bf-babak, .bf-usia {
-    font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem;
-    border-radius: var(--radius-full); background: var(--orchid-light); color: var(--orchid-text);
-  }
-  .bf-content h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: var(--plum); letter-spacing: -0.02em; margin-bottom: 0.3rem; }
-  .bf-label { font-size: 0.85rem; color: var(--orchid-text); font-weight: 600; margin-bottom: 0.6rem; }
-  .bf-ring { color: var(--text-sec); line-height: 1.65; margin-bottom: 1.25rem; }
-  .bf-coming { font-size: 0.88rem; color: var(--text-muted); font-style: italic; }
-
-  @media (max-width: 860px) {
-    .bf-row, .bf-flip { grid-template-columns: 1fr; direction: ltr; }
-    .bf-swatch { aspect-ratio: 16/5; }
+  @media (prefers-reduced-motion: no-preference) {
+    article:not([hidden]) .text, details[open] p { animation: enter .3s ease-out; }
+    article:not([hidden]) img { animation: develop .7s ease-out; }
+    @keyframes enter { from { opacity: 0; transform: translateY(.5rem); } }
+    @keyframes develop { from { transform: scale(1.04); } }
   }
 </style>
+
+<script>
+  const album = document.querySelector<HTMLElement>('#pilih')!;
+  const tabs = Array.from(album.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
+  const progress = album.querySelector('#progress')!;
+  const format = (n: number) => String(n).padStart(2, '0');
+  let current = 0;
+
+  function select(index: number, focus = false) {
+    current = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === current ? 0 : -1;
+      tab.setAttribute('aria-selected', String(i === current));
+      panels[i].hidden = i !== current;
+    });
+    const active = tabs[current];
+    progress.textContent = `${format(current + 1)} / ${format(tabs.length)}`;
+    if (focus) active.focus({ preventScroll: true });
+    const rail = active.parentElement!;
+    if (rail.scrollWidth > rail.clientWidth) {
+      rail.scrollLeft += active.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - active.offsetWidth) / 2;
+    }
+    if (panels[current].getBoundingClientRect().top > window.innerHeight - 180) {
+      album.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const keys: Record<string, number> = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      select(keys[event.key], true);
+    });
+  });
+  album.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => select(current + Number(button.dataset.step)));
+  });
+  // Only the photo captures horizontal swipes; the text remains selectable.
+  for (const photo of album.querySelectorAll<HTMLElement>('.still')) {
+    let start: number | undefined;
+    photo.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      start = event.clientX;
+      photo.setPointerCapture(event.pointerId);
+    });
+    photo.addEventListener('pointercancel', () => { start = undefined; });
+    photo.addEventListener('pointerup', event => {
+      if (start === undefined || !event.isPrimary) return;
+      const distance = event.clientX - start;
+      start = undefined;
+      if (Math.abs(distance) >= 50) select(current + (distance < 0 ? 1 : -1));
+    });
+  }
+  // Keep all six reading links available without JavaScript.
+  panels.slice(1).forEach(panel => { panel.hidden = true; });
+  progress.textContent = `01 / ${format(tabs.length)}`;
+  album.querySelector<HTMLElement>('#chooser')!.hidden = false;
+  album.querySelector<HTMLElement>('.steps')!.hidden = false;
+</script>

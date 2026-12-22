@@ -20,7 +20,9 @@
 - [ ] Sahkan sumber setiap bab dan dapatkan semakan klinikal sebenar, termasuk ubat, kesuburan, kehamilan, gejala kecemasan dan saringan. Kekalkan label draf dan `noindex` sehingga diluluskan.
 - [x] Carian tempatan `/carian/` merentas 60 bab, 14 artikel dan enam babak. Tapis mengikut panduan, papar pautan Bantuan dan sediakan senarai tanpa skrip. Uji tanpa penghantaran atau simpanan kata carian.
 - [x] Semak kelulusan semua halaman binaan sebelum kedua-dua mod `deploy.sh` mencapai `rsync`. Kekalkan pratonton draf tempatan.
-- [ ] Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
+- [x] Glosari Kesihatan `/glosari/`: 100 istilah draf, 10 kategori, padanan bahasa Inggeris, alias, bacaan berkaitan dan sumber. Carian bersama memuatkan 80 bacaan dan 100 istilah.
+- [ ] Semak definisi, padanan bahasa dan 68 sumber glosari bersama penyemak klinikal sebelum penerbitan.
+- [ ] Aku Normal Ke?, Mitos atau Fakta, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
 
 ## 1. Asas dan Git
 - [x] 17 Dis 2026: `npm run build` menghasilkan 29 halaman. Laman diterbitkan di `/volume1/web/isterisihat` pada SSNAS.
@@ -44,7 +46,7 @@ Untuk mengulang ujian navigasi selepas `npm run build` (Git Bash, dari direktori
 ```sh
 npm install --prefix .shots/qa-tools --no-save playwright@1.65.2
 node .shots/qa-tools/node_modules/playwright/cli.js install chromium firefox webkit
-NODE_PATH=.shots/qa-tools/node_modules node --test tests/navigation.cjs
+NODE_PATH=.shots/qa-tools/node_modules node --test --test-concurrency=1 tests/navigation.cjs tests/illustrations.cjs
 ```
 
 ## 3. Kandungan dan semakan klinikal
@@ -106,8 +108,9 @@ Setiap baris memerlukan lapan fail unik yang disemak pengguna. Pasang satu babak
 - [ ] 12. `npm run build` dan Playwright lulus: semua imej dimuatkan, tiada limpahan pada 375px dan 1440px, semua pautan babak berfungsi. Semak tangkap layar bersama pengguna.
 
 ## 5. Animasi
-- [ ] Inventori komponen aktif untuk Teknik, Posisi, kategori dan cerita. Bezakan animasi sedia ada, ruang sementara dan cadangan lama dalam `README.md` sebelum menetapkan jumlah.
-- [ ] Selepas skop diluluskan, uji satu contoh dengan gerakan biasa dan `prefers-reduced-motion`. Semak kebolehbacaan dan saiz aset sebelum meneruskan secara berperingkat.
+- [x] Kawalan Main, Jeda dan Ulang untuk ilustrasi utama Teknik, 36 kad Teknik dan 24 kad Posisi. Jeda di luar paparan dan mulakan dalam keadaan pegun jika gerakan dikurangkan.
+- [x] Interaksi ilustrasi langit di halaman utama, telefon dan empat ikon penerangan di IsteriSihat, peta sakit, rajah jenis FGM serta atlas kedua-dua panduan. Gunakan peralihan pendek untuk pilihan, bukan gerakan anatomi berulang.
+- [ ] Semak kebolehgunaan pada peranti sentuh sebenar, pembaca skrin dan zum 200%. Kerja foto Aisyah masih dijeda.
 
 ## 6. Jaminan kualiti setiap keluaran
 - [ ] Jalankan `npm run build`. Uji pautan dalaman dan imej pada binaan `dist/` dengan Playwright pada 375 dan 1440px. Sertakan 860 dan 861px untuk perubahan Teknik.

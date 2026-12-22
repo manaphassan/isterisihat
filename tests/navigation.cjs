@@ -37,6 +37,10 @@ for (const engine of [chromium, firefox, webkit]) {
     for (const [text, expected] of [
       ['Kenapa haid saya lewat?', '/topik/haid/'],
       ['PERIOD lambat', '/topik/haid/'],
+      ['ovulation', '/glosari/#ovulasi'],
+      ['Mati pucuk', '/glosari/#disfungsi-ereksi'],
+      ['Erectile dysfunction', '/glosari/#disfungsi-ereksi'],
+      ['Apa itu PrEP?', '/glosari/#prep'],
 
       ['Suami kurang berminat', '/suami/kisah/isteri-lebih-menginginkan-seks/'],
       ['Bab 60', '/suami/kisah/aku-bukan-sekadar-zakar-prestasi-atau-kemampuan-mendapatkan-anak/'],
@@ -57,7 +61,7 @@ for (const engine of [chromium, firefox, webkit]) {
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
     await page.locator('#clear').click();
     await focused('#query');
-    for (const [label, total] of [['SuamiSihat', 60], ['IsteriSihat', 14], ['Kisah Aisyah', 6]]) {
+    for (const [label, total] of [['SuamiSihat', 60], ['IsteriSihat', 14], ['Glosari', 100], ['Kisah Aisyah', 6]]) {
       await page.selectOption('#guide', { label });
       assert.equal(await results.count(), total);
     }
@@ -69,6 +73,25 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.waitForURL(origin + '/kisah/matang/');
     await page.goBack();
     assert.equal(await query.inputValue(), '');
+
+    await go('/glosari/');
+    const term = page.locator('#term');
+    const entries = page.locator('#entries article:visible');
+    await term.fill('mati pucuk');
+    assert.equal(await entries.count(), 1);
+    assert.equal(await entries.first().getAttribute('id'), 'disfungsi-ereksi');
+    await term.fill('cervix');
+    assert.equal(await entries.first().getAttribute('id'), 'serviks');
+    await page.selectOption('#category', { label: 'Hormon' });
+    assert.equal(await entries.count(), 0);
+    await term.clear();
+    assert.equal(await entries.count(), 3);
+    await page.locator('#reset').press('Enter');
+    assert.equal(await entries.count(), 100);
+    await page.locator('#alphabet a[href="#huruf-O"]').press('Enter');
+    await page.waitForURL(origin + '/glosari/#huruf-O');
+    await page.locator('#ovulasi summary').press('Enter');
+    assert(await page.locator('#ovulasi details a').isVisible());
 
     await go('/dewasa/topik/posisi/');
     const dialog = page.locator('dialog:modal');
@@ -143,9 +166,15 @@ for (const engine of [chromium, firefox, webkit]) {
     await plain.waitForURL(origin + '/bantuan/', { timeout: 5000 });
     assert(await plain.locator('main a[href="tel:999"]').first().isVisible());
 
+    await plain.goto(origin + '/kisah/');
+    assert.equal(await plain.locator('.pages article a:visible').count(), 6);
+    assert(await plain.locator('#chooser').isHidden());
     await plain.goto(origin + '/carian/');
     assert(await plain.locator('#tools').isHidden());
-    assert.equal(await plain.locator('#readings a:visible').count(), 80);
+    assert.equal(await plain.locator('#readings a:visible').count(), 180);
+    await plain.goto(origin + '/glosari/');
+    assert(await plain.locator('#filters').isHidden());
+    assert.equal(await plain.locator('#entries article:visible').count(), 100);
     await plain.goto(origin + '/suami/topik/');
     await plain.locator('a[href="#pilih-bahagian"]').press('Enter');
     await plain.waitForURL(origin + '/suami/topik/#pilih-bahagian', { timeout: 5000 });

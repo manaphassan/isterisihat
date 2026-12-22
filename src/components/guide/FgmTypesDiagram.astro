@@ -100,13 +100,13 @@ const JENIS = [
   .chip span {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 1rem;
     border-radius: var(--radius-full);
     border: 1px solid rgba(252, 250, 246, 0.25);
     font-size: 0.85rem;
     font-weight: 600;
-    transition: background 0.2s, border-color 0.2s;
+
   }
   .chip input:checked + span { background: var(--orchid-text); border-color: var(--orchid); color: #fff; }
   .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
@@ -116,9 +116,13 @@ const JENIS = [
 
   .base path, .base circle, .base ellipse { stroke: rgba(252, 250, 246, 0.85); stroke-width: 1.6; }
   .mons { stroke-dasharray: 4 5; opacity: 0.5; }
-  .z { fill: transparent; transition: fill 0.35s; }
+  .z { fill: transparent; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.diskret)) .z { transition: fill .2s; }
+    :global(html:not(.diskret)) :is(.z-seal, .z-marks) { transition: opacity .2s; }
+  }
   .z-majora, .z-minora { stroke: none !important; }
-  .z-seal, .z-marks { opacity: 0; transition: opacity 0.35s; }
+  .z-seal, .z-marks { opacity: 0; }
   .z-seal .seam, .z-seal .stitch { stroke: #FF8A80 !important; stroke-width: 1.4; }
   .z-seal .hole { fill: var(--plum); }
   .z-marks path { stroke: #FF8A80 !important; stroke-width: 2.2; }

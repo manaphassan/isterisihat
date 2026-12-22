@@ -1,0 +1,32 @@
+---
+interface Props {
+  brand: 'kita' | 'isteri' | 'suami';
+  inverse?: boolean;
+}
+const { brand, inverse = false } = Astro.props;
+const name = { kita: 'Kita', isteri: 'Isteri', suami: 'Suami' }[brand];
+---
+<a class:list={['wordmark', brand, { inverse }]} href={brand === 'kita' ? '/' : `/${brand}/`} aria-label={`${name}Sihat`}>
+  <svg viewBox="0 0 40 40" width="35" height="35" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <circle cx="20" cy="10" r="5" fill="var(--ink)" stroke="none" />
+    <path d="M20 35Q4 32 4 14Q20 17 20 35ZM20 35Q36 32 36 14Q20 17 20 35Z" />
+    <path d="M10 22Q20 30 20 36Q20 30 30 22" />
+  </svg>
+  <span>{name}<em>Sihat</em></span>
+</a>
+<style>
+  .wordmark {
+    --ink: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: .14em;
+    font: bold clamp(1.16rem, 3vw, 1.8rem)/1 var(--editorial);
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+  .isteri { --ink: var(--orchid-text); color: var(--plum); }
+  .inverse { --ink: var(--orchid-on-dark); color: var(--porcelain); margin-bottom: .75rem; }
+  svg { width: 1.24em; height: 1.24em; }
+  em { color: var(--ink); font-weight: 400; }
+  @media (max-width: 360px) { .wordmark:not(.inverse) svg { display: none; } }
+</style>

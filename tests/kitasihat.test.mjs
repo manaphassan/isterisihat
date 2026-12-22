@@ -39,6 +39,27 @@ test('Carian menyenaraikan 80 bacaan tanpa pautan pendua', () => {
   for (const [path, html] of pages) assert.ok(html.includes('href="/carian/"'), path);
 });
 
+test('Glosari: 100 istilah A–Z dengan sumber, bacaan dan pautan carian', () => {
+  const terms = JSON.parse(readFileSync('src/data/glosari.json', 'utf8'));
+  const sources = JSON.parse(readFileSync('src/data/rujukan.json', 'utf8'));
+  const glossary = main('/glosari/');
+  assert.match(pages.get('/glosari/'), /data-publication="draft"/);
+  assert.match(pages.get('/glosari/'), /noindex/);
+  assert.equal(new Set(terms.map(t => t.id)).size, 100);
+  assert.equal(new Set(terms.map(t => t.kategori)).size, 10);
+  const articles = [...glossary.matchAll(/<article id="([^"]+)"[\s\S]*?<\/article>/g)];
+  assert.equal(articles.length, terms.length);
+  assert.deepEqual(articles.map(m => m[1]), [...terms].sort((a, b) => a.istilah.localeCompare(b.istilah, 'ms')).map(t => t.id));
+  for (const [html, id] of articles) {
+    const term = terms.find(t => t.id === id);
+    const source = sources.find(s => s.id === term.rujukan);
+    assert.ok(source?.url && html.includes(source.url), id);
+    assert.ok(html.includes(`href="${term.bacaan}"`) && pages.has(term.bacaan), id);
+    assert.match(html, /Draf · belum disemak doktor/, id);
+    assert.ok(main('/carian/').includes(`href="/glosari/#${id}"`), id);
+  }
+});
+
 test('Kisah Aisyah: enam babak, urutan bacaan dan laluan bantuan', () => {
   const stages = ['anak', 'remaja', 'dewasa-muda', 'ibu', 'matang', 'opah'];
   const paths = stages.map(stage => `/kisah/${stage}/`);
@@ -61,6 +82,10 @@ test('Ilustrasi dewasa: panduan keselamatan tanpa skor yang belum disahkan', () 
   for (const [path, card, count] of [['/teknik/', 'data-technique', 36], ['/posisi/', 'data-position', 24]]) {
     const content = main(path);
     assert.equal(content.split(`${card}="`).length - 1, count, path);
+    assert.equal(content.match(/<div\b[^>]*\bdata-playback\b/g)?.length, count + Number(path === '/teknik/'), path);
+    for (const [animation] of content.matchAll(/<animate(?:Motion|Transform)?\b[^>]*>/g)) {
+      assert.match(animation, /\sbegin="indefinite"/, path);
+    }
     assert.match(content, /href="\/dewasa\/topik\/posisi\/"/, path);
     assert.doesNotMatch(content, /class="(?:tc-stat|pos-meter)"/, path);
   }

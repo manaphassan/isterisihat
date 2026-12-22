@@ -1,6 +1,7 @@
 ---
 import { KATEGORI, KATEGORI_INFO } from "../../data/kategori";
 import { siteBrand } from '../../lib/brand';
+import Wordmark from './Wordmark.astro';
 const shared = siteBrand(Astro.url.pathname) !== 'isteri';
 ---
 
@@ -16,13 +17,7 @@ const shared = siteBrand(Astro.url.pathname) !== 'isteri';
         ) : (
             <div class="ftr-grid">
                 <div class="ftr-brand">
-                    <img
-                        src="/logo_isterisihat.svg"
-                        alt="IsteriSihat"
-                        width="140"
-                        height="38"
-                        class="ftr-logo"
-                    />
+                    <Wordmark brand="isteri" inverse />
                     <p>
                         Panduan kesihatan seksual wanita dalam Bahasa Malaysia,
                         berasaskan kajian dan tanpa rasa malu.
@@ -131,11 +126,7 @@ const shared = siteBrand(Astro.url.pathname) !== 'isteri';
         gap: 2rem;
         margin-bottom: 2.5rem;
     }
-    .ftr-logo {
-        margin-bottom: 0.75rem;
-        filter: brightness(0) invert(1);
-        opacity: 0.9;
-    }
+
     .ftr-brand p {
         font-size: 0.9rem;
         color: rgba(255, 255, 255, 0.6);

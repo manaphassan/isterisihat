@@ -15,7 +15,7 @@ const parts = sisi ? [
   ['Faraj', 'Saluran yang menghubungkan serviks dengan bukaan faraj pada vulva.'],
 ];
 ---
-<div class="atlas" data-sensitif>
+<div class="atlas" data-pelvis-map data-sensitif>
   <div class="viewport" tabindex="0" aria-label="Rajah boleh ditatal apabila dizum" role="region">
     <svg viewBox="0 0 500 360" role="img" aria-label={sisi ? 'Keratan sisi pelvis. Bahagian hadapan tubuh di sebelah kiri.' : 'Sistem pembiakan dilihat dari hadapan.'}>
       {sisi ? (
@@ -55,8 +55,11 @@ const parts = sisi ? [
   .viewport { overflow:auto; aspect-ratio: 500/360; align-self:center; width:100%; }
   .atlas > div { min-width:0; }
   svg { width:100%; display:block; stroke:var(--porcelain); stroke-width:2; fill:var(--plum-light); stroke-linejoin:round; }
-  svg > g { cursor:pointer; transition:stroke .25s; }
-  svg > g:hover, svg > g.active { stroke:var(--palet-petang); stroke-width:4; }
+  svg > g { cursor:pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.diskret)) svg > g { transition:stroke .2s, stroke-width .2s; }
+  }
+  svg > g:is(:hover, :focus-visible, .active) { stroke:var(--palet-petang); stroke-width:4; }
   summary { padding:.7rem 0; cursor:pointer; font-weight:700; }
   details { border-top:1px solid var(--orchid); }
   details[open] summary { color:var(--palet-petang); }
@@ -66,20 +69,28 @@ const parts = sisi ? [
   @media(max-width:800px) { .atlas { grid-template-columns:100%; } }
 </style>
 <script>
-  import { animate } from 'animejs';
-  for (const atlas of document.querySelectorAll<HTMLElement>('.atlas')) {
+  for (const atlas of document.querySelectorAll<HTMLElement>('[data-pelvis-map]')) {
     const svg = atlas.querySelector('svg')!;
+    svg.setAttribute('role', 'group');
     const sections = atlas.querySelectorAll('details');
     const groups = svg.querySelectorAll<SVGGElement>(':scope > g');
     groups.forEach((group, i) => {
       const section = sections[i];
-      group.classList.toggle('active', section.open);
-      group.addEventListener('click', () => { section.open = true; });
-      section.addEventListener('toggle', () => {
+      const summary = section.querySelector('summary')!;
+      group.setAttribute('role', 'button');
+      group.setAttribute('tabindex', '0');
+      group.setAttribute('aria-label', summary.textContent!);
+      const sync = () => {
         group.classList.toggle('active', section.open);
-        if (section.open && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          animate(group, { opacity: [.45, 1], duration: 280 });
-        }
+        group.setAttribute('aria-expanded', String(section.open));
+      };
+      sync();
+      section.addEventListener('toggle', sync);
+      group.addEventListener('click', () => summary.click());
+      group.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!event.repeat) summary.click();
       });
     });
     const range = atlas.querySelector('input')!;

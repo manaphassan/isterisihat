@@ -5,7 +5,7 @@ import { KISAH, kisahUrl } from '../data/kisah';
 import { bacaan, babUrl, noBab } from '../lib/suami';
 import { topikUrl } from '../lib/topik';
 
-const [chapters, topics] = await Promise.all([bacaan(), getCollection('topik')]);
+const [chapters, topics, terms] = await Promise.all([bacaan(), getCollection('topik'), getCollection('glosari')]);
 const readings = [
   ...topics.sort((a, b) => a.data.susunan - b.data.susunan).map(entry => ({
     guide: 'IsteriSihat', url: topikUrl(entry), title: entry.data.tajuk,
@@ -21,6 +21,11 @@ const readings = [
     summary: entry.data.ringkasan, label: `Bab ${noBab(entry.data.nombor)} · Dewasa`,
     draft: entry.data.semakan.status === 'draf',
   })),
+  ...terms.sort((a, b) => a.data.istilah.localeCompare(b.data.istilah, 'ms')).map(({ id, data }) => ({
+    guide: 'Glosari', url: `/glosari/#${id}`, title: data.istilah,
+    summary: data.maksud, label: data.english, draft: data.semakan.status === 'draf',
+    aliases: [data.english, ...data.alias].join('|'),
+  })),
 ];
 
 // Common questions whose wording is absent from the title and summary.
@@ -35,7 +40,7 @@ const keywords: Record<string, string> = {
   '/suami/kisah/hubungan-intim-semasa-kehamilan-dan-selepas-bersalin/': 'sakit',
 };
 ---
-<SiteLayout title="Carian — KitaSihat" description="Cari topik, bab dan kisah dalam kedua-dua panduan KitaSihat." noindex>
+<SiteLayout title="Carian — KitaSihat" description="Cari topik, bab, kisah dan istilah kesihatan dalam KitaSihat." noindex>
   <section class="search" aria-labelledby="heading">
     <h1 id="heading">Cari dalam KitaSihat</h1>
 
@@ -49,17 +54,19 @@ const keywords: Record<string, string> = {
           <option>SuamiSihat</option>
           <option>IsteriSihat</option>
           <option>Kisah Aisyah</option>
+          <option>Glosari</option>
         </select>
       </label>
       <button type="button" id="clear">Kosongkan</button>
       <p>Carian diproses pada peranti ini. KitaSihat tidak menghantar atau menyimpan kata carian anda.</p>
     </div>
     <noscript><p>Gunakan fungsi cari dalam halaman pada pelayar anda untuk mencari tajuk dalam senarai ini.</p></noscript>
+    <p><a href="/glosari/">Glosari Kesihatan A–Z</a></p>
     <p id="help">Perlukan sokongan segera? <a href="/bantuan/" tabindex="0">Dapatkan bantuan di Malaysia</a></p>
     <h2><span id="count" role="status" aria-atomic="true">{readings.length} bacaan</span></h2>
     <ol id="readings">
       {readings.map(item => (
-        <li data-guide={item.guide} data-keywords={keywords[item.url]}>
+        <li data-guide={item.guide} data-keywords={'aliases' in item ? item.aliases : keywords[item.url]}>
           <small>{[item.guide, item.label, item.draft && 'Draf'].filter(Boolean).join(' · ')}</small>
           <a href={item.url} tabindex="0">{item.title}</a>
           <p>{item.summary}</p>
@@ -89,29 +96,23 @@ const keywords: Record<string, string> = {
 </style>
 
 <script>
+  import { words } from '../lib/carian';
   const input = document.querySelector<HTMLInputElement>('#query')!;
   const guide = document.querySelector<HTMLSelectElement>('#guide')!;
   const list = document.querySelector<HTMLOListElement>('#readings')!;
   const count = document.querySelector('#count')!;
-  const aliases: Record<string, string> = {
-    period: 'haid', menstruasi: 'haid', datangbulan: 'haid', lambat: 'lewat',
-    mengandung: 'hamil', kehamilan: 'hamil',
-    melahirkan: 'bersalin', beranak: 'bersalin', menopause: 'menopaus',
-    libido: 'keinginan', nafsu: 'keinginan', berminat: 'keinginan',
-    onani: 'masturbasi', persetubuhan: 'seks', consent: 'persetujuan',
-    tolong: 'bantuan', pertolongan: 'bantuan', sokongan: 'bantuan', help: 'bantuan',
-  };
-  const words = (value: string) => (value.toLowerCase().replace(/\bdatang bulan\b/g, 'haid').match(/[a-z0-9]+/g) ?? [])
-    .map(word => Object.hasOwn(aliases, word) ? aliases[word] : word);
   const help = document.querySelector('#help')!;
-  const ignore = new Set(['apa', 'apakah', 'kenapa', 'mengapa', 'bagaimana', 'adakah', 'saya', 'yang', 'dan', 'untuk', 'mendapatkan', 'tanda']);
+  const ignore = new Set(['apa', 'apakah', 'itu', 'maksud', 'maksudnya', 'kenapa', 'mengapa', 'bagaimana', 'adakah', 'saya', 'yang', 'dan', 'untuk', 'mendapatkan', 'tanda']);
   const rows = Array.from(list.querySelectorAll('li'), row => {
     const title = words(row.querySelector('a')!.textContent ?? '');
     const label = words(row.querySelector('small')!.textContent ?? '');
-    const keywords = words(row.dataset.keywords ?? '');
+    const names = (row.dataset.keywords ?? '').split('|').map(words);
+    const keywords = names.flat();
     const summary = words(row.querySelector('p')!.textContent ?? '');
     const terms = [...title, ...label, ...keywords, ...summary];
-    return { row, title, keywords, terms, phrases: [title, label, keywords, summary].map(field => field.join(' ')) };
+    const phrases = [title, label, ...names, summary].map(field => field.join(' '));
+    const definitions = row.dataset.guide === 'Glosari' ? [title, ...names].map(field => field.join(' ')) : [];
+    return { row, title, keywords, terms, phrases, definitions };
   });
 
   function update() {
@@ -119,6 +120,7 @@ const keywords: Record<string, string> = {
     const meaningful = tokens.filter(word => !ignore.has(word));
     const query = [...new Set(meaningful.length ? meaningful : tokens)];
     const phrase = query.join(' ');
+    const lookup = tokens.filter(token => !['apa', 'apakah', 'itu', 'maksud', 'maksudnya'].includes(token)).join(' ');
     const support = ['bantuan', 'kecemasan', '999', '15999', 'oscc'].includes(phrase);
     help.classList.toggle('suggested', support);
     const results = [];
@@ -128,8 +130,9 @@ const keywords: Record<string, string> = {
       item.row.hidden = !matchesGuide || !matchesTerms || (support && !item.keywords.includes(phrase));
       if (item.row.hidden) continue;
       const exact = phrase && item.phrases.some(field => field.includes(phrase));
+      const definition = lookup && item.definitions.includes(lookup);
       const titleHits = query.filter(word => item.title.some(term => term.startsWith(word))).length;
-      results.push({ row: item.row, score: (exact ? query.length + 1 : 0) + titleHits });
+      results.push({ row: item.row, score: definition ? 2 * query.length + 2 : (exact ? query.length + 1 : 0) + titleHits });
     }
     results.sort((a, b) => b.score - a.score);
     list.append(...results.map(item => item.row));

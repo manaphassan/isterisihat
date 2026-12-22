@@ -1,6 +1,5 @@
 ---
-import StoryPhoto from './StoryPhoto.astro';
-import city from '../../assets/photography/kl.jpg';
+
 const MITOS = [
   { salah: 'Kalau tak berdarah malam pertama, dah tak dara lah…', betul: 'Tiada ujian saintifik untuk "dara". Darah bukan bukti apa-apa.' },
   { salah: 'Air sireh paling bagus untuk keputihan!', betul: 'Faraj membersihkan diri sendiri. Douching menaikkan risiko jangkitan.' },
@@ -11,7 +10,7 @@ const MITOS = [
 ---
 
 <section class="prolog-hero" id="prolog-hero">
-  <StoryPhoto src={city} alt="" cover />
+
   <div class="bg-petals" aria-hidden="true">
     <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
       <path class="pt p1" d="M100 80Q150 40,185 90Q155 140,105 118Z" fill="#D065A5" opacity=".07"/>
@@ -24,64 +23,59 @@ const MITOS = [
   <div class="hero-inner">
     <!-- Left: headline -->
     <div class="hero-text">
-      <p class="hero-eyebrow" data-anim="in">IsteriSihat</p>
-      <h1 data-anim="in">Kenapa<br/>kita diam?</h1>
-      <p class="hero-sub" data-anim="in">
-        Tubuh wanita masih dibincangkan dalam bisikan — atau tidak langsung.<br/>
-        Ini perlu berubah. Bermula di sini.
-      </p>
-      <div class="hero-cta" data-anim="in">
-        <a href="/kisah/anak/" class="btn-primary">Baca Kisah Aisyah</a>
-        <a href="/topik/" class="btn-ghost">Terus ke Topik</a>
-      </div>
+      <p class="hero-eyebrow">Mitos atau fakta?</p>
+      <h2>Pernah dengar <em>ayat ini?</em></h2>
+      <p class="hero-sub">Petua dalam kumpulan keluarga kadang-kadang buat kita lebih keliru. Pilih mesej untuk membaca penjelasannya.</p>
+      <a href="/topik/" class="btn-ghost">Semak panduan kesihatan →</a>
     </div>
 
     <!-- Right: phone mockup with myth bubbles -->
-    <div class="hero-phone" aria-hidden="true">
+    <div class="hero-phone">
       <div class="phone-shell">
         <div class="phone-top-bar">
           <span class="pt-dot"></span><span class="pt-dot"></span><span class="pt-dot"></span>
           <span class="pt-name">Keluarga Bahagia</span>
         </div>
-        <div class="phone-bubbles" id="phone-bubbles">
+        <div class="phone-bubbles" id="phone-bubbles" role="region" aria-label="Mitos dan fakta" tabindex="0">
           {MITOS.map((m, i) => (
-            <div class="bubble-pair" style={`--i:${i}`}>
-              <div class="bubble myth">{m.salah}</div>
-              <div class="bubble fact">{m.betul}</div>
-            </div>
+            <details class="bubble-pair" open={i === 0}>
+              <summary class="bubble myth"><strong>Mitos:</strong> {m.salah}</summary>
+              <div class="bubble fact"><strong>Fakta:</strong> {m.betul}</div>
+            </details>
           ))}
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Scroll cue -->
-  <div class="scroll-cue" aria-hidden="true">
-    <span>Tatal</span>
-    <svg width="16" height="24" viewBox="0 0 16 24"><path d="M8 0v20M2 14l6 6 6-6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
+
 </section>
 
 <style>
   .prolog-hero {
     position: relative;
     isolation: isolate;
-    min-height: 100svh;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     background: var(--plum);
     overflow: hidden;
-    padding: calc(var(--header-h) + 2rem) 1.5rem 4rem;
+    padding: 4rem 1.5rem;
   }
 
   .bg-petals { position: absolute; inset: 0; pointer-events: none; }
   .bg-petals svg { width: 100%; height: 100%; }
-  .pt { animation: petalDrift 28s linear infinite; transform-origin: center; }
-  .p2 { animation-duration: 36s; animation-direction: reverse; }
-  .p3 { animation-duration: 22s; }
-  .p4 { animation-duration: 42s; animation-direction: reverse; }
-  @keyframes petalDrift { to { transform: rotate(360deg); } }
+  .pt { transform-box: fill-box; transform-origin: center; }
+  .prolog-hero:has(.bubble-pair:nth-child(1)[open]) .p1,
+  .prolog-hero:has(.bubble-pair:nth-child(3)[open]) .p3 {
+    transform: translate(32px, 16px) rotate(24deg);
+  }
+  .prolog-hero:has(.bubble-pair:nth-child(5)[open]) .bg-petals svg { transform: translateY(24px); }
+  .prolog-hero:has(.bubble-pair:nth-child(2)[open]) .p2,
+  .prolog-hero:has(.bubble-pair:nth-child(4)[open]) .p4 {
+    transform: translate(-32px, -16px) rotate(-24deg);
+  }
 
   .hero-inner {
     position: relative;
@@ -90,7 +84,7 @@ const MITOS = [
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
     align-items: center;
-    max-width: var(--container);
+    max-width: 62rem;
     margin: 0 auto;
     width: 100%;
   }
@@ -101,15 +95,12 @@ const MITOS = [
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--orchid);
+    color: var(--orchid-on-dark);
     margin-bottom: 1rem;
   }
 
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    font-weight: 800;
-    line-height: 1.0;
+  h2 {
+    font: 400 clamp(2.6rem, 5vw, 4.3rem)/1.06 var(--editorial);
     color: var(--porcelain);
     letter-spacing: -0.03em;
     margin-bottom: 1.5rem;
@@ -123,7 +114,7 @@ const MITOS = [
     margin-bottom: 2.5rem;
   }
 
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  em { color: var(--orchid-on-dark); }
 
   .btn-ghost {
     display: inline-flex;
@@ -160,7 +151,7 @@ const MITOS = [
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   .pt-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.15); }
-  .pt-name { margin-left: auto; font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+  .pt-name { margin-left: auto; font-size: 0.75rem; color: var(--porcelain); }
 
   .phone-bubbles {
     padding: 1rem;
@@ -168,10 +159,15 @@ const MITOS = [
     flex-direction: column;
     gap: 0.75rem;
     max-height: 420px;
-    overflow: hidden;
+    overflow-y: auto;
+    scroll-padding: 1rem;
   }
 
-  .bubble-pair { display: flex; flex-direction: column; gap: 0.4rem; }
+  .bubble-pair { flex: none; }
+  .phone-bubbles:focus-visible, .myth:focus-visible {
+    outline: 2px solid var(--porcelain);
+    outline-offset: -3px;
+  }
 
   .bubble {
     max-width: 85%;
@@ -179,15 +175,14 @@ const MITOS = [
     border-radius: 16px;
     font-size: 0.78rem;
     line-height: 1.5;
-    animation: bubbleIn 0.4s var(--ease-spring) both;
-    animation-delay: calc(var(--i) * 0.9s);
+    overflow-wrap: anywhere;
   }
 
   .bubble.myth {
     background: rgba(255,255,255,0.08);
     color: rgba(255,255,255,0.75);
     border-radius: 4px 16px 16px 16px;
-    align-self: flex-start;
+    cursor: pointer;
   }
 
   .bubble.fact {
@@ -195,8 +190,7 @@ const MITOS = [
     border: 1px solid rgba(208, 101, 165, 0.4);
     color: rgba(252, 250, 246, 0.95);
     border-radius: 16px 4px 16px 16px;
-    align-self: flex-end;
-    animation-delay: calc(var(--i) * 0.9s + 0.5s);
+    margin: 0.4rem 0 0 auto;
   }
 
   @keyframes bubbleIn {
@@ -204,88 +198,32 @@ const MITOS = [
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* ── Scroll cue ── */
-  .scroll-cue {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    color: rgba(252,250,246,0.3);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    animation: scrollCue 2s ease-in-out infinite;
-    z-index: 2;
-  }
-  @keyframes scrollCue { 0%,100%{opacity:.3;transform:translateX(-50%) translateY(0)} 50%{opacity:.7;transform:translateX(-50%) translateY(6px)} }
-
-  /* ── Entrance animations ── */
-  [data-anim='in'] {
-    animation: heroFadeUp 0.8s var(--ease-spring) both;
-  }
-  .hero-eyebrow[data-anim='in'] { animation-delay: 0.1s; }
-  h1[data-anim='in'] { animation-delay: 0.25s; }
-  .hero-sub[data-anim='in'] { animation-delay: 0.4s; }
-  .hero-cta[data-anim='in'] { animation-delay: 0.55s; }
-  @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-anim='in'], .bubble, .pt { animation: none !important; opacity: 1 !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pt, .bg-petals svg { transition: transform 0.8s ease-out; }
+    .bubble-pair[open] .fact { animation: bubbleIn 0.4s var(--ease-spring) both; }
   }
 
   /* ── Responsive ── */
   @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
     .hero-sub { margin-inline: auto; }
-    .hero-cta { justify-content: center; }
+
+    .bg-petals svg { height: auto; }
     .hero-phone { order: 1; }
     .phone-shell { width: 240px; }
   }
 </style>
 
 <script>
-  import { animate, createScope } from 'animejs';
-
-  createScope({ root: document.getElementById('prolog-hero')! }).add((self) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    // Phone shell drops in
-    animate('.hero-phone .phone-shell', {
-      translateY: [60, 0],
-      opacity: [0, 1],
-      duration: 900,
-      delay: 300,
-      ease: 'spring(1,80,8,0)',
+  const phone = document.getElementById('phone-bubbles');
+  phone?.querySelectorAll<HTMLDetailsElement>('.bubble-pair').forEach((pair) => {
+    pair.addEventListener('toggle', () => {
+      if (!pair.open || !phone) return;
+      const bounds = pair.getBoundingClientRect();
+      const viewport = phone.getBoundingClientRect();
+      if (bounds.bottom > viewport.bottom) {
+        phone.scrollTop += Math.min(bounds.bottom - viewport.bottom, bounds.top - viewport.top);
+      }
     });
-
-    // Myth bubbles appear sequentially then highlight on hover
-    const pairs = document.querySelectorAll<HTMLElement>('.bubble-pair');
-    pairs.forEach((pair) => {
-      const myth = pair.querySelector<HTMLElement>('.bubble.myth');
-      const fact = pair.querySelector<HTMLElement>('.bubble.fact');
-      if (!myth || !fact) return;
-      pair.addEventListener('mouseenter', () => {
-        animate(myth, { opacity: 0.4, duration: 200, ease: 'linear' });
-        animate(fact, { scale: [1, 1.04], duration: 250, ease: 'spring(1,120,10,0)' });
-      });
-      pair.addEventListener('mouseleave', () => {
-        animate(myth, { opacity: 1, duration: 200, ease: 'linear' });
-        animate(fact, { scale: 1, duration: 250, ease: 'spring(1,120,10,0)' });
-      });
-    });
-
-    // Scroll cue fades out when user scrolls
-    const cue = document.querySelector<HTMLElement>('.scroll-cue');
-    if (cue) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 60) cue.style.opacity = '0';
-      }, { passive: true, once: true });
-    }
   });
 </script>

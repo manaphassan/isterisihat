@@ -13,6 +13,12 @@ Versi terdahulu IsteriSihat sudah diterbitkan di [SSNAS](https://isteri.suamisih
 
 Setiap peringkat: `npm run build`, ujian pautan, telefon, papan kekunci, gerakan minimum dan tanpa skrip. Jangan terbitkan draf; semak sumber, anatomi dan pandangan klinikal dengan penyemak sebenar. Kerja foto Aisyah dijeda.
 
+## Glosari dan ilustrasi
+
+- `src/data/glosari.json` mengandungi istilah BM, padanan bahasa Inggeris, alias, kategori, maksud, satu ID sumber, pautan bacaan dan status semakan. ID menjadi pautan tetap `/glosari/#id`. Kekalkan ID ketika menyunting tajuk. Semak definisi dengan penyemak yang berkelayakan; padanan URL tidak bermaksud kelulusan klinikal.
+- `/glosari/` dan `/carian/` menggunakan `src/lib/carian.ts` untuk padanan kata setempat. Senarai A–Z dan sumber boleh dibaca tanpa JavaScript. Jangan simpan carian. Pautan ke istilah tertentu boleh muncul dalam sejarah pelayar.
+- `IllustrationControls.astro` mengawal SVG Teknik dan Posisi, termasuk jeda di luar paparan. Gerakan dikurangkan bermula dengan ilustrasi pegun; tanpa JavaScript, animasi SVG tidak bermula. Rajah pendidikan bertindak balas pada pilihan pembaca. Uji dengan `tests/illustrations.cjs` seperti dalam [senarai semak](todo.md).
+
 ## Carian dan perlindungan penerbitan
 
 - `/carian/` menggunakan tajuk, ringkasan, label bab dan kata kunci pilihan. Senarai dijana semasa binaan dan ditapis dalam pelayar. Carian ini bukan carian teks penuh atau alat diagnosis. Tanpa JavaScript, gunakan fungsi cari pelayar. Tiada kata carian dihantar dalam URL atau disimpan oleh laman.

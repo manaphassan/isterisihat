@@ -1,12 +1,12 @@
 ---
 import StoryPhoto from './StoryPhoto.astro';
-import phone from '../../assets/photography/telefon.jpg';
-import books from '../../assets/photography/buku.jpg';
-import clinic from '../../assets/photography/klinik.jpg';
+import watch from '../../assets/photography/matang/03-watch.jpg';
+import bike from '../../assets/photography/matang/07-bike.jpg';
+import consultation from '../../assets/photography/matang/06-notes.jpg';
 const scenes = [
-  { src: phone, alt: 'Tangan memegang telefon bimbit' },
-  { src: books, alt: 'Buku-buku yang disusun bertingkat' },
-  { src: clinic, alt: 'Petugas kesihatan dengan stetoskop dan telefon' },
+  { src: watch, alt: 'Aisyah memeriksa jam tangannya dalam cahaya malap di bilik tidur.' },
+  { src: bike, alt: 'Aisyah dan anaknya, Hana, berbual sambil menolak basikal di taman.' },
+  { src: consultation, alt: 'Aisyah berbincang dengan Dr. Priya di klinik.' },
 ];
 const SEBAB = [
   { no: '01', tajuk: 'Malu dan aib', hurai: 'Seks dikaitkan dengan maruah keluarga dan kehormatan, bukan kesihatan. Bertanya bermakna mengaku tidak tahu — dan itu dianggap memalukan.' },
@@ -44,6 +44,8 @@ const SEBAB = [
 </section>
 
 <style>
+  .column:first-child :global(.photo img) { object-position: center 18%; }
+
   .diam-section {
     background: var(--surface);
     padding: 5rem 1.5rem;

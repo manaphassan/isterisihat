@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ReviewBadge from '../components/guide/ReviewBadge.astro';
+import { KISAH, kisahUrl } from '../data/kisah';
+import { babUrl } from '../lib/suami';
+import { topikUrl } from '../lib/topik';
+
+const [terms, sources, topics, chapters] = await Promise.all([
+  getCollection('glosari'), getCollection('rujukan'), getCollection('topik'), getCollection('kisah'),
+]);
+const references = new Map(sources.map(source => [source.id, source.data]));
+const titles = new Map([
+  ['/anatomi/', 'Makmal Anatomi'], ['/suami/anatomi/', 'Atlas anatomi lelaki'], ['/bantuan/', 'Bantuan di Malaysia'],
+  ...KISAH.filter(stage => stage.siap).map(stage => [kisahUrl(stage), stage.tajuk] as const),
+  ...topics.map(topic => [topikUrl(topic), topic.data.tajuk] as const),
+  ...chapters.map(chapter => [babUrl(chapter), chapter.data.tajuk] as const),
+]);
+const compare = new Intl.Collator('ms').compare;
+const categories = [...new Set(terms.map(entry => entry.data.kategori))].sort(compare);
+const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const groups = Map.groupBy(terms.sort((a, b) => compare(a.data.istilah, b.data.istilah)),
+  entry => entry.data.istilah[0].toUpperCase());
+---
+
+<SiteLayout title="Glosari Kesihatan — KitaSihat" description="Maksud istilah kesihatan dalam bahasa Melayu, padanan bahasa Inggeris dan bacaan berkaitan." noindex>
+  <section class="glossary" aria-labelledby="heading">
+    <h1 id="heading">Glosari Kesihatan</h1>
+    <p>Semak maksud istilah dalam bahasa Melayu atau cari padanannya dalam bahasa Inggeris.</p>
+    <div role="search" aria-label="Glosari" hidden id="filters">
+      <label>Cari istilah
+        <input type="search" id="term" placeholder="Contoh: mati pucuk, ovulation, HPV" autocomplete="off" spellcheck="false" maxlength="120" aria-controls="entries" />
+      </label>
+      <label>Kategori
+        <select id="category" aria-controls="entries">
+          <option value="">Semua kategori</option>
+          {categories.map(category => <option>{category}</option>)}
+        </select>
+      </label>
+      <button type="button" id="reset">Kosongkan</button>
+    </div>
+    <noscript><p>Pilih huruf atau gunakan fungsi cari dalam halaman pada pelayar anda.</p></noscript>
+    <nav aria-label="Indeks abjad" id="alphabet">
+      {alphabet.map(letter => groups.has(letter)
+        ? <a href={`#huruf-${letter}`}>{letter}</a> : <span>{letter}</span>)}
+    </nav>
+    <p role="status" id="total" aria-atomic="true">{terms.length} istilah</p>
+    <p class="note">Draf · Belum disemak doktor. Untuk pendidikan umum, bukan diagnosis. <a href="/bantuan/">Dapatkan bantuan</a></p>
+    <div id="entries">
+      {Array.from(groups, ([letter, entries]) => (
+        <section data-letter={letter} aria-labelledby={`huruf-${letter}`}>
+          <h2 id={`huruf-${letter}`} tabindex="-1">{letter}</h2>
+          {entries.map(({ id, data }) => {
+            const source = references.get(data.rujukan.id);
+            const title = titles.get(data.bacaan);
+            if (!source?.url || !title) throw new Error(`Semak sumber dan bacaan untuk ${id}`);
+            return (
+              <article id={id} tabindex="-1" data-category={data.kategori} data-terms={[data.istilah, data.english, ...data.alias].join(' ')}>
+                <small>{data.kategori}</small>
+                <h3>{data.istilah}</h3>
+                <p class="names"><span lang="en">{data.english}</span>{data.alias.length > 0 && ` · ${data.alias.join(', ')}`}</p>
+                <p>{data.maksud}</p>
+                <p class="related">Baca juga: <a href={data.bacaan}>{title}</a></p>
+                <details>
+                  <summary>Sumber dan semakan</summary>
+                  <p>{source.penulis}: <a href={source.url} rel="noreferrer">{source.tajuk}</a>{!source.disahkan && ' · Belum disahkan'}</p>
+                  <ReviewBadge semakan={data.semakan} />
+                </details>
+              </article>
+            );
+          })}
+          <a class="back" href="#heading">Kembali ke atas ↑</a>
+        </section>
+      ))}
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .glossary { width: min(90%, 46rem); margin: auto; padding: calc(var(--header-h) + 2rem) 0 5rem; overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--editorial); line-height: 1.15; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: .75rem; }
+  a, summary { color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+  #filters:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; }
+  label { flex: 1 1 13rem; display: grid; gap: .35rem; min-width: 0; font-weight: 650; }
+  label:first-child { flex-basis: 20rem; }
+  input, select, button { width: 100%; min-width: 0; min-height: 48px; padding: .65rem; border-radius: var(--radius-md); border: 1px solid var(--text-sec); background: var(--surface); color: var(--text); font: inherit; }
+  button { width: auto; background: var(--teal); color: var(--surface); cursor: pointer; font-weight: 650; }
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.7rem, 1fr)); gap: .35rem; margin-block: 1.5rem; }
+  nav a, nav span { text-align: center; line-height: 2.8rem; border-radius: var(--radius-md); }
+  nav a { background: var(--sage-mist); }
+  nav span, nav a[aria-disabled] { color: var(--text-sec); background: transparent; text-decoration: none; }
+  #total { font-weight: 700; }
+  .note, .names, details { color: var(--text-sec); font-size: .95rem; }
+  h2 { margin-top: 2rem; font-size: 2.4rem; color: var(--accent); }
+  article { padding-block: 1.4rem; border-bottom: 1px solid var(--border); }
+  article:target { border-left: 4px solid var(--teal); padding-inline: 1rem; background: var(--sage-mist); }
+  small { color: var(--accent); font-weight: 650; }
+  h3 { font-size: 1.65rem; margin: .25rem 0; }
+  .names { margin-bottom: .7rem; }
+  .related, details p { margin-block: .65rem; }
+  summary { cursor: pointer; padding: .55rem 0; }
+  .back { display: inline-block; padding: .85rem 0; }
+</style>
+
+<script>
+  import { words } from '../lib/carian';
+  const input = document.querySelector<HTMLInputElement>('#term')!;
+  const category = document.querySelector<HTMLSelectElement>('#category')!;
+  const count = document.querySelector('#total')!;
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-letter]'), group => ({
+    group,
+    link: document.querySelector<HTMLAnchorElement>(`#alphabet a[href="#huruf-${group.dataset.letter}"]`)!,
+    entries: Array.from(group.querySelectorAll('article'), entry => ({ entry, terms: words(entry.dataset.terms!) })),
+  }));
+  function filter() {
+    const query = words(input.value);
+    let total = 0;
+    for (const { group, link, entries } of groups) {
+      let matches = 0;
+      for (const { entry, terms } of entries) {
+        const inCategory = !category.value || entry.dataset.category === category.value;
+        entry.hidden = !inCategory || !query.every(word => terms.some(term => term.startsWith(word)));
+        if (!entry.hidden) matches++;
+      }
+      group.hidden = !matches;
+      if (matches) {
+        link.href = `#huruf-${group.dataset.letter}`;
+        link.removeAttribute('aria-disabled');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      }
+      total += matches;
+    }
+    count.textContent = total ? `${total} istilah` : 'Tiada istilah sepadan. Cuba ejaan lain atau pilih Semua kategori.';
+  }
+  function reset() {
+    input.value = '';
+    category.value = '';
+    filter();
+  }
+  input.addEventListener('input', filter);
+  category.addEventListener('change', filter);
+  document.querySelector('#reset')!.addEventListener('click', () => { reset(); input.focus(); });
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('[hidden]')) {
+      reset();
+      target.scrollIntoView();
+    }
+  });
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', reset);
+  document.querySelector<HTMLElement>('#filters')!.hidden = false;
+</script>

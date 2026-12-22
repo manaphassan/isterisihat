@@ -25,7 +25,7 @@ const LINK = "M396 262Q422 246 448 262";
     <path class="ln d1" pathLength="1" d={M_HALF} transform="scale(-1 1)"/>
     <g>
       <animateTransform attributeName="transform" type="rotate"
-        values="0 -48 92;-5 -48 92;4 -48 92;0 -48 92" dur="1.8s" begin="2.6s" repeatCount="indefinite"/>
+        values="0 -48 92;-5 -48 92;4 -48 92;0 -48 92" dur="1.8s" begin="indefinite" data-begin="2.6s" repeatCount="indefinite"/>
       <path class="ln d2" pathLength="1" d={M_ARM}/>
       <path class="dt" d="M-99 2V14M-103 3V16"/>
     </g>
@@ -54,9 +54,9 @@ const LINK = "M396 262Q422 246 448 262";
   <!-- Connection line + heart -->
   <g class="link">
     <path d={LINK} stroke="#D065A5" stroke-width="1.2" stroke-dasharray="3 4" opacity=".5"/>
-    <circle r="3" fill="#D065A5"><animateMotion dur="2s" repeatCount="indefinite" path={LINK}/></circle>
+    <circle r="3" fill="#D065A5"><animateMotion begin="indefinite" dur="2s" repeatCount="indefinite" path={LINK}/></circle>
     <circle r="2" fill="#FCFAF6" opacity=".7">
-      <animateMotion dur="2s" begin="1s" repeatCount="indefinite"
+      <animateMotion dur="2s" begin="indefinite" data-begin="1s" repeatCount="indefinite"
         keyPoints="1;0" keyTimes="0;1" calcMode="linear" path={LINK}/>
     </circle>
     <g class="heart">
@@ -64,8 +64,8 @@ const LINK = "M396 262Q422 246 448 262";
         fill="#D065A5" opacity=".6"/>
     </g>
     <circle cx="422" cy="252" r="14" stroke="#D065A5" stroke-width=".8">
-      <animate attributeName="r"       values="12;30;12" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".35;0;.35" dur="2.2s" repeatCount="indefinite"/>
+      <animate begin="indefinite" attributeName="r"       values="12;30;12" dur="2.2s" repeatCount="indefinite"/>
+      <animate begin="indefinite" attributeName="opacity" values=".35;0;.35" dur="2.2s" repeatCount="indefinite"/>
     </circle>
   </g>
 </svg>
@@ -96,6 +96,9 @@ const LINK = "M396 262Q422 246 448 262";
   }
   @keyframes heartPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
 
+  :global(html:not(.js)) .couple-svg * { animation: none; stroke-dashoffset: 0; }
+  :global(html:not(.js)) :is(.dt, .an, .link) { opacity: 1; }
+  :global([data-paused]) .couple-svg * { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
     .ln,.dt,.an,.link { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
   }
