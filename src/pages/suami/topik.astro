@@ -8,13 +8,14 @@ const tersedia = new Map(entries.map(entry => [entry.data.nombor, entry]));
   <section class="index">
     <a href="/suami/">← Prolog Farid dan Nadia</a>
     <h1>Cari mengikut topik</h1>
-    <p>{entries.length} daripada 60 bab tersedia sebagai draf untuk pembaca dewasa. Semua bab masih menunggu semakan doktor.</p>
+    <p>{entries.length} bab untuk pembaca dewasa. Semua bab masih dalam bentuk draf dan belum disemak oleh doktor.</p>
+    <a href="#pilih-bahagian">Langkau senarai bab dan pilih mengikut bahagian</a>
     <nav aria-label="Bab tersedia">
       {entries.map(e => <a href={babUrl(e)}>Bab {noBab(e.data.nombor)} · {e.data.tajuk}</a>)}
     </nav>
     {bahagian.map(({tajuk, bab}, i) => (
       <details id={`bahagian-${i+1}`}>
-        <summary>{tajuk}</summary>
+        <summary id={i === 0 ? 'pilih-bahagian' : undefined}>{tajuk}</summary>
         <ol start={bab[0].nombor}>
           {bab.map(b => {
             const entry = tersedia.get(b.nombor);

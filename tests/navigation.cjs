@@ -100,5 +100,11 @@ for (const engine of [chromium, firefox, webkit]) {
     await plain.locator('header .help').click({ timeout: 5000 });
     await plain.waitForURL(origin + '/bantuan/', { timeout: 5000 });
     assert(await plain.locator('main a[href="tel:999"]').first().isVisible());
+
+    await plain.goto(origin + '/suami/topik/');
+    await plain.locator('a[href="#pilih-bahagian"]').press('Enter');
+    await plain.waitForURL(origin + '/suami/topik/#pilih-bahagian', { timeout: 5000 });
+    await plain.keyboard.press('Enter');
+    assert(await plain.locator('#bahagian-1 ol').isVisible());
   });
 }

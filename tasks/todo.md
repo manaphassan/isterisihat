@@ -15,6 +15,7 @@
 - [x] Fasa 2f: Bahagian V (Bab 21–25) lengkap sebagai draf. 25/60 draf tersedia. Semakan klinikal masih diperlukan.
 - [ ] Sahkan panduan PEP, PrEP, ujian STI dan laluan rawatan kecemasan dengan sumber KKM sebelum penerbitan Bahagian V.
 - [x] Fasa 2g: Bahagian VI–XII (Bab 26–60) lengkap sebagai draf mengikut [indeks](../spec/kandungan.md). Semua 60 bab tersedia untuk semakan, bukan untuk penerbitan.
+- [x] [Semakan editorial 60 bab](audit-suami.md): bahasa, kesinambungan cerita, semakan sumber terpilih dan ujian pembaca. Semua bab masih draf.
 - [ ] Semak Bab 26–35 dan 59 bersama pakar perlindungan dan penasihat undang-undang Malaysia, khususnya Akta 792, pelaporan, OSCC dan bantuan kecemasan. Dapatkan pautan rasmi teks Akta 792 yang terkini untuk Bab 29.
 - [ ] Sahkan sumber setiap bab dan dapatkan semakan klinikal sebenar, termasuk ubat, kesuburan, kehamilan, gejala kecemasan dan saringan. Kekalkan label draf dan `noindex` sehingga diluluskan.
 - [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
@@ -50,10 +51,22 @@ NODE_PATH=.shots/qa-tools/node_modules node --test tests/navigation.cjs
 - [ ] `orgasme.mdx`: [kajian asal](https://pubmed.ncbi.nlm.nih.gov/19707929/) melaporkan 50% daripada semua peserta wanita; 67% hanya bagi subkumpulan yang pernah melakukan hubungan seks faraj.
 - [ ] `kehamilan.mdx`: cari sumber tepat bagi kadar kegagalan 20% kaedah tarik keluar. [CDC semasa](https://www.cdc.gov/contraception/about/) tidak menyenaraikannya; [jadual lama](https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6304a5.htm) menyatakan 22%.
 - [ ] Perincikan batas sampel [17 wanita](https://pubmed.ncbi.nlm.nih.gov/38739475/), dakwaan kepuasan [kedua-dua pasangan](https://pubmed.ncbi.nlm.nih.gov/28213723/), [tiga haid berturut-turut](https://www.nhs.uk/conditions/periods/) dan [hampir 3/4](https://www.acog.org/womens-health/faqs/when-sex-is-painful).
-- [ ] Semak inisial [Fu](https://pubmed.ncbi.nlm.nih.gov/28678639/), tambah sumber langsung OSCC dan [PEP](https://www.cdc.gov/hiv/prevention/pep.html), sahkan teks undang-undang, rekod penguatkuasaan dan fatwa asal.
+- [x] Betulkan inisial [Fu TJ](https://pubmed.ncbi.nlm.nih.gov/28678639/) dan tambah DOI pada rekod `herbenick2018`.
+- [ ] Semak sumber tempatan OSCC dan [PEP](https://www.cdc.gov/hiv/prevention/pep.html), sahkan teks undang-undang, rekod penguatkuasaan dan fatwa asal.
 - [ ] Sahkan nombor dan waktu operasi dalam `src/data/bantuan.ts` dengan sumber rasmi. Catat sumber dan tarikh semakan.
 - [ ] Semak 14 artikel `src/content/topik/` satu demi satu: padankan tuntutan dengan `src/data/rujukan.json`, uji pautan dan seragamkan istilah BM.
 - [ ] Dapatkan semakan doktor bagi setiap artikel. Pastikan `ReviewBadge.astro` memaparkan status, nama dan tarikh yang tepat; kekalkan label draf sementara menunggu.
+
+### Urutan semakan IsteriSihat
+
+- [ ] A. Semak `orgasme` dan `kehamilan` dahulu. Rekod sumber, batas sampel, tempoh dan sebab setiap pembetulan. Semak hasil dua artikel ini sebelum meneruskan.
+- [ ] B. Perlindungan: `persetujuan`, `sunat-perempuan`, `dara`. Semak laluan bantuan di Malaysia dan asingkan kenyataan perubatan, undang-undang serta agama.
+- [ ] C. Gejala: `sakit-semasa-seks`, `haid`, `keputihan`. Bezakan bila perlu ke klinik dan bila perlu rawatan segera.
+- [ ] D. Pencegahan: `seks-oral`, `mainan`, `posisi`. Padankan nasihat dengan Bab 19 dan 21–23 SuamiSihat.
+- [ ] E. Pendidikan asas: `apa-itu-seks`, `seks-dan-wanita`, `masturbasi`. Semak istilah, nada dan pengulangan.
+- [ ] Selepas setiap kumpulan A–E: `npm run build` dan `node --test tests/kitasihat.test.mjs` lulus. Semak pautan petikan, label semakan, Bantuan dan paparan telefon pada artikel yang berubah.
+- [ ] Selepas A–E: semak teks `anak`, `remaja`, `dewasa-muda`, kemudian `ibu`, `matang`, `opah`. Semak pautan dan kesinambungan setiap kumpulan tiga babak tanpa menjana foto.
+- [ ] Semak halaman terjejas dalam tiga pelayar, tanpa skrip, dengan papan kekunci, pembaca skrin dan zum 200%. Serahkan senarai isu klinikal dan undang-undang yang belum selesai kepada penyemak.
 
 ## 4. Kisah Aisyah (dijeda) · 12/48 disimpan, 8/48 diluluskan dan dipasang secara tempatan
 
