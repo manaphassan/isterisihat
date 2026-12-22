@@ -27,7 +27,7 @@ test('Pautan dan sasaran dalaman, bantuan serta keluar tanpa skrip', () => {
   }
 });
 
-test('Bahagian I–IV: draf lengkap, rujukan dan navigasi dua hala', () => {
+test('Bahagian I–V: draf lengkap, rujukan dan navigasi dua hala', () => {
   const index = main('/suami/topik/');
   const chapters = ['kenali-zakar-sendiri', 'buah-zakar-sebelah-lebih-rendah', 'saiz-zakar',
     'ereksi-waktu-pagi', 'apa-berlaku-ketika-ejakulasi', 'seks-keperluan-lelaki',
@@ -38,6 +38,9 @@ test('Bahagian I–IV: draf lengkap, rujukan dan navigasi dua hala', () => {
     'adakah-seks-sekadar-selak-henjut-dan-pancut', 'abang-dah-habis-saya-pula',
     'orgasme-lelaki-dan-wanita', 'posisi-hubungan-intim-keselesaan-dan-keselamatan',
     'keintiman-tanpa-penetrasi-dan-kehidupan-selepas-seks',
+    'seks-oral-dan-risiko-jangkitan', 'seks-anal-anatomi-dan-risiko-kecederaan',
+    'alat-bantuan-seksual-dewasa', 'fantasi-fetish-dan-batas-persetujuan',
+    'hubungan-sesama-lelaki-dan-kesihatan-seksual',
   ].map(slug => `/suami/kisah/${slug}/`);
   for (const [i, path] of chapters.entries()) {
     assert.ok(pages.has(path) && index.includes(path), path);
@@ -46,6 +49,11 @@ test('Bahagian I–IV: draf lengkap, rujukan dan navigasi dua hala', () => {
     assert.match(article, /Draf · belum disemak doktor/);
     assert.match(pages.get(path), /noindex/);
     assert.ok(article.match(/<h2\b/g)?.length >= 10, path);
+    if ([22, 23, 25].includes(i + 1)) {
+      const skip = article.match(/href="#([^"]+)"[^>]*>Langkau kisah<\/a>/)?.[1];
+      const headings = [...article.matchAll(/<h2\b[^>]*\bid="([^"]+)"/g)];
+      assert.ok(skip && skip === headings[1]?.[1], path);
+    }
     const citations = [...article.matchAll(/href="#(ruj-[^"]+)"/g)].map(m => m[1]);
     const references = [...article.matchAll(/\sid="(ruj-[^"]+)"/g)].map(m => m[1]);
     assert.ok(citations.length > 0, path);

@@ -12,7 +12,9 @@
 - [x] Fasa 2c: Bab 06–10 lengkap sebagai draf, 11/60 bab tersedia. Binaan 44 halaman dan 4 ujian regresi lulus. Bab baharu diuji pada 320–1440px dalam Chromium dan Firefox dengan dan tanpa JavaScript; semakan axe dalam Chromium lulus. Semakan doktor masih diperlukan.
 - [x] Fasa 2d: Bab 11–15, Amir dan Sara. 16/60 draf tersedia. Binaan 49 halaman dan 4 ujian regresi lulus. Semakan klinikal masih diperlukan.
 - [x] Fasa 2e: Bahagian IV lengkap sebagai draf. Bab 16 dan 18–20 tentang kepuasan, keselesaan dan keintiman. Bab 17 dan pautan prolog dikekalkan. 20/60 draf tersedia, belum disemak doktor.
-- [ ] Bahagian V (Bab 21–25), kemudian baki 35 bab mengikut [indeks](../spec/kandungan.md). Jangan pautkan tajuk kosong.
+- [x] Fasa 2f: Bahagian V (Bab 21–25) lengkap sebagai draf. 25/60 draf tersedia. Semakan klinikal masih diperlukan.
+- [ ] Sahkan panduan PEP, PrEP, ujian STI dan laluan rawatan kecemasan dengan sumber KKM sebelum penerbitan Bahagian V.
+- [ ] Bahagian VI (Bab 26–30), kemudian baki 30 bab mengikut [indeks](../spec/kandungan.md). Dahulukan keselamatan, amaran dan pilihan melangkau kisah. Jangan pautkan tajuk kosong.
 - [ ] Carian merentas panduan, Aku Normal Ke?, Mitos atau Fakta, glosari, perspektif berpasangan, pilihan bacaan dan Ruang Selamat.
 
 ## 1. Asas dan Git
