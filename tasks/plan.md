@@ -26,6 +26,14 @@ Setiap peringkat: `npm run build`, ujian pautan, telefon, papan kekunci, gerakan
 - Bab dan artikel memerlukan `semakan.status: disemak`, nama penyemak, tarikh dan sekurang-kurangnya satu rujukan, semuanya disahkan. Halaman lain, termasuk kisah, indeks dan hasil carian, tidak diluluskan secara lalai. Hanya tetapkan `reviewed` pada susun atur selepas kandungan dan semua pautan berkaitan diluluskan. Semakan ini tidak menggantikan kelulusan klinikal, undang-undang atau semakan fail pada pelayan lama.
 - Uji dengan `node --test tests/kitasihat.test.mjs tests/release.test.mjs` selepas binaan. Ujian pelayar dan langkah pemasangan Playwright terdapat dalam [senarai semak](todo.md).
 
+## Pratonton persendirian melalui Tailscale Serve
+
+1. Jalankan `npm run stage:prepare` dari akar projek sebagai pengguna biasa. Skrip membina laman dan mencetak laluan mutlak salinan baharu dalam `.staging/`. Ia tidak memuat naik fail. Uji dengan `node --test tests/stage.test.mjs`.
+2. Dalam PowerShell Administrator, jalankan `tailscale serve status` dan `tailscale funnel status`. Pastikan port 8443 belum digunakan dan polisi tailnet hanya membenarkan pembaca yang diluluskan. Akses melalui identiti dan peranti Tailscale, bukan kata laluan laman. Arahan `noindex` bukan kawalan akses.
+3. Jalankan `tailscale serve --bg --https=8443` diikuti laluan mutlak folder `review-…` yang dicetak tadi, dalam tanda petik. Jangan kongsi akar projek, seluruh `.staging/`, pelayan pembangunan atau `dist/`. Jangan gunakan Funnel. Nama hos sijil HTTPS mungkin disenaraikan dalam log ketelusan sijil awam.
+4. Semak URL daripada `tailscale serve status` menggunakan peranti lain yang dibenarkan. Semak juga bahawa peranti di luar tailnet tidak boleh membukanya. Komputer hos perlu hidup dan bersambung. Salinan tidak dikemas kini apabila anda menyunting projek.
+5. Hentikan pratonton khusus ini dengan `tailscale serve --https=8443 off` dan sahkan status sebelum membuang salinan lama. Untuk menyemak versi baharu, ulang langkah di atas. Penerbitan awam masih tertakluk pada `check-release.mjs`.
+
 ## Semakan editorial IsteriSihat dan Kisah Aisyah
 
 Semakan editorial selesai untuk [SuamiSihat](audit-suami.md), [IsteriSihat](audit-isteri.md) dan [Kisah Aisyah serta keselarasan dua panduan](audit-aisyah.md). Langkah seterusnya ialah semakan manusia dalam langkah 4. Kekalkan jeda foto dan asingkan kelulusan penerbitan daripada semakan editorial.

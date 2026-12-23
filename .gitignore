@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 /.shots/
+/.staging/
 /graphify-out/
 
 .env
